@@ -44,7 +44,8 @@
   max-width: 66ch;
 }
 
-.blueprint-library-head > button {
+.blueprint-library-head > button,
+.blueprint-library-share a {
   border: 1px solid #07144f;
   border-radius: 10px;
   background: #07144f;
@@ -53,6 +54,30 @@
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.blueprint-library-share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #d7dbe4;
+}
+
+.blueprint-library-share h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.blueprint-library-share p {
+  margin: 0;
+  color: #5e6678;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 60ch;
 }
 
 .blueprint-library-grid {

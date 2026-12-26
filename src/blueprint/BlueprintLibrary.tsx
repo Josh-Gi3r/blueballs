@@ -90,6 +90,23 @@ export default function BlueprintLibrary({
           </article>
         ))}
       </div>
+
+      <aside className="blueprint-library-share">
+        <div>
+          <h3>Built something with Blueballs?</h3>
+          <p>
+            Share the product, provider adapter or experiment on GitHub, where
+            other builders can see it and learn from it.
+          </p>
+        </div>
+        <a
+          href="https://github.com/Josh-Gi3r/blueballs/issues/new?template=showcase.yml"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Share your build ↗
+        </a>
+      </aside>
     </section>
   );
 }

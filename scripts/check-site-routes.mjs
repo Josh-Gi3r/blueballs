@@ -218,6 +218,7 @@ assert.match(crawlerDocument("/blueprint"), /Creator Bank Singapore/i);
 assert.match(crawlerDocument("/blueprint"), /Institution-Owned FX Desk/i);
 assert.match(crawlerDocument("/blueprint"), /public-safe/i);
 assert.match(crawlerDocument("/blueprint"), /URL fragment/i);
+assert.match(crawlerDocument("/blueprint"), /template=showcase\.yml/);
 assert.match(sitemapXml(), /<loc>https:\/\/blueballs\.tech\/blueprint<\/loc>/);
 assert.equal(
   pageMetadata("/proof").title,
