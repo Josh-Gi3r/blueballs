@@ -439,6 +439,7 @@ step("Live API behaviour (scratch instance)");
       await post("/accounts", keyA, { customer: cus.id, currency: "USDC" })
     ).json();
     await post(`/accounts/${usd.id}/credit`, keyA, { amount: "1000.00" });
+    await post("/accounts", keyA, { customer: cus.id, currency: "EURC" });
     const before = (await (await get("/ledger?limit=100", keyA)).json()).data
       .length;
     const refused = await post("/fx/intents", keyA, {
