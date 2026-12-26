@@ -20,7 +20,7 @@ for (const directory of [
 for (const command of [
   'command: ["node", "apps/fx-node/src/cli.js"]',
   'command: ["node", "apps/api/src/server.js"]',
-  'command: ["pnpm", "exec", "vite", "--host", "0.0.0.0", "--port", "5280"]',
+  'command: ["node", "node_modules/vite/bin/vite.js", "--host", "0.0.0.0", "--port", "5280"]',
 ]) {
   if (!compose.includes(command))
     failures.push(`compose.reference.yml omits ${command}`);
