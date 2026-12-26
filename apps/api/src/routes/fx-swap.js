@@ -727,7 +727,6 @@ route(
       );
     }
     const value = {
-      pair,
       ...DEFAULT_APPETITE,
       ...body,
       pair,

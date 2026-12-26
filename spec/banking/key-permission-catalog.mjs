@@ -29,7 +29,7 @@ export const PERMISSION_ROUTE_RULES = Object.freeze([
   [/^\/v2\/(?:accounts|details)(?:\/|$)/, "accounts"],
   [/^\/v2\/wallets(?:\/|$)/, "wallets"],
   [/^\/v2\/(?:recipients|destinations|transfers|qr|links|mandates|subscriptions)(?:\/|$)/, "payments"],
-  [/^\/v2\/(?:fx|ramps)(?:\/|$)/, "fx"],
+  [/^\/v2\/(?:fx|quotes|ramps)(?:\/|$)/, "fx"],
   [/^\/v2\/(?:cards|authorisations|disputes)(?:\/|$)/, "cards"],
   [/^\/v2\/(?:vaults|credit)(?:\/|$)/, "lending"],
   [/^\/v2\/(?:policies|approval-chains|approvals|orgs)(?:\/|$)/, "controls"],
