@@ -189,21 +189,22 @@ function unwrap(value) {
 /** The record each tracked object belongs to. */
 const owners = new WeakMap();
 
-/** Give a record its own copy of anything it borrowed from another record.
- * Without this, two records share one object: a change to one alters the other,
- * and the pre-change snapshot cannot be taken. `root` is the record being
- * written; its own parts are kept as they are. */
+/** Give a record its own copy of anything another record holds, and mark every
+ * part of it as belonging to this record. Without this, two records share one
+ * object: a change to one alters the other, and a failed request cannot be
+ * undone. `root` is the record being written; its own parts are kept as they
+ * are. Without a root, the value becomes a new record. */
 function detached(value, root) {
-  const raw = unwrap(value);
+  let raw = unwrap(value);
   if (raw === null || typeof raw !== "object" || raw instanceof Date)
     return raw;
   const owner = owners.get(raw);
-  if (owner !== undefined) return owner === root ? raw : structuredClone(raw);
+  if (owner !== undefined && owner !== root) raw = structuredClone(raw);
+  const record = root ?? raw;
+  owners.set(raw, record);
   for (const key of Object.keys(raw)) {
-    const nested = raw[key];
-    if (nested === null || typeof nested !== "object") continue;
-    const own = detached(nested, root);
-    if (own !== nested) raw[key] = own;
+    const own = detached(raw[key], record);
+    if (own !== raw[key]) raw[key] = own;
   }
   return raw;
 }
@@ -392,7 +393,8 @@ class PersistentMap {
   set(id, value) {
     // Storing the same record again keeps it; anything else becomes a new record.
     const current = this._cache.get(id);
-    const row = unwrap(value) === current ? current : detached(value);
+    const same = unwrap(value) === current;
+    const row = detached(value, same ? current : undefined);
     const store = requestScope.getStore();
     if (store) {
       snapshotOnce(

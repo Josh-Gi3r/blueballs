@@ -160,3 +160,39 @@ test("copying or moving a whole record leaves the original independent", async (
     state: "new",
   });
 });
+
+test("one new object stored in two records becomes two objects", async () => {
+  await inRequestScope(async () => {
+    const address = { city: "Paris" };
+    db.quotes.set("twin_a", { id: "twin_a", address });
+    db.transfers.set("twin_b", { id: "twin_b", address, all: [address] });
+  });
+  const city = () => [
+    db.quotes.get("twin_a").address.city,
+    db.transfers.get("twin_b").address.city,
+  ];
+  await inRequestScope(async () => {
+    db.transfers.get("twin_b").address.city = "Rome";
+  });
+  assert.deepEqual(city(), ["Paris", "Rome"]);
+  await assert.rejects(
+    inRequestScope(async () => {
+      db.quotes.get("twin_a").address.city = "Oslo";
+      throw new Error("forced failure");
+    }),
+    /forced failure/,
+  );
+  assert.deepEqual(city(), ["Paris", "Rome"]);
+
+  // Storing the same row again after giving it a borrowed part.
+  const row = { id: "twin_c" };
+  await inRequestScope(async () => {
+    db.transfers.set("twin_c", row);
+    row.address = db.quotes.get("twin_a").address;
+    db.transfers.set("twin_c", row);
+  });
+  await inRequestScope(async () => {
+    db.transfers.get("twin_c").address.city = "Lima";
+  });
+  assert.deepEqual(city(), ["Paris", "Rome"]);
+});
