@@ -50,8 +50,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
   return (
     <div
       style={{
-        minHeight: "100vh",
-        background: "#E8EAEF",
+        background: "#e6ecfa",
         color: "#07144F",
         fontFamily: "Archivo, system-ui, sans-serif",
         padding: 16,
@@ -60,7 +59,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
       <div
         style={{
           width: "100%",
-          maxWidth: 1200,
+          maxWidth: 1360,
           margin: "0 auto",
           display: "flex",
           flexDirection: "column",
@@ -75,7 +74,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
             flexWrap: "wrap",
             padding: "12px 20px",
             background: "#fff",
-            border: "1px solid #D7DBE4",
+            border: "1px solid #d5def2",
             borderRadius: 14,
           }}
         >
@@ -106,7 +105,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                   padding: "9px 11px",
                   borderRadius: 8,
                   cursor: "pointer",
-                  fontSize: 13,
+                  fontSize: 14,
                 }}
               >
                 {label}
@@ -133,93 +132,6 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
         <main style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <section
             style={{
-              background:
-                "linear-gradient(90deg, rgba(7,20,79,.92) 340px, rgba(7,20,79,.1) 1050px), url(/next/hall.webp) 60% 45% / cover #07144F",
-              color: "#fff",
-              borderRadius: 22,
-              padding: "clamp(34px, 6vw, 76px)",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: MONO,
-                fontSize: 11,
-                letterSpacing: ".18em",
-                color: "#92A9FF",
-                marginBottom: 18,
-              }}
-            >
-              BUILD WITH BLUEBALLS
-            </div>
-            <h1
-              style={{
-                margin: 0,
-                maxWidth: "12ch",
-                fontSize: "clamp(42px, 7vw, 84px)",
-                lineHeight: 0.98,
-                letterSpacing: "-.055em",
-                fontWeight: 600,
-              }}
-            >
-              Take Blueballs from open source to your market.
-            </h1>
-            <p
-              style={{
-                maxWidth: "46ch",
-                margin: "26px 0 0",
-                fontSize: "clamp(17px, 2vw, 21px)",
-                lineHeight: 1.6,
-                color: "#C9D0E4",
-              }}
-            >
-              Blueballs is free to use. If you want the project involved in
-              designing, integrating, deploying or operating it, start here.
-              Bring the market, the product and the regulated relationships you
-              need. Blueballs brings the financial core and the architecture to
-              build on.
-            </p>
-            <div
-              style={{
-                display: "flex",
-                gap: 10,
-                flexWrap: "wrap",
-                marginTop: 30,
-              }}
-            >
-              <a
-                href={`${ISSUE}design_partner.yml`}
-                style={{
-                  textDecoration: "none",
-                  background: "#fff",
-                  color: "#07144F",
-                  borderRadius: 10,
-                  padding: "12px 18px",
-                  fontWeight: 600,
-                }}
-              >
-                Become a design partner →
-              </a>
-              <button
-                type="button"
-                onClick={() => onNavigate("/developers")}
-                style={{
-                  background: "transparent",
-                  color: "#fff",
-                  border: "1px solid #66729B",
-                  borderRadius: 10,
-                  padding: "12px 18px",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                Inspect the API
-              </button>
-            </div>
-          </section>
-
-          <section
-            style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
               gap: 14,
@@ -231,8 +143,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 style={{
                   minHeight: 280,
                   background: "#fff",
-                  border: "1px solid #D7DBE4",
-                  borderRadius: 18,
+                  borderRadius: 28,
                   padding: 26,
                   display: "flex",
                   flexDirection: "column",
@@ -241,8 +152,8 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 <div
                   style={{
                     fontFamily: MONO,
-                    fontSize: 10,
-                    letterSpacing: ".16em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#0647E8",
                   }}
                 >
@@ -276,7 +187,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                     color: "#0647E8",
                     textDecoration: "none",
                     fontFamily: MONO,
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: 600,
                   }}
                 >
@@ -289,8 +200,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
           <section
             style={{
               background: "#fff",
-              border: "1px solid #D7DBE4",
-              borderRadius: 18,
+              borderRadius: 28,
               padding: "30px clamp(24px, 5vw, 52px)",
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
@@ -301,8 +211,8 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10,
-                  letterSpacing: ".16em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#7A8296",
                 }}
               >
@@ -321,8 +231,8 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10,
-                  letterSpacing: ".16em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#7A8296",
                 }}
               >

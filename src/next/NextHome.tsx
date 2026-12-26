@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { API_BASE } from "../api";
-import { BrandLockup } from "../Brand";
 import {
   CURRENCIES,
   EXAMPLE,
@@ -10,7 +9,6 @@ import {
   share,
 } from "../fx-check/model";
 import { createScene } from "./scene";
-import { NAV } from "../site-links.js";
 import SiteFooter from "../SiteFooter";
 import "./next.css";
 
@@ -85,14 +83,6 @@ const POOL = {
   ],
   rates: { EUR: "1.08", SGD: "0.77", PHP: "0.017" },
 };
-
-const LINKS = (NAV as [string, string][])
-  .filter(([, href]) => href !== "/home")
-  .map(([label, href]) => (
-    <a key={href} href={href}>
-      {label}
-    </a>
-  ));
 
 function Stage() {
   const root = useRef<HTMLElement>(null);
@@ -513,17 +503,6 @@ function Live() {
 export default function NextHome() {
   return (
     <main className="nx">
-      <header className="nx-top">
-        <BrandLockup />
-        <nav aria-label="Main">{LINKS}</nav>
-        <a className="nx-button" href="/sandbox">
-          Sandbox
-        </a>
-        <details className="nx-menu">
-          <summary>Menu</summary>
-          <nav aria-label="Main, small screens">{LINKS}</nav>
-        </details>
-      </header>
       <Stage />
       <Places />
       <Stack />

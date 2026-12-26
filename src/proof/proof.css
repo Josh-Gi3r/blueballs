@@ -1,6 +1,6 @@
 .proof-page {
   min-height: 100vh;
-  background: #e8eaef;
+  background: #e6ecfa;
   color: #07144f;
   padding: 16px;
   display: flex;
@@ -10,16 +10,15 @@
 }
 
 .proof-header,
-.proof-hero,
 .proof-live,
 .proof-section,
 .proof-close {
-  width: min(1200px, 100%);
+  width: min(1360px, 100%);
   margin: 0 auto;
 }
 
 .proof-header {
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 14px;
   background: #fff;
   padding: 12px 18px;
@@ -50,86 +49,27 @@
 .proof-header nav button {
   border-radius: 8px;
   padding: 8px 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
 }
 
 .proof-header nav button:hover {
   background: #f0f2f7;
 }
-
-.proof-hero {
-  border-radius: 20px;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(7, 20, 79, 0.92) 380px,
-      rgba(7, 20, 79, 0.15) 1100px
-    ),
-    url(/next/campus.webp) 50% 40% / cover #07144f;
-  color: #fff;
-  padding: clamp(30px, 6vw, 68px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.32fr);
-  gap: 40px;
-  align-items: end;
-}
-
-.proof-hero > div:first-child {
-  max-width: 800px;
-}
-
-.proof-hero span,
 .proof-section-head span,
 .proof-list > article > span,
 .proof-live-grid article > span,
 .proof-close span {
   color: #8fa5dc;
   font:
-    13px "IBM Plex Mono",
+    14px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.08em;
-}
-
-.proof-hero h1 {
-  margin: 14px 0 20px;
-  max-width: 13ch;
-  font-size: clamp(44px, 7vw, 82px);
-  line-height: 0.97;
-  letter-spacing: -0.058em;
-}
-
-.proof-hero p {
-  margin: 0;
-  max-width: 68ch;
-  color: #c3cbdf;
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.proof-hero-stat {
-  border: 1px solid #354677;
-  border-radius: 15px;
-  background: #0d1d5b;
-  padding: 20px;
-  display: grid;
-  gap: 8px;
-}
-
-.proof-hero-stat b {
-  font-size: clamp(48px, 7vw, 82px);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
-
-.proof-hero-stat small {
-  color: #a9b5d4;
-  line-height: 1.45;
+  letter-spacing: 0.02em;
 }
 
 .proof-live,
 .proof-section {
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 18px;
   background: #fff;
   padding: clamp(22px, 4vw, 34px);
@@ -151,7 +91,7 @@
 }
 
 .proof-section-head code {
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 8px;
   background: #f5f7fb;
   padding: 9px 11px;
@@ -335,7 +275,7 @@
 .proof-close {
   border-radius: 18px;
   background: #fff;
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   padding: clamp(24px, 5vw, 44px);
   display: flex;
   justify-content: space-between;
@@ -395,10 +335,6 @@
 
 @media (max-width: 820px) {
   .proof-list {
-    grid-template-columns: 1fr;
-  }
-
-  .proof-hero {
     grid-template-columns: 1fr;
   }
 

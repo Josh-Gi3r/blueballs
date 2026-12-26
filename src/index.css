@@ -7,7 +7,7 @@ body,
   overflow-x: clip;
 }
 body {
-  background: #e8eaef;
+  background: #e6ecfa;
 }
 .bb-brand-lockup {
   display: inline-flex;
@@ -133,8 +133,8 @@ select {
 }
 .fx-proof-top span {
   color: #8e98aa;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .fx-proof-top strong {
   font-size: 15px;
@@ -146,7 +146,7 @@ select {
   align-items: center;
   gap: 8px;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
+  font-size: 13px;
   text-align: center;
 }
 .fx-proof-center > div,
@@ -162,14 +162,14 @@ select {
 }
 .fx-hero-proof p {
   color: #b5becc;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.58;
   margin: 0;
 }
 .fx-eyebrow {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: #737c91;
 }
 .fx-h2 {
@@ -203,7 +203,7 @@ select {
   background: #f3f5f8;
   color: #374054;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9.5px;
+  font-size: 13px;
   letter-spacing: 0.06em;
 }
 .fx-pill-dark {
@@ -243,7 +243,7 @@ select {
   background: #fff;
   color: #44527d;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9.5px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   transition:
     border-color 0.15s ease,
@@ -277,17 +277,17 @@ select {
 }
 .fx-step-number {
   color: #8b93a4;
-  font-size: 9px;
+  font-size: 13px;
   margin-bottom: 13px;
 }
 .fx-step-title {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 650;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.02em;
   margin-bottom: 8px;
 }
 .fx-step-copy {
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 1.45;
   color: #697184;
 }
@@ -303,7 +303,7 @@ select {
   border-radius: 11px;
   background: #eef7ff;
   border: 1px solid #d6ebff;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: #33436e;
 }
@@ -317,7 +317,7 @@ select {
 }
 .fx-select {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  font-size: 13px;
 }
 .fx-metric-grid {
   display: grid;
@@ -330,8 +330,8 @@ select {
 }
 .fx-metric-label {
   color: #7a8293;
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   margin-bottom: 6px;
 }
 .fx-metric-value {
@@ -345,7 +345,7 @@ select {
 .fx-metric-note {
   margin-top: 7px;
   color: #697184;
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .fx-sim-grid {
@@ -360,8 +360,8 @@ select {
   padding: 17px 18px;
 }
 .fx-mini-title {
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   color: #7b8496;
   margin-bottom: 15px;
 }
@@ -377,7 +377,7 @@ select {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 11.5px;
+  font-size: 14px;
   margin-bottom: 5px;
 }
 .fx-bar-label span:last-child {
@@ -425,12 +425,12 @@ select {
   margin-top: 2px;
   font-family: "IBM Plex Mono", monospace;
   color: #8d96aa;
-  font-size: 8px;
+  font-size: 13px;
 }
 .fx-risk-card p {
   margin: 0;
   color: #aeb6c6;
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .fx-checks {
@@ -445,17 +445,17 @@ select {
   align-items: center;
 }
 .fx-check-row strong {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .fx-check-row span {
   color: #697184;
-  font-size: 13px;
+  font-size: 14px;
 }
 .fx-check-row code {
   text-align: right;
   color: #7b8496;
-  font-size: 9px;
+  font-size: 13px;
 }
 .fx-two-col {
   display: grid;
@@ -470,7 +470,7 @@ select {
   gap: 5px;
   border-radius: 12px;
   padding: 13px 14px;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .fx-approved {
@@ -512,8 +512,8 @@ select {
 .fx-route-kind {
   margin: 13px 0 11px;
   color: #6c7588;
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .fx-route-join {
   position: absolute;
@@ -529,12 +529,12 @@ select {
   margin-top: 15px;
   border-top: 1px solid #dde2ea;
   padding-top: 14px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 .fx-finality strong {
   color: #9a6332;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9.5px;
+  font-size: 13px;
 }
 .fx-finality span {
   color: #697184;
@@ -548,7 +548,7 @@ select {
 }
 .fx-live-status code {
   color: #727b8f;
-  font-size: 10px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 .fx-quote-form {
@@ -564,13 +564,13 @@ select {
 }
 .fx-quote-form label > span {
   color: #7a8293;
-  font-size: 8.5px;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .fx-quote-form input {
   width: 100%;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  font-size: 13px;
 }
 .fx-quote-form button {
   min-height: 39px;
@@ -580,7 +580,7 @@ select {
   background: #07144f;
   color: #fff;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
+  font-size: 13px;
   cursor: pointer;
 }
 .fx-quote-form button:disabled {
@@ -594,7 +594,7 @@ select {
   background: #fbf2f1;
   border: 1px solid #edd7d4;
   color: #7b3d37;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 .fx-quote-result {
   margin-top: 14px;
@@ -612,13 +612,13 @@ select {
 .fx-quote-result span {
   display: block;
   color: #7a8293;
-  font-size: 8.5px;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   margin-bottom: 5px;
 }
 .fx-quote-result strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 .fx-quote-result details {
@@ -627,7 +627,7 @@ select {
 .fx-quote-result summary {
   cursor: pointer;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
+  font-size: 13px;
   color: #4c5b8e;
 }
 .fx-quote-result pre {
@@ -636,7 +636,7 @@ select {
   border-radius: 11px;
   background: #07144f;
   color: #dbe0ea;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .fx-source-map {
@@ -669,17 +669,17 @@ select {
   min-width: 0;
 }
 .fx-source-map strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 .fx-source-map span {
   color: #697184;
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .fx-source-map code {
   flex: none;
   color: #4d5c91;
-  font-size: 8.5px;
+  font-size: 13px;
 }
 .fx-rc-note {
   margin-top: 14px;
@@ -697,21 +697,21 @@ select {
 }
 .fx-rc-note span {
   color: #7a8293;
-  font-size: 8.5px;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .fx-rc-note code {
   color: #4e596d;
-  font-size: 9px;
+  font-size: 13px;
 }
 .fx-rc-note strong {
   color: #315d40;
-  font-size: 11px;
+  font-size: 13px;
 }
 .fx-rc-note a {
   margin-left: auto;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9.5px;
+  font-size: 13px;
   color: #4c5b8e;
 }
 
@@ -794,7 +794,7 @@ select {
     flex-direction: column;
     gap: 5px;
     padding: 0;
-    border: 1px solid #d7dbe4;
+    border: 1px solid #d5def2;
     border-radius: 11px;
     background: #f7f8fb;
     cursor: pointer;
@@ -967,7 +967,7 @@ select {
   width: 8px;
 }
 .bb-toc::-webkit-scrollbar-thumb {
-  background: #d7dbe4;
+  background: #d5def2;
   border-radius: 999px;
 }
 .bb-toc::-webkit-scrollbar-track {
@@ -1009,9 +1009,9 @@ select {
 }
 .bb-grid-filler > span {
   font:
-    10px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: #aeb7cc;
 }
 .bb-grid-filler > strong {
@@ -1022,7 +1022,7 @@ select {
 }
 .bb-grid-filler > small {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: #7f899e;
 }

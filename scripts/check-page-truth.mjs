@@ -24,10 +24,13 @@ const fxC = readFileSync(
   new URL("../src/fx/FinalFxSectionsC.tsx", import.meta.url),
   "utf8",
 );
-const contact = readFileSync(
-  new URL("../src/ContactPage.tsx", import.meta.url),
+const heroes = readFileSync(
+  new URL("../src/PageHero.tsx", import.meta.url),
   "utf8",
 );
+const contact =
+  heroes +
+  readFileSync(new URL("../src/ContactPage.tsx", import.meta.url), "utf8");
 const crawler = readFileSync(
   new URL("../workers/site/crawler-pages.js", import.meta.url),
   "utf8",
@@ -60,8 +63,13 @@ assert.match(
   "README must surface production FX composition",
 );
 assert.match(
+  heroes,
+  /title: "Build and operate your own FX market\."/,
+  "FX page must open with the institution-owned FX position",
+);
+assert.match(
   fxA,
-  /FX INFRASTRUCTURE · INTERACTIVE MARKET LAB/,
+  /Interactive architecture lab/,
   "FX hero must present the product as an interactive market lab",
 );
 assert.match(

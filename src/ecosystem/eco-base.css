@@ -2,7 +2,7 @@
   --eco-ink: #07144f;
   --eco-copy: #454b5c;
   --eco-muted: #747d92;
-  --eco-line: #d7dbe4;
+  --eco-line: #d5def2;
   --eco-soft: #e7eaf0;
   --eco-blue: #0868ff;
   --eco-blue-dark: #063ac8;
@@ -44,18 +44,17 @@
 .eco-category-brief span,
 .eco-bottom > div > span {
   font:
-    10px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.02em;
   color: var(--eco-muted);
 }
 .eco-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   align-items: stretch;
 }
-.eco-hero-copy,
 .eco-map,
 .eco-directory,
 .eco-bottom,
@@ -66,38 +65,6 @@
   width: 100%;
   min-width: 0;
 }
-.eco-hero-copy {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-}
-.eco-hero-copy h1 {
-  font-size: clamp(34px, 2.2vw, 40px);
-  line-height: 1.04;
-  font-weight: 620;
-  max-width: none;
-  margin: 20px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.eco-hero-copy h1 span {
-  white-space: nowrap;
-}
-.eco-hero-copy > p {
-  font-size: 16px;
-  line-height: 1.52;
-  color: var(--eco-copy);
-  max-width: 58ch;
-}
-.eco-hero-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-.eco-hero-actions button,
-.eco-hero-actions a,
 .eco-bottom-actions button,
 .eco-bottom-actions a {
   border: 1px solid var(--eco-ink);
@@ -105,57 +72,22 @@
   color: #fff;
   border-radius: 10px;
   padding: 13px 18px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 550;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
 }
-.eco-hero-actions button:hover,
-.eco-hero-actions a:hover,
 .eco-bottom-actions button:hover,
 .eco-bottom-actions a:hover {
   background: var(--eco-blue);
   border-color: var(--eco-blue);
 }
-.eco-hero-actions .secondary,
 .eco-bottom-actions .secondary {
   background: #fff;
   color: var(--eco-ink);
   border-color: var(--eco-line);
-}
-.eco-hero-guide {
-  margin-top: 22px;
-  background: #0a205c;
-  border-radius: 13px;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-}
-.eco-hero-guide > div {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 18px;
-  align-items: center;
-  padding: 17px 20px;
-}
-.eco-hero-guide > div + div {
-  border-top: 1px solid #3c404a;
-}
-.eco-hero-guide span {
-  font:
-    9px "IBM Plex Mono",
-    monospace;
-  letter-spacing: 0.13em;
-  color: #aeb7cc;
-}
-.eco-hero-guide strong {
-  font-size: 14px;
-  line-height: 1.42;
-  font-weight: 550;
 }
 .eco-map {
   padding: 20px;
@@ -178,9 +110,9 @@
 }
 .eco-map-core span {
   font:
-    10px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: #b8c0d3;
 }
 .eco-map-core strong {
@@ -217,17 +149,17 @@
 }
 .eco-map-grid button > span {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: var(--eco-muted);
 }
 .eco-map-grid button b {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.2;
   min-width: 0;
 }
 .eco-map-grid button small {
-  font-size: 8.5px;
+  font-size: 13px;
   color: var(--eco-muted);
   white-space: normal;
   overflow-wrap: anywhere;

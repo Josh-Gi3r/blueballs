@@ -618,51 +618,7 @@ export default function CardsVisualPage({ onNavigate }: Props) {
           implies a partnership.
         </span>
       </aside>
-      <section className="cv-hero">
-        <div className="cv-hero-copy">
-          <span className="cv-eyebrow">BLUEBALLS CARDS</span>
-          <h1>Build your custom card.</h1>
-          <p>
-            Choose funding, custody, spend model and network. See the customer
-            card and the operating model together, then compare it with real
-            programmes already in market.
-          </p>
-          <div className="cv-hero-actions">
-            <button
-              onClick={() =>
-                document
-                  .getElementById("card-market")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Compare the market
-            </button>
-            <button
-              className="secondary"
-              onClick={() =>
-                document
-                  .getElementById("card-patterns")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              How cards are built
-            </button>
-          </div>
-          <div className="cv-hero-proof">
-            <div>
-              <span>YOUR PRODUCT</span>
-              <b>{custody}</b>
-            </div>
-            <div>
-              <span>FUNDING</span>
-              <b>{funding}</b>
-            </div>
-            <div>
-              <span>SPEND</span>
-              <b>{model}</b>
-            </div>
-          </div>
-        </div>
+      <section className="cv-hero" id="card-builder">
         <div className="cv-builder">
           <div className="cv-builder-card">
             <BlueballsCard

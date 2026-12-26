@@ -21,7 +21,7 @@
 .eco-section-head p {
   max-width: 43ch;
   color: var(--eco-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
   margin: 0;
 }
@@ -91,7 +91,7 @@
 }
 .eco-provider-brand span {
   font:
-    8.5px/1.35 "IBM Plex Mono",
+    13px/1.35 "IBM Plex Mono",
     monospace;
   color: var(--eco-muted);
   white-space: normal;
@@ -120,13 +120,13 @@
 }
 .eco-logo > span {
   font:
-    600 11px "IBM Plex Mono",
+    600 13px "IBM Plex Mono",
     monospace;
   color: #5266ad;
 }
 .eco-provider-kind {
   font:
-    8.5px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: #5868a9;
   background: #eaf4ff;
@@ -138,7 +138,7 @@
   max-width: 100%;
 }
 .eco-provider-card > p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--eco-copy);
   margin: 14px 0 10px;
@@ -149,7 +149,7 @@
   flex-wrap: wrap;
 }
 .eco-chip-row span {
-  font-size: 9px;
+  font-size: 13px;
   color: #5f6779;
   background: #fff;
   border: 1px solid #e0e4eb;
@@ -176,13 +176,13 @@
 .eco-provider-modules small,
 .eco-provider-meta small {
   font:
-    7.5px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: var(--eco-muted);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
 }
 .eco-provider-access b {
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.3;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -196,7 +196,7 @@
   gap: 4px;
 }
 .eco-provider-modules span {
-  font-size: 9.5px;
+  font-size: 13px;
   line-height: 1.4;
   color: #414858;
 }
@@ -215,7 +215,7 @@
   min-width: 0;
 }
 .eco-provider-meta b {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 550;
   line-height: 1.35;
   white-space: normal;
@@ -235,7 +235,7 @@
   background: #fff;
   color: #07144f;
   font:
-    600 9px "IBM Plex Mono",
+    600 13px "IBM Plex Mono",
     monospace;
   display: flex;
   align-items: center;
@@ -265,11 +265,11 @@
   gap: 10px;
 }
 .eco-provider-links a {
-  font-size: 10px;
+  font-size: 13px;
   color: #0647e8;
 }
 .eco-provider-links span {
-  font-size: 13px;
+  font-size: 14px;
 }
 .eco-provider-filler {
   display: none;
@@ -286,9 +286,9 @@
 }
 .eco-provider-filler span {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: #aeb7cc;
 }
 .eco-provider-filler strong {
@@ -299,7 +299,7 @@
 }
 .eco-provider-filler small {
   font:
-    8.5px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: #7f899e;
 }

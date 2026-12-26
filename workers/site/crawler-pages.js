@@ -115,7 +115,7 @@ const PAGES = {
     title: "Blueballs — open financial operating system",
     description:
       "An MIT-licensed financial operating system for banking products, provider orchestration, stablecoin FX and programmable money movement.",
-    body: `<h1>Own the financial stack.</h1><p>Blueballs puts the product, ledger, provider composition and FX control plane in the hands of the institution building the experience. Clone it, inspect it, fork it and connect the infrastructure your market needs.</p><h2>Build the financial institution your market needs.</h2><p>A company. A community. A city. An industry. A marketplace. Or something nobody has built yet.</p><h2>What ships in Blueballs</h2>${list(PRODUCTS)}<p><a href="/blueprint">Explore product Blueprints</a>, <a href="/proof">inspect the verification proof</a>, <a href="/sandbox">build in the sandbox</a>, <a href="/developers">inspect the API</a> or <a href="/contact">build with Blueballs</a>.</p>`,
+    body: `<h1>Build a bank you own.</h1><p>Blueballs puts the product, ledger, provider composition and FX control plane in the hands of the institution building the experience. Clone it, inspect it, fork it and connect the infrastructure your market needs.</p><h2>Build the financial institution your market needs.</h2><p>A company. A community. A city. An industry. A marketplace. Or something nobody has built yet.</p><h2>What ships in Blueballs</h2>${list(PRODUCTS)}<p><a href="/blueprint">Explore product Blueprints</a>, <a href="/proof">inspect the verification proof</a>, <a href="/sandbox">build in the sandbox</a>, <a href="/developers">inspect the API</a> or <a href="/contact">build with Blueballs</a>.</p>`,
   },
   "/products": {
     title: "Financial products — Blueballs",

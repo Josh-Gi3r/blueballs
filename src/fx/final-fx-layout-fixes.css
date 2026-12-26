@@ -97,16 +97,12 @@
 .bbfx .hero-proof {
   grid-template-columns: 1fr;
   gap: 0;
-  margin-top: 28px;
-  padding-top: 10px;
 }
 
 .bbfx .hero-proof > div {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  padding: 11px 0;
+  gap: 8px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--soft-line);
 }
 
@@ -115,12 +111,15 @@
 }
 .bbfx .hero-proof span {
   margin: 0;
-  padding-top: 2px;
+  font:
+    500 16px Archivo,
+    sans-serif;
 }
 .bbfx .hero-proof b {
-  font-size: 13px;
-  line-height: 1.45;
-  font-weight: 650;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .bbfx .plane h3 {
@@ -173,14 +172,4 @@
 }
 
 @media (max-width: 640px) {
-  .bbfx .hero-proof > div {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .bbfx .hero-proof span {
-    padding-top: 0;
-  }
-  .bbfx .hero h1 {
-    font-size: clamp(44px, 13vw, 58px);
-  }
 }

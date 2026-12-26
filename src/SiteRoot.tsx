@@ -9,6 +9,7 @@ import ProofPage from "./proof/ProofPage";
 import { usePath } from "./router";
 import SandboxPage from "./sandbox/SandboxPage";
 import FxCheckPage from "./fx-check/FxCheckPage";
+import PageHero from "./PageHero";
 
 const CityLanding = lazy(() => import("./city/CityLanding"));
 const NextHome = lazy(() => import("./next/NextHome"));
@@ -40,39 +41,13 @@ function DirectoryShell({
     ["Build with us", "/contact"],
   ] as const;
   const active = page === "cards" ? "/cards" : "/ecosystem";
-  const ticker =
-    page === "cards"
-      ? [
-          "CARD MODELS",
-          "STABLECOIN FUNDING",
-          "CUSTODY",
-          "CARD NETWORKS",
-          "ISSUERS",
-          "REWARDS",
-          "FX",
-          "GEOGRAPHY",
-          "PROGRAM MANAGERS",
-          "SETTLEMENT",
-        ]
-      : [
-          "PROVIDER DIRECTORY",
-          "ACCOUNTS",
-          "IDENTITY AND COMPLIANCE",
-          "PAYMENT RAILS",
-          "STABLECOINS",
-          "WALLETS AND CUSTODY",
-          "CARD ISSUING",
-          "FX AND LIQUIDITY",
-          "OPEN BANKING",
-          "OPERATIONS",
-        ];
   return (
     <div
       className="bb-app-shell"
       style={{
         fontFamily: "Archivo, system-ui, sans-serif",
         color: "#07144F",
-        background: "#E8EAEF",
+        background: "#e6ecfa",
         minHeight: "100vh",
         padding: 16,
         display: "flex",
@@ -86,14 +61,14 @@ function DirectoryShell({
         data-pad
         style={{
           width: "100%",
-          maxWidth: 1200,
+          maxWidth: 1360,
           display: "flex",
           alignItems: "center",
           gap: 20,
           flexWrap: "wrap",
           padding: "12px 24px",
           background: "#fff",
-          border: "1px solid #D7DBE4",
+          border: "1px solid #d5def2",
           borderRadius: 14,
         }}
       >
@@ -118,10 +93,10 @@ function DirectoryShell({
             className="bb-site-brand-tag"
             style={{
               fontFamily: MONO,
-              fontSize: 10,
-              letterSpacing: ".14em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#7A8296",
-              borderLeft: "1px solid #D7DBE4",
+              borderLeft: "1px solid #d5def2",
               paddingLeft: 11,
             }}
           >
@@ -217,47 +192,12 @@ function DirectoryShell({
       <div
         style={{
           width: "100%",
-          maxWidth: 1200,
+          maxWidth: 1360,
           display: "flex",
           flexDirection: "column",
           gap: 14,
         }}
       >
-        <div
-          className="bb-ticker"
-          style={{
-            border: "1px solid #D7DBE4",
-            borderRadius: 12,
-            overflow: "hidden",
-            padding: "9px 0",
-            background: "#fff",
-          }}
-        >
-          <div
-            className="bb-ticker-track"
-            style={{
-              display: "flex",
-              width: "max-content",
-              animation: "gb-marquee 52s linear infinite",
-              fontFamily: MONO,
-              fontSize: 11,
-              letterSpacing: ".12em",
-              color: "#5B6376",
-            }}
-          >
-            {[0, 1].map((copy) => (
-              <div
-                className="bb-ticker-copy"
-                key={copy}
-                style={{ display: "flex", gap: 34, paddingRight: 34 }}
-              >
-                {ticker.map((item) => (
-                  <span key={`${copy}-${item}`}>{item}</span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
         {page === "cards" ? (
           <CardsPage onNavigate={navigate} />
         ) : (
@@ -269,10 +209,21 @@ function DirectoryShell({
 }
 
 export default function SiteRoot() {
+  const [path] = usePath();
+  return (
+    <>
+      <PageHero path={path} />
+      <Page />
+    </>
+  );
+}
+
+function Page() {
   const [path, navigate] = usePath();
 
   useEffect(() => {
     if (path === "/bulletin") navigate("/developers");
+    if (path === "/next") navigate("/home");
   }, [path, navigate]);
 
   if (path === "/") {
@@ -288,7 +239,7 @@ export default function SiteRoot() {
       </Suspense>
     );
   }
-  if (path === "/next")
+  if (path === "/home")
     return (
       <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
         <NextHome />

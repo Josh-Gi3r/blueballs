@@ -17,9 +17,9 @@
 }
 .eco-search span {
   font:
-    8px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   color: var(--eco-muted);
 }
 .eco-search input {
@@ -51,18 +51,18 @@
 .eco-compare-head span,
 .eco-compare-commercial span {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.02em;
   color: #5265aa;
 }
 .eco-shortlist-bar strong {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 .eco-shortlist-bar small {
   color: #a0402b;
-  font-size: 11px;
+  font-size: 13px;
 }
 .eco-shortlist-bar > div:last-child {
   display: flex;
@@ -77,7 +77,7 @@
   color: #fff;
   border-radius: 9px;
   padding: 10px 14px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 .eco-shortlist-bar button:disabled {
@@ -113,7 +113,7 @@
   color: var(--eco-copy);
   max-width: 66ch;
   line-height: 1.55;
-  font-size: 13px;
+  font-size: 14px;
 }
 .eco-compare-grid {
   display: grid;
@@ -128,9 +128,9 @@
 }
 .eco-compare-grid article > span {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   color: #5265aa;
 }
 .eco-compare-grid h3 {
@@ -139,7 +139,7 @@
 }
 .eco-compare-grid p {
   color: var(--eco-copy);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   min-height: 54px;
 }
@@ -152,15 +152,15 @@
 }
 .eco-compare-grid dt {
   font:
-    8px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--eco-muted);
   margin-bottom: 4px;
 }
 .eco-compare-grid dd {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
 }
 .eco-compare-links {
@@ -171,7 +171,7 @@
 }
 .eco-compare-links a {
   color: #0647e8;
-  font-size: 10px;
+  font-size: 13px;
 }
 .eco-compare-commercial {
   margin-top: 14px;
@@ -220,12 +220,12 @@
   flex: 0 0 auto;
 }
 .eco-filter-row button b {
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 550;
 }
 .eco-filter-row button span {
   font:
-    8.5px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: var(--eco-muted);
   background: var(--eco-wash);
@@ -268,7 +268,7 @@
 }
 .eco-category-brief b {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   background: #fff;
   border: 1px solid #dbe0eb;
@@ -283,7 +283,7 @@
   border-top: 1px solid var(--eco-soft);
   padding: 14px 2px;
   font:
-    9.5px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   color: var(--eco-muted);
 }
@@ -344,12 +344,12 @@
   align-items: start;
 }
 .eco-disclaimer span {
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--eco-muted);
 }
 .eco-disclaimer p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--eco-muted);
   margin: 0;
@@ -357,9 +357,6 @@
 @media (max-width: 1080px) {
   .eco-hero {
     grid-template-columns: 1fr;
-  }
-  .eco-hero-copy h1 {
-    font-size: clamp(40px, 7vw, 60px);
   }
   .eco-featured-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -382,22 +379,11 @@
   }
 }
 @media (max-width: 700px) {
-  .eco-hero-copy,
   .eco-featured,
   .eco-directory,
   .eco-bottom,
   .eco-compare-panel {
     padding: 25px 20px;
-  }
-  .eco-hero-copy h1 {
-    font-size: 43px;
-  }
-  .eco-hero-copy h1 span {
-    white-space: normal;
-  }
-  .eco-hero-guide > div {
-    grid-template-columns: 1fr;
-    gap: 6px;
   }
   .eco-map {
     padding: 15px;

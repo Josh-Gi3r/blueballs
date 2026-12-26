@@ -6,7 +6,7 @@
   --sky: #22a0ff;
   --text: #454b5c;
   --muted: #747d92;
-  --line: #d7dbe4;
+  --line: #d5def2;
   --soft-line: #e7eaf0;
   --wash: #f7f8fb;
   --wash-2: #edeff4;
@@ -129,7 +129,7 @@
   margin-left: auto;
 }
 .bbfx .topnav a {
-  font-size: 13px;
+  font-size: 14px;
   color: #536078;
   transition: color 0.2s ease;
 }
@@ -145,8 +145,8 @@
   background: #edf6ff;
   color: var(--blue-dark);
   border-radius: 999px;
-  font: 700 9px/1 var(--mono);
-  letter-spacing: 0.11em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 .bbfx .simulation-badge i {
@@ -175,8 +175,8 @@
   margin-bottom: 34px;
 }
 .bbfx .eyebrow {
-  font: 750 10px/1.25 var(--mono);
-  letter-spacing: 0.15em;
+  font: 750 13px/1.25 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--blue-dark);
   padding-top: 11px;
   border-top: 2px solid var(--blue);
@@ -194,8 +194,7 @@
   font-size: 16px;
 }
 .bbfx .hero {
-  min-height: 760px;
-  padding: 70px 48px 64px;
+  padding: 48px;
   background: #fff;
 }
 .bbfx .hero-grid {
@@ -209,43 +208,6 @@
 .bbfx .hero-copy {
   max-width: 610px;
 }
-.bbfx .hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid #cce6ff;
-  background: #eaf4ff;
-  border-radius: 999px;
-  padding: 7px 12px;
-  font: 700 10px/1 var(--mono);
-  letter-spacing: 0.13em;
-  color: var(--blue-dark);
-  margin-bottom: 25px;
-}
-.bbfx .hero-kicker i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blue);
-}
-.bbfx .hero h1 {
-  font-size: clamp(58px, 6.6vw, 98px);
-  line-height: 0.9;
-  margin: 0 0 30px;
-  font-weight: 680;
-  max-width: 10.5ch;
-}
-.bbfx .hero-copy > p {
-  font-size: 18px;
-  line-height: 1.62;
-  max-width: 56ch;
-  margin-bottom: 28px;
-}
-.bbfx .hero-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
 .bbfx .btn {
   border: 1px solid var(--ink);
   background: var(--ink);
@@ -253,7 +215,7 @@
   border-radius: 11px;
   padding: 13px 20px;
   font-weight: 650;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
   transition:
     transform 0.2s ease,
@@ -273,19 +235,16 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  margin-top: 44px;
-  padding-top: 24px;
-  border-top: 1px solid var(--soft-line);
 }
 .bbfx .hero-proof span {
   display: block;
-  font: 700 9px/1.3 var(--mono);
-  letter-spacing: 0.1em;
+  font: 700 13px/1.3 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
   margin-bottom: 7px;
 }
 .bbfx .hero-proof b {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .bbfx .hero-machine {
@@ -328,7 +287,7 @@
 .bbfx .phone-status {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   padding: 0 3px 12px;
   color: var(--text);
@@ -337,8 +296,8 @@
   position: absolute;
   top: 17px;
   right: 18px;
-  font: 750 8px/1 var(--mono);
-  letter-spacing: 0.1em;
+  font: 750 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   padding: 4px 7px;
   border-radius: 999px;
   border: 1px solid #cce6ff;
@@ -363,8 +322,8 @@
 .bbfx .money-label {
   display: flex;
   justify-content: space-between;
-  font: 700 9px/1 var(--mono);
-  letter-spacing: 0.11em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .money-amount {
@@ -398,7 +357,7 @@
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .bbfx .quote-meta b {
@@ -416,7 +375,7 @@
   background: var(--blue);
   color: #fff;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 .bbfx .machine-side {
@@ -432,13 +391,13 @@
   margin-bottom: 12px;
 }
 .bbfx .machine-side-head span {
-  font: 700 9px/1 var(--mono);
-  letter-spacing: 0.13em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .machine-side-head b {
-  font: 700 9px/1 var(--mono);
-  letter-spacing: 0.08em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--blue-dark);
   background: #eaf4ff;
   border: 1px solid #cce6ff;
@@ -486,11 +445,11 @@
   background: #d89a2b;
 }
 .bbfx .machine-route-row span {
-  font-size: 11px;
+  font-size: 13px;
   color: #e8eeff;
 }
 .bbfx .machine-route-row b {
-  font: 700 10px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
 }
 .bbfx .machine-total {
   margin-top: 14px;
@@ -501,14 +460,14 @@
 }
 .bbfx .machine-total span {
   display: block;
-  font: 700 8px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: #8298ca;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
 }
 .bbfx .machine-total b {
   display: block;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .bbfx .machine-note {
   margin-top: 13px;
@@ -516,7 +475,7 @@
   background: #fff;
   border-radius: 14px;
   padding: 15px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--text);
 }
@@ -537,9 +496,9 @@
 }
 .bbfx .sim-field label {
   display: block;
-  font: 700 8px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: var(--muted);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   margin: 0 0 7px 3px;
 }
 .bbfx .sim-field select,
@@ -577,7 +536,7 @@
   color: #536078;
   border-radius: 999px;
   padding: 10px 14px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   transition:

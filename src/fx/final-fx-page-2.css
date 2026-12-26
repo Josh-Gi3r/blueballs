@@ -7,8 +7,8 @@
   flex-direction: column;
 }
 .bbfx .small-label {
-  font: 700 9px/1.25 var(--mono);
-  letter-spacing: 0.13em;
+  font: 700 13px/1.25 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .walkthrough-summary h3 {
@@ -16,7 +16,7 @@
   margin: 12px 0 10px;
 }
 .bbfx .walkthrough-summary p {
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 18px;
 }
 .bbfx .status-row {
@@ -28,8 +28,8 @@
 .bbfx .status-chip {
   border-radius: 999px;
   padding: 6px 8px;
-  font: 700 8px/1 var(--mono);
-  letter-spacing: 0.08em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--muted);
@@ -77,7 +77,7 @@
   border-radius: 999px;
   color: var(--ink);
   padding: 8px 11px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -125,20 +125,20 @@
   background: #0b236f;
 }
 .bbfx .journey-step span {
-  font: 700 7px/1.25 var(--mono);
-  letter-spacing: 0.1em;
+  font: 700 13px/1.25 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .journey-step.core span {
   color: #8298ca;
 }
 .bbfx .journey-step b {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.3;
   margin-top: 14px;
 }
 .bbfx .journey-step small {
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--muted);
   margin-top: auto;
@@ -165,7 +165,7 @@
 }
 .bbfx .journey-detail p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   max-width: 72ch;
 }
 .bbfx .ownership-tags {
@@ -178,7 +178,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 7px 9px;
-  font: 700 8px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: #5d687d;
   background: var(--wash);
 }
@@ -225,8 +225,8 @@
 }
 .bbfx .mini-card span {
   display: block;
-  font: 700 7px/1 var(--mono);
-  letter-spacing: 0.11em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .mini-card b {
@@ -241,7 +241,7 @@
   border-radius: 10px;
   text-align: center;
   padding: 11px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   border: 0;
   cursor: pointer;
@@ -275,12 +275,12 @@
   gap: 12px;
 }
 .bbfx .market-core-head span {
-  font: 700 8px/1 var(--mono);
-  letter-spacing: 0.14em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: #8298ca;
 }
 .bbfx .market-core-head b {
-  font: 700 9px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: #7bc7ff;
 }
 .bbfx .market-core h3 {
@@ -299,14 +299,14 @@
   min-height: 25px;
 }
 .bbfx .book-row span {
-  font-size: 10px;
+  font-size: 13px;
   color: #c8d3f0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .bbfx .book-row strong {
-  font: 700 9px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: #c8d3f0;
   text-align: right;
 }
@@ -361,12 +361,12 @@
   transform: none;
 }
 .bbfx .market-settle span {
-  font: 700 8px/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: #7bc7ff;
 }
 .bbfx .market-settle b {
-  font-size: 11px;
+  font-size: 13px;
 }
 .bbfx .flow-svg {
   position: absolute;
@@ -408,8 +408,8 @@
 }
 .bbfx .route-request span,
 .bbfx .route-result span {
-  font: 700 8px/1 var(--mono);
-  letter-spacing: 0.13em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .route-request b,
@@ -421,7 +421,7 @@
 .bbfx .route-request small,
 .bbfx .route-result small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
 }
 .bbfx .route-result {
   background: var(--ink);
@@ -460,15 +460,15 @@
   box-shadow: 0 7px 18px rgba(8, 104, 255, 0.1);
 }
 .bbfx .route-source span {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
 }
 .bbfx .route-source b {
-  font: 700 10px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: var(--blue-dark);
 }
 .bbfx .route-source small {
-  font: 700 8px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: var(--muted);
 }
 .bbfx .route-rationale {
@@ -484,7 +484,7 @@
 .bbfx .route-rationale div {
   background: #fff;
   padding: 14px;
-  font-size: 10px;
+  font-size: 13px;
   color: #5d687d;
 }
 .bbfx .route-rationale b {
@@ -516,8 +516,8 @@
   color: #fff;
 }
 .bbfx .plane span {
-  font: 700 9px/1.3 var(--mono);
-  letter-spacing: 0.12em;
+  font: 700 13px/1.3 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .plane:nth-child(3) span {
@@ -530,7 +530,7 @@
   max-width: 12ch;
 }
 .bbfx .plane p {
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 20px;
 }
 .bbfx .plane:nth-child(3) p {
@@ -581,8 +581,8 @@
   color: #fff;
 }
 .bbfx .glass-label {
-  font: 700 8px/1 var(--mono);
-  letter-spacing: 0.13em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .glass-chain .glass-label {
@@ -612,18 +612,18 @@
   place-items: center;
   background: #eaf4ff;
   color: var(--blue-dark);
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
 }
 .bbfx .glass-row span {
-  font-size: 11px;
+  font-size: 13px;
 }
 .bbfx .glass-row b {
-  font: 700 9px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: var(--blue-dark);
 }
 .bbfx .glass-row small {
-  font: 700 7px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: var(--muted);
   border: 1px solid var(--line);
   padding: 3px 5px;
@@ -653,11 +653,11 @@
   writing-mode: vertical-rl;
 }
 .bbfx .glass-wall b {
-  font: 700 9px/1 var(--mono);
-  letter-spacing: 0.16em;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.02em;
   color: #3e5f94;
 }
 .bbfx .glass-wall span {
-  font-size: 9px;
+  font-size: 13px;
   color: #3e5f94;
 }

@@ -23,8 +23,8 @@
 .bbfx .atomic-boundary-callout span,
 .bbfx .settlement-state-grid span,
 .bbfx .settlement-overall span {
-  font: 700 8px/1.25 var(--mono);
-  letter-spacing: 0.13em;
+  font: 700 13px/1.25 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .settlement-board-head b {
@@ -33,7 +33,7 @@
 .bbfx .settlement-board-head p {
   margin: 0;
   max-width: 440px;
-  font-size: 12px;
+  font-size: 14px;
   text-align: right;
 }
 
@@ -81,7 +81,7 @@
   border-radius: 50%;
   background: #eef5ff;
   color: var(--blue-dark);
-  font: 700 9px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   font-style: normal;
 }
 .bbfx .settlement-progress-step.atomic > i {
@@ -102,7 +102,7 @@
 }
 .bbfx .settlement-progress-step small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
 }
 .bbfx .settlement-progress-step.atomic small {
@@ -117,7 +117,7 @@
   border-radius: 999px;
   background: #fff8e9;
   color: #8a6514;
-  font: 700 8px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   font-style: normal;
 }
 .bbfx .settlement-progress-step.atomic em {
@@ -163,7 +163,7 @@
 }
 .bbfx .atomic-boundary-callout p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -188,11 +188,11 @@
 .bbfx .settlement-state-grid b {
   display: block;
   margin-top: 7px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .bbfx .settlement-state-grid p {
   margin: 7px 0 0;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -221,7 +221,7 @@
 }
 .bbfx .settlement-overall p {
   margin: 7px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .bbfx .settlement-overall > div:last-child p {

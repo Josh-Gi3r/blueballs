@@ -48,50 +48,23 @@ export function HeroSection({ ctx }: { ctx: FinalFxContext }) {
     <section className="hero">
       <div className="hero-grid">
         <div className="hero-copy fade-up">
-          <div className="hero-kicker">
-            <i /> FX INFRASTRUCTURE · INTERACTIVE MARKET LAB
-          </div>
-          <h1>Build and operate your own FX market.</h1>
-          <p>
-            Blueballs gives financial institutions one FX control plane for
-            policy, pricing, liquidity, reservation, execution, treasury and
-            reconciliation. Configure a corridor and inspect how the engine
-            builds the route across customer orders, issuers, professional
-            makers, treasury and external venues.
-          </p>
-          <div className="hero-actions">
-            <button
-              className="btn"
-              type="button"
-              onClick={() => scrollTo("walkthrough")}
-            >
-              Run the walkthrough
-            </button>
-            <button
-              className="btn secondary"
-              type="button"
-              onClick={() => scrollTo("inspect")}
-            >
-              Inspect the engine
-            </button>
-          </div>
           <div className="hero-proof">
             <div>
-              <span>LIQUIDITY SOURCES</span>
+              <span>Liquidity</span>
               <b>
                 Customer orders, issuers, professional makers, treasury and
                 external venues can contribute to one quote.
               </b>
             </div>
             <div>
-              <span>FX SETUPS</span>
+              <span>Setup</span>
               <b>
                 Use internal accounts, a payments provider, issuer mint and
                 redemption, open P2P or a token-only route.
               </b>
             </div>
             <div>
-              <span>SETTLEMENT STATUS</span>
+              <span>Settlement</span>
               <b>
                 Every leg keeps its own finality while Blueballs coordinates the
                 complete transaction state.

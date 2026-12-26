@@ -125,25 +125,7 @@ export default function ProofPage({ onNavigate }: ProofPageProps) {
         </nav>
       </header>
 
-      <section className="proof-hero">
-        <div>
-          <span>BLUEBALLS PROOF</span>
-          <h1>Financial infrastructure should show its work.</h1>
-          <p>
-            Blueballs keeps verification inspectable. The live card below reads
-            the source SHAs reported by the deployed site, banking and FX stack.
-            The rest of this page documents the release gate that must run
-            before a production promotion.
-          </p>
-        </div>
-        <div className="proof-hero-stat">
-          <span>BANKING CONTRACT</span>
-          <b>{TOTAL_ENDPOINTS}</b>
-          <small>documented API operations in the current catalogue</small>
-        </div>
-      </section>
-
-      <section className="proof-live">
+      <section className="proof-live" id="live">
         <div className="proof-section-head">
           <div>
             <span>LIVE DEPLOYMENT</span>

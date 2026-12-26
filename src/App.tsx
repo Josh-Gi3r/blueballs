@@ -624,8 +624,7 @@ export default function App() {
 
   const card: CSSProperties = {
     background: "#FFFFFF",
-    border: "1px solid #D7DBE4",
-    borderRadius: 18,
+    borderRadius: 28,
   };
   const ink: CSSProperties = {
     fontSize: 14,
@@ -650,7 +649,7 @@ export default function App() {
       style={{
         fontFamily: "Archivo, system-ui, sans-serif",
         color: "#07144F",
-        background: "#E8EAEF",
+        background: "#e6ecfa",
         minHeight: "100vh",
         padding: 16,
         display: "flex",
@@ -665,14 +664,14 @@ export default function App() {
         data-pad
         style={{
           width: "100%",
-          maxWidth: 1200,
+          maxWidth: 1360,
           display: "flex",
           alignItems: "center",
           gap: 20,
           flexWrap: "wrap",
           padding: "12px 24px",
           background: "#FFFFFF",
-          border: "1px solid #D7DBE4",
+          border: "1px solid #d5def2",
           borderRadius: 14,
         }}
       >
@@ -690,10 +689,10 @@ export default function App() {
             className="bb-site-brand-tag"
             style={{
               fontFamily: MONO,
-              fontSize: 10,
-              letterSpacing: "0.14em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#7A8296",
-              borderLeft: "1px solid #D7DBE4",
+              borderLeft: "1px solid #d5def2",
               paddingLeft: 11,
             }}
           >
@@ -832,7 +831,7 @@ export default function App() {
       <div
         style={{
           width: "100%",
-          maxWidth: 1200,
+          maxWidth: 1360,
           display: "flex",
           flexDirection: "column",
           gap: 14,
@@ -842,7 +841,7 @@ export default function App() {
         <div
           className="bb-ticker"
           style={{
-            border: "1px solid #D7DBE4",
+            border: "1px solid #d5def2",
             borderRadius: 12,
             overflow: "hidden",
             padding: "9px 0",
@@ -856,8 +855,8 @@ export default function App() {
               width: "max-content",
               animation: "gb-marquee 52s linear infinite",
               fontFamily: MONO,
-              fontSize: 11,
-              letterSpacing: "0.12em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#5B6376",
             }}
           >
@@ -910,8 +909,8 @@ export default function App() {
                     borderRadius: 999,
                     padding: "6px 13px",
                     fontFamily: MONO,
-                    fontSize: 10.5,
-                    letterSpacing: "0.14em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#0647E8",
                   }}
                 >
@@ -976,7 +975,7 @@ export default function App() {
                     onClick={() => setPage("dev")}
                     style={{
                       ...ink,
-                      border: "1px solid #D7DBE4",
+                      border: "1px solid #d5def2",
                       background: "#FFFFFF",
                       color: "#07144F",
                     }}
@@ -993,8 +992,8 @@ export default function App() {
                     paddingTop: 22,
                     borderTop: "1px solid #E7EAF0",
                     fontFamily: MONO,
-                    fontSize: 11,
-                    letterSpacing: "0.08em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#7A8296",
                   }}
                 >
@@ -1029,8 +1028,8 @@ export default function App() {
                     <div
                       style={{
                         fontFamily: MONO,
-                        fontSize: 10.5,
-                        letterSpacing: "0.16em",
+                        fontSize: 13,
+                        letterSpacing: "0.02em",
                         color: "#7A8296",
                       }}
                     >
@@ -1039,7 +1038,7 @@ export default function App() {
                     <div
                       style={{
                         fontFamily: MONO,
-                        fontSize: 11,
+                        fontSize: 13,
                         color: "#0647E8",
                         border: "1px solid #CCE6FF",
                         background: "#EAF4FF",
@@ -1057,7 +1056,7 @@ export default function App() {
                       borderRadius: 14,
                       padding: "20px 22px",
                       fontFamily: MONO,
-                      fontSize: 12.5,
+                      fontSize: 14,
                       lineHeight: 1.85,
                       whiteSpace: "pre",
                       overflowX: "auto",
@@ -1070,7 +1069,7 @@ export default function App() {
                       display: "flex",
                       gap: 22,
                       flexWrap: "wrap",
-                      fontSize: 13,
+                      fontSize: 14,
                       color: "#5B6376",
                     }}
                   >
@@ -1079,8 +1078,8 @@ export default function App() {
                         <span
                           style={{
                             fontFamily: MONO,
-                            fontSize: 10.5,
-                            letterSpacing: "0.12em",
+                            fontSize: 13,
+                            letterSpacing: "0.02em",
                             color: "#7A8296",
                           }}
                         >
@@ -1099,8 +1098,8 @@ export default function App() {
               <div
                 style={{
                   background: "#EDEFF4",
-                  border: "1px solid #D7DBE4",
-                  borderRadius: 18,
+                  border: "1px solid #d5def2",
+                  borderRadius: 24,
                   padding: "22px 20px 20px",
                   display: "flex",
                   flexDirection: "column",
@@ -1129,7 +1128,7 @@ export default function App() {
                     </div>
                     <div
                       style={{
-                        fontSize: 13,
+                        fontSize: 14,
                         lineHeight: 1.5,
                         color: "#5B6376",
                         maxWidth: "34ch",
@@ -1141,8 +1140,8 @@ export default function App() {
                   <div
                     style={{
                       fontFamily: MONO,
-                      fontSize: 10,
-                      letterSpacing: "0.14em",
+                      fontSize: 13,
+                      letterSpacing: "0.02em",
                       color: "#7A8296",
                       whiteSpace: "nowrap",
                       paddingTop: 3,
@@ -1163,11 +1162,11 @@ export default function App() {
                           onClick={show(p.screen!)}
                           style={{
                             cursor: "pointer",
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: 500,
                             padding: "7px 12px",
                             borderRadius: 999,
-                            border: `1px solid ${on ? "#0868FF" : "#D7DBE4"}`,
+                            border: `1px solid ${on ? "#0868FF" : "#d5def2"}`,
                             background: on ? "#0868FF" : "#FFFFFF",
                             color: on ? "#FFFFFF" : "#454B5C",
                           }}
@@ -1201,7 +1200,7 @@ export default function App() {
                     }}
                     style={{
                       background: on ? "#F4F6FB" : "#FFFFFF",
-                      border: `1px solid ${on ? "#0868FF" : "#D7DBE4"}`,
+                      border: `1px solid ${on ? "#0868FF" : "#d5def2"}`,
                       borderRadius: 16,
                       padding: "22px 20px 20px",
                       display: "flex",
@@ -1220,7 +1219,7 @@ export default function App() {
                         border: "1px solid #CCE6FF",
                         color: "#0647E8",
                         fontFamily: MONO,
-                        fontSize: 12,
+                        fontSize: 14,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -1251,7 +1250,7 @@ export default function App() {
                         marginTop: "auto",
                         paddingTop: 12,
                         fontFamily: MONO,
-                        fontSize: 10.5,
+                        fontSize: 13,
                         color: "#7A8296",
                       }}
                     >
@@ -1276,8 +1275,8 @@ export default function App() {
                 <div
                   style={{
                     fontFamily: MONO,
-                    fontSize: 10.5,
-                    letterSpacing: "0.16em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#7A8296",
                     marginBottom: 16,
                   }}
@@ -1290,7 +1289,7 @@ export default function App() {
                     color: "#E4E7EE",
                     borderRadius: 12,
                     fontFamily: MONO,
-                    fontSize: 12.5,
+                    fontSize: 14,
                     lineHeight: 1.8,
                     padding: "20px 22px",
                     whiteSpace: "pre",
@@ -1321,8 +1320,8 @@ export default function App() {
                   <div
                     style={{
                       fontFamily: MONO,
-                      fontSize: 10.5,
-                      letterSpacing: "0.16em",
+                      fontSize: 13,
+                      letterSpacing: "0.02em",
                       color: "#7A8296",
                     }}
                   >
@@ -1331,8 +1330,8 @@ export default function App() {
                   <div
                     style={{
                       fontFamily: MONO,
-                      fontSize: 9.5,
-                      letterSpacing: "0.1em",
+                      fontSize: 13,
+                      letterSpacing: "0.02em",
                       color: "#7A8296",
                     }}
                   >
@@ -1374,7 +1373,7 @@ export default function App() {
               style={{
                 background: "#0868FF",
                 color: "#FFFFFF",
-                borderRadius: 18,
+                borderRadius: 24,
                 padding: "42px 44px",
                 display: "flex",
                 flexWrap: "wrap",
@@ -1431,53 +1430,6 @@ export default function App() {
         {/* ================= PRODUCTS ================= */}
         {page === "products" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <div data-pad style={{ ...card, padding: "46px 46px 40px" }}>
-              <div
-                style={{
-                  fontFamily: MONO,
-                  fontSize: 10.5,
-                  letterSpacing: "0.18em",
-                  color: "#7A8296",
-                }}
-              >
-                PRODUCTS
-              </div>
-              <h1
-                style={{
-                  margin: "14px 0 12px",
-                  fontSize: "clamp(28px, 3.2vw, 42px)",
-                  fontWeight: 600,
-                  letterSpacing: "-0.035em",
-                }}
-              >
-                Banking product models you can run and inspect.
-              </h1>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 17,
-                  lineHeight: 1.62,
-                  maxWidth: "64ch",
-                  color: "#454B5C",
-                }}
-              >
-                The repository models accounts, cards, transfers, onboarding,
-                ledger, wallets and more behind one reference API. Use these
-                flows as a starting point, then connect the services and
-                controls required for production.
-              </p>
-            </div>
-            <div
-              style={{
-                fontFamily: MONO,
-                fontSize: 10.5,
-                letterSpacing: "0.16em",
-                color: "#7A8296",
-                margin: "6px 2px 0",
-              }}
-            >
-              {products.length} REFERENCE MODULES · EXAMPLE SCREEN + API REQUEST
-            </div>
             <div className="bb-screen-grid">
               {products.map((p) => (
                 <div
@@ -1510,7 +1462,7 @@ export default function App() {
                           border: "1px solid #CCE6FF",
                           color: "#0647E8",
                           fontFamily: MONO,
-                          fontSize: 12,
+                          fontSize: 14,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -1531,8 +1483,8 @@ export default function App() {
                     <div
                       style={{
                         fontFamily: MONO,
-                        fontSize: 9.5,
-                        letterSpacing: "0.14em",
+                        fontSize: 13,
+                        letterSpacing: "0.02em",
                         color: "#0647E8",
                         background: "#EAF4FF",
                         border: "1px solid #CCE6FF",
@@ -1559,7 +1511,7 @@ export default function App() {
                   <div
                     style={{
                       background: "#EDEFF4",
-                      border: "1px solid #D7DBE4",
+                      border: "1px solid #d5def2",
                       borderRadius: 14,
                       padding: "16px 0",
                     }}
@@ -1580,14 +1532,14 @@ export default function App() {
                           gap: 10,
                           padding: "7px 0",
                           borderTop: "1px solid #E7EAF0",
-                          fontSize: 12.5,
+                          fontSize: 14,
                         }}
                       >
                         <span
                           style={{
                             fontFamily: MONO,
-                            fontSize: 10,
-                            letterSpacing: "0.1em",
+                            fontSize: 13,
+                            letterSpacing: "0.02em",
                             color: "#7A8296",
                           }}
                         >
@@ -1608,7 +1560,7 @@ export default function App() {
                       borderRadius: 12,
                       padding: "14px 16px",
                       fontFamily: MONO,
-                      fontSize: 11.5,
+                      fontSize: 14,
                       lineHeight: 1.8,
                       whiteSpace: "pre",
                       overflowX: "auto",
@@ -1630,7 +1582,7 @@ export default function App() {
                     <span
                       style={{
                         fontFamily: MONO,
-                        fontSize: 10.5,
+                        fontSize: 13,
                         color: "#7A8296",
                       }}
                     >
@@ -1641,8 +1593,8 @@ export default function App() {
                       onClick={() => setPage("dev")}
                       style={{
                         fontFamily: MONO,
-                        fontSize: 10,
-                        letterSpacing: "0.08em",
+                        fontSize: 13,
+                        letterSpacing: "0.02em",
                         color: "#0647E8",
                         background: "none",
                         border: "none",
@@ -1677,8 +1629,8 @@ export default function App() {
                 <div
                   style={{
                     fontFamily: MONO,
-                    fontSize: 10.5,
-                    letterSpacing: "0.16em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#7A8296",
                   }}
                 >
@@ -1709,7 +1661,7 @@ export default function App() {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 11,
+                  fontSize: 13,
                   color: "#0647E8",
                   whiteSpace: "nowrap",
                 }}
@@ -1738,8 +1690,8 @@ export default function App() {
                   <div
                     style={{
                       fontFamily: MONO,
-                      fontSize: 10.5,
-                      letterSpacing: "0.18em",
+                      fontSize: 13,
+                      letterSpacing: "0.02em",
                       color: "#7A8296",
                     }}
                   >
@@ -1765,7 +1717,7 @@ export default function App() {
                     fontWeight: 500,
                     padding: "10px 18px",
                     cursor: "pointer",
-                    border: "1px solid #D7DBE4",
+                    border: "1px solid #d5def2",
                     borderRadius: 10,
                     background: "#FFFFFF",
                     color: "#07144F",
@@ -1828,7 +1780,7 @@ export default function App() {
                       <div
                         style={{
                           fontFamily: MONO,
-                          fontSize: 10,
+                          fontSize: 13,
                           color: "#0647E8",
                           background: "#EAF4FF",
                           border: "1px solid #CCE6FF",
@@ -1842,7 +1794,7 @@ export default function App() {
                     </div>
                     <div
                       style={{
-                        fontSize: 12.5,
+                        fontSize: 14,
                         lineHeight: 1.5,
                         color: "#5B6376",
                       }}
@@ -1859,8 +1811,8 @@ export default function App() {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10.5,
-                  letterSpacing: "0.16em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#7A8296",
                   marginBottom: 16,
                 }}
@@ -1876,7 +1828,7 @@ export default function App() {
                       borderRadius: 999,
                       padding: "8px 16px",
                       fontFamily: MONO,
-                      fontSize: 11.5,
+                      fontSize: 14,
                       color: "#454B5C",
                     }}
                     hover={{
@@ -1910,8 +1862,8 @@ export default function App() {
                 style={{
                   padding: "0 22px 12px",
                   fontFamily: MONO,
-                  fontSize: 10,
-                  letterSpacing: "0.18em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#7A8296",
                 }}
               >
@@ -1956,7 +1908,7 @@ export default function App() {
                     borderTop: "1px solid #E7EAF0",
                     paddingTop: 14,
                     fontFamily: MONO,
-                    fontSize: 11,
+                    fontSize: 13,
                     lineHeight: 1.7,
                     color: "#5B6376",
                   }}
@@ -1970,54 +1922,6 @@ export default function App() {
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div
                 id="doc-overview"
-                data-pad
-                style={{
-                  ...card,
-                  padding: "42px 40px 36px",
-                  scrollMarginTop: 90,
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: MONO,
-                    fontSize: 10.5,
-                    letterSpacing: "0.18em",
-                    color: "#7A8296",
-                  }}
-                >
-                  DEVELOPER GUIDE
-                </div>
-                <h1
-                  style={{
-                    margin: "14px 0 12px",
-                    fontSize: "clamp(26px, 3vw, 38px)",
-                    fontWeight: 600,
-                    letterSpacing: "-0.035em",
-                  }}
-                >
-                  Use the reference API.
-                </h1>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: 16.5,
-                    lineHeight: 1.62,
-                    maxWidth: "58ch",
-                    color: "#454B5C",
-                  }}
-                >
-                  Create a sandbox key, send JSON requests with the x-api-key
-                  header and inspect the responses. This is reference behaviour,
-                  not a production banking service.
-                  {" The "}
-                  <a href="/guides" style={{ color: "#0B49D6" }}>
-                    guides
-                  </a>{" "}
-                  walk through accounts, cards, ledgers and stablecoin FX with
-                  commands you can run.
-                </p>
-              </div>
-              <div
                 data-col
                 style={{
                   display: "grid",
@@ -2029,10 +1933,10 @@ export default function App() {
                   style={{
                     background: "#07144F",
                     color: "#E4E7EE",
-                    borderRadius: 18,
+                    borderRadius: 24,
                     padding: "24px 26px",
                     fontFamily: MONO,
-                    fontSize: 12.5,
+                    fontSize: 14,
                     lineHeight: 1.85,
                     whiteSpace: "pre",
                     overflowX: "auto",
@@ -2044,10 +1948,10 @@ export default function App() {
                   style={{
                     background: "#07144F",
                     color: "#E4E7EE",
-                    borderRadius: 18,
+                    borderRadius: 24,
                     padding: "24px 26px",
                     fontFamily: MONO,
-                    fontSize: 12.5,
+                    fontSize: 14,
                     lineHeight: 1.85,
                     whiteSpace: "pre",
                     overflowX: "auto",
@@ -2078,8 +1982,8 @@ export default function App() {
                   <div
                     style={{
                       fontFamily: MONO,
-                      fontSize: 10.5,
-                      letterSpacing: "0.16em",
+                      fontSize: 13,
+                      letterSpacing: "0.02em",
                       color: "#7A8296",
                     }}
                   >
@@ -2092,7 +1996,7 @@ export default function App() {
                     <div
                       style={{
                         fontFamily: MONO,
-                        fontSize: 11,
+                        fontSize: 13,
                         color: "#0647E8",
                       }}
                     >
@@ -2169,7 +2073,7 @@ export default function App() {
                       <span
                         style={{
                           fontFamily: MONO,
-                          fontSize: 10.5,
+                          fontSize: 13,
                           color: "#7A8296",
                         }}
                       >
@@ -2206,14 +2110,14 @@ export default function App() {
                             <div
                               style={{
                                 fontFamily: MONO,
-                                fontSize: 10.5,
+                                fontSize: 13,
                                 letterSpacing: "0.06em",
                                 color: VERB_COLOR[e.verb],
                               }}
                             >
                               {e.verb}
                             </div>
-                            <div style={{ fontFamily: MONO, fontSize: 12.5 }}>
+                            <div style={{ fontFamily: MONO, fontSize: 14 }}>
                               {e.path}
                             </div>
                             <div style={{ fontSize: 13.5, color: "#454B5C" }}>
@@ -2222,7 +2126,7 @@ export default function App() {
                             <div
                               style={{
                                 fontFamily: MONO,
-                                fontSize: 10,
+                                fontSize: 13,
                                 color:
                                   e.access === "PUBLIC" ? "#2E7D53" : "#7A8296",
                               }}
@@ -2267,8 +2171,8 @@ export default function App() {
                     <div
                       style={{
                         fontFamily: MONO,
-                        fontSize: 10,
-                        letterSpacing: "0.16em",
+                        fontSize: 13,
+                        letterSpacing: "0.02em",
                         color: "#7A8296",
                       }}
                     >
@@ -2314,8 +2218,8 @@ export default function App() {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10.5,
-                  letterSpacing: "0.18em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#7A8296",
                 }}
               >
@@ -2362,7 +2266,7 @@ export default function App() {
                   style={{
                     ...ink,
                     display: "inline-block",
-                    border: "1px solid #D7DBE4",
+                    border: "1px solid #d5def2",
                     background: "#FFFFFF",
                     color: "#07144F",
                   }}
@@ -2387,8 +2291,8 @@ export default function App() {
                 <div
                   style={{
                     fontFamily: MONO,
-                    fontSize: 10,
-                    letterSpacing: "0.18em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#7A8296",
                     marginBottom: 12,
                   }}
@@ -2432,10 +2336,10 @@ export default function App() {
                   display: "block",
                   background: "#07144F",
                   color: "#E4E7EE",
-                  borderRadius: 18,
+                  borderRadius: 24,
                   padding: "22px 24px",
                   fontFamily: MONO,
-                  fontSize: 12,
+                  fontSize: 14,
                   lineHeight: 1.85,
                 }}
               >
@@ -2458,7 +2362,7 @@ export default function App() {
               gap: 12,
               background: "#07144F",
               color: "#FFFFFF",
-              borderRadius: 18,
+              borderRadius: 24,
             }}
           >
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -2476,8 +2380,8 @@ export default function App() {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10.5,
-                  letterSpacing: "0.08em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#8F98AC",
                   marginTop: 6,
                 }}
@@ -2493,8 +2397,8 @@ export default function App() {
                 <div
                   style={{
                     fontFamily: MONO,
-                    fontSize: 10,
-                    letterSpacing: "0.16em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: "#8F98AC",
                   }}
                 >

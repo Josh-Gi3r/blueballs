@@ -59,15 +59,6 @@ export default function FxCheckPage({
 
   return (
     <main className="fxc-page">
-      <section className="fxc-hero">
-        <h1>See which FX payments cancel out.</h1>
-        <p>
-          Payments in different currencies can settle one another, even when no
-          two of them match. Only the leftover needs a dealer. Paste yours and
-          watch it happen.
-        </p>
-      </section>
-
       <section className="fxc-work">
         <div className="fxc-input">
           <label htmlFor="fxc-payments">

@@ -1,7 +1,6 @@
 .bp-stage {
   position: relative;
   overflow: hidden;
-  margin-top: 16px;
   background: #07144f;
   color: #fff;
   font-family: Archivo, system-ui, sans-serif;
@@ -31,11 +30,11 @@
     "pick phone" 1fr
     "tabs tabs" auto / minmax(0, 1fr) 300px;
   gap: 24px 64px;
-  max-width: 1200px;
+  max-width: 1360px;
   box-sizing: border-box;
-  min-height: calc(100dvh - 102px);
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 40px 0 28px;
+  padding: 112px 0 28px;
   width: calc(100% - 32px);
 }
 .bp-in h1 {
@@ -202,7 +201,7 @@
 .bp-example {
   margin-top: auto;
   color: #4e576b;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 .bp-tabs {
@@ -251,7 +250,7 @@
   display: grid;
   grid-template-columns: 1.7fr 1fr;
   gap: 40px 72px;
-  max-width: 1200px;
+  max-width: 1360px;
   box-sizing: border-box;
   margin: 0 auto;
   width: calc(100% - 32px);
@@ -303,7 +302,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   width: calc(100% - 32px);
-  max-width: 1200px;
+  max-width: 1360px;
   margin: 0 auto;
   font-family: Archivo, system-ui, sans-serif;
 }

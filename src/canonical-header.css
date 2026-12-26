@@ -1,34 +1,36 @@
 .bb-canonical-frame {
   min-height: 100vh;
-  background: #e8eaef;
+  background: #e6ecfa;
 }
 
 .bb-canonical-header-wrap {
-  padding: 16px 16px 0;
+  position: sticky;
+  z-index: 60;
+  top: 0;
+  height: 0;
 }
 
 .bb-canonical-header {
-  font-family: Archivo, system-ui, sans-serif;
-  width: 100%;
-  max-width: 1200px;
+  position: absolute;
+  inset: 16px 0 auto;
+  width: min(1424px, 100% - 32px);
   margin: 0 auto;
-  min-height: 70px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
-  border: 1px solid #d7dbe4;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(7, 20, 79, 0.05);
+  gap: 16px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 8px 32px -12px rgba(7, 20, 79, 0.35);
+  font-family: Archivo, system-ui, sans-serif;
 }
 
 .bb-canonical-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   flex: 0 0 auto;
-  margin: 0;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -36,22 +38,11 @@
   cursor: pointer;
 }
 
-.bb-canonical-brand > span:last-child {
-  padding-left: 10px;
-  border-left: 1px solid #d7dbe4;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: #7a8296;
-  white-space: nowrap;
-}
-
 .bb-canonical-nav {
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 1px;
+  justify-content: center;
   flex: 1 1 auto;
   white-space: nowrap;
 }
@@ -64,37 +55,40 @@
 
 .bb-canonical-nav button {
   flex: 0 0 auto;
-  padding: 9px 9px;
+  min-height: 44px;
+  padding: 0 clamp(8px, 0.85vw, 13px);
   border: 0;
-  border-radius: 8px;
+  border-radius: 99px;
   background: transparent;
-  color: #5b6376;
-  font-size: 12.5px;
+  color: #07144f;
+  font-size: 15.5px;
   font-weight: 500;
 }
 
-.bb-canonical-nav button:hover,
-.bb-canonical-nav button[aria-current="page"] {
-  background: #f0f2f7;
-  color: #07144f;
+.bb-canonical-nav button:hover {
+  color: #0a4dff;
 }
 
 .bb-canonical-nav button[aria-current="page"] {
-  font-weight: 600;
+  background: #e6ecfa;
 }
 
 .bb-canonical-cta {
   flex: 0 0 auto;
-  min-height: 40px;
-  padding: 9px 14px;
-  border: 1px solid #07144f;
-  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 99px;
   background: #07144f;
   color: #ffffff;
-  font-size: 12.5px;
+  font-size: 15.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.bb-canonical-cta:hover {
+  background: #0a4dff;
 }
 
 .bb-canonical-menu-button,
@@ -117,16 +111,14 @@
 @media (max-width: 1280px) {
   .bb-canonical-header {
     flex-wrap: wrap;
-    min-height: 64px;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 8px 8px 8px 20px;
   }
 
   .bb-canonical-brand {
     flex: 1 1 auto;
   }
 
-  .bb-canonical-brand > span:last-child,
   .bb-canonical-nav,
   .bb-canonical-cta {
     display: none;
@@ -142,9 +134,9 @@
     flex-direction: column;
     gap: 5px;
     padding: 0;
-    border: 1px solid #d7dbe4;
-    border-radius: 11px;
-    background: #f7f8fb;
+    border: 0;
+    border-radius: 99px;
+    background: #e6ecfa;
     cursor: pointer;
   }
 
@@ -209,10 +201,6 @@
 }
 
 @media (max-width: 640px) {
-  .bb-canonical-header-wrap {
-    padding: 10px 10px 0;
-  }
-
   .bb-canonical-mobile-nav {
     grid-template-columns: 1fr;
   }

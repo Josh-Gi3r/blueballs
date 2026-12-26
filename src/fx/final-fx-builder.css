@@ -31,12 +31,12 @@
 .bbfx .fx-backend-node span,
 .bbfx .fx-backend-result span,
 .bbfx .fx-builder-connections-head span {
-  font: 700 8px/1.25 var(--mono);
-  letter-spacing: 0.13em;
+  font: 700 13px/1.25 var(--mono);
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .bbfx .fx-builder-statusbar b {
-  font-size: 12px;
+  font-size: 14px;
 }
 .bbfx .fx-builder-statusbar button {
   margin-left: auto;
@@ -45,7 +45,7 @@
   color: var(--ink);
   border-radius: 999px;
   padding: 8px 12px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -98,7 +98,7 @@
   background: #fff;
   color: var(--ink);
   outline: 0;
-  font-size: 13px;
+  font-size: 14px;
   text-overflow: ellipsis;
 }
 .bbfx .fx-builder-control-card.dark select {
@@ -181,7 +181,7 @@
   align-items: center;
 }
 .bbfx .fx-device-field small {
-  font: 700 11px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   color: #07144f;
 }
 .bbfx .fx-device-field b {
@@ -218,11 +218,11 @@
   align-items: start;
 }
 .bbfx .fx-device-meta span {
-  font-size: 11px;
+  font-size: 13px;
   color: #7a8296;
 }
 .bbfx .fx-device-meta b {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.35;
   text-align: right;
 }
@@ -234,7 +234,7 @@
   border-radius: 12px;
   background: var(--blue);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -242,7 +242,7 @@
   margin-top: 10px;
   text-align: center;
   color: #7a8296;
-  font: 700 8px/1.4 var(--mono);
+  font: 700 13px/1.4 var(--mono);
   letter-spacing: 0.06em;
 }
 
@@ -267,7 +267,7 @@
   display: block;
   margin-top: 6px;
   color: #fff;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.4;
 }
 .bbfx .fx-backend-summary > i {
@@ -303,7 +303,7 @@
   border-radius: 50%;
   background: #15367f;
   color: #7bc7ff;
-  font: 700 9px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   font-style: normal;
 }
 .bbfx .fx-backend-node > div {
@@ -316,12 +316,12 @@
 }
 .bbfx .fx-backend-node b {
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.42;
 }
 .bbfx .fx-backend-node small {
   color: #aab8d8;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.45;
 }
 .bbfx .fx-backend-connector {
@@ -342,7 +342,7 @@
   padding: 5px 7px;
   background: #0a1a55;
   color: #cbd8f6;
-  font: 700 7px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   font-style: normal;
 }
 .bbfx .fx-backend-result {
@@ -367,7 +367,7 @@
   display: block;
   margin-top: 7px;
   color: #9be8bc;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .bbfx .fx-builder-connections {
@@ -392,7 +392,7 @@
 .bbfx .fx-builder-connections-head small {
   max-width: 430px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.45;
   text-align: right;
 }
@@ -426,31 +426,31 @@
 }
 .bbfx .fx-builder-links i {
   color: var(--blue-dark);
-  font: 700 8px/1 var(--mono);
+  font: 700 13px/1 var(--mono);
   font-style: normal;
 }
 .bbfx .fx-builder-links span {
   margin-top: 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 .bbfx .fx-builder-links small {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.35;
 }
 .bbfx .fx-builder-links b {
   margin-top: 7px;
   color: var(--ink);
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.4;
   font-weight: 650;
 }
 .bbfx .fx-builder-links em {
   margin-top: auto;
   color: var(--blue-dark);
-  font-size: 9px;
+  font-size: 13px;
   font-style: normal;
   font-weight: 700;
 }

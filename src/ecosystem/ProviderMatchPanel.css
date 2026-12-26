@@ -22,9 +22,9 @@
 .builder-provider-panel-head span,
 .builder-provider-match-head > div > span {
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: #6170a8;
 }
 
@@ -38,7 +38,7 @@
 .builder-provider-panel-head p {
   margin: 0;
   color: #555d70;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -48,7 +48,7 @@
   background: #07144f;
   color: #fff;
   padding: 10px 13px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -64,7 +64,7 @@
   background: #fff3eb;
   color: #8c3b25;
   padding: 9px 11px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .builder-provider-grid {
@@ -108,14 +108,14 @@
   padding: 4px 6px;
   color: #5b6ba7;
   font:
-    8px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
   text-align: right;
 }
 
 .builder-provider-match > p {
   color: #555d70;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   min-height: 48px;
   margin: 11px 0;
@@ -133,7 +133,7 @@
   background: #fff;
   padding: 4px 6px;
   color: #596173;
-  font-size: 8.5px;
+  font-size: 13px;
 }
 
 .builder-provider-actions {
@@ -152,7 +152,7 @@
   color: #07144f;
   padding: 7px 8px;
   font:
-    600 8.5px "IBM Plex Mono",
+    600 13px "IBM Plex Mono",
     monospace;
   text-align: center;
   display: flex;
@@ -176,7 +176,7 @@
   padding-top: 12px;
   border-top: 1px solid #e5e8ef;
   color: #737b8d;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 

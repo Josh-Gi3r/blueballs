@@ -1,6 +1,6 @@
 .fxc-page {
   min-height: 100vh;
-  background: #e8eaef;
+  background: #e6ecfa;
   color: #07144f;
   padding: 16px;
   display: grid;
@@ -9,7 +9,7 @@
   font-family: Archivo, system-ui, sans-serif;
 }
 .fxc-page > section {
-  width: min(1200px, 100%);
+  width: min(1360px, 100%);
   min-width: 0;
 }
 .fxc-page h1,
@@ -33,29 +33,12 @@
   display: block;
   margin-top: 3px;
   color: #5b6376;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
 }
 .fxc-page :is(button, a, input, textarea):focus-visible {
   outline: 3px solid #0868ff;
   outline-offset: 2px;
-}
-
-.fxc-hero {
-  border-radius: 20px;
-  background: #07144f;
-  padding: clamp(28px, 5vw, 56px);
-}
-.fxc-page .fxc-hero h1 {
-  color: #fff;
-  max-width: 16ch;
-  font-size: clamp(38px, 6vw, 72px);
-  line-height: 1;
-}
-.fxc-page .fxc-hero p {
-  margin-top: 18px;
-  color: #c3cbdf;
-  font-size: 17px;
 }
 
 .fxc-work {
@@ -67,7 +50,7 @@
 .fxc-result,
 .fxc-panel,
 .fxc-numbers {
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 18px;
   background: #fff;
   padding: clamp(20px, 3vw, 30px);
@@ -316,7 +299,7 @@
 }
 .fxc-table thead th {
   color: #5b6376;
-  font-size: 13px;
+  font-size: 14px;
 }
 .fxc-table tfoot :is(th, td) {
   border-bottom: 0;
@@ -384,7 +367,7 @@
   color: #dfe5f5;
   padding: 18px;
   font:
-    13px/1.65 "IBM Plex Mono",
+    14px/1.65 "IBM Plex Mono",
     monospace;
 }
 

@@ -1,0 +1,58 @@
+/* One look for every public page, taken from the home page: blue ground,
+ * borderless white panels, round buttons, one content width. */
+.bb-canonical-content .bb-app-shell,
+.proof-page,
+.fxc-page {
+  min-height: 0 !important;
+  padding-top: 24px !important;
+}
+.bb-canonical-content .bb-ticker {
+  display: none;
+}
+.bb-canonical-content [id] {
+  scroll-margin-top: 96px;
+}
+.bbfx {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 28px;
+}
+.cv-hero,
+.cv-market,
+.cv-patterns,
+.cv-stack,
+.eco-map,
+.eco-directory,
+.eco-bottom,
+.eco-disclaimer,
+.proof-page > section,
+.fxc-page > section > *,
+.fxc-page > section {
+  border-color: transparent !important;
+  border-radius: 28px !important;
+}
+.eco-map {
+  background: #fff;
+}
+@media (min-width: 1000px) {
+  .eco-map-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .eco-map-grid button {
+    min-height: 104px;
+  }
+}
+.eco-map-core strong {
+  max-width: none;
+}
+.bb-canonical-content
+  :is(.eco-page, .proof-page, .fxc-page, .cards-visual-page)
+  :is(
+    .eco-bottom-actions *,
+    .proof-close a,
+    .proof-close button,
+    .fxc-input button
+  ) {
+  border-radius: 99px;
+}

@@ -19,11 +19,11 @@ export default function Journey() {
 
   const chip = (on: boolean): CSSProperties => ({
     cursor: "pointer",
-    fontSize: 12.5,
+    fontSize: 14,
     fontWeight: 500,
     padding: "8px 14px",
     borderRadius: 999,
-    border: `1px solid ${on ? "#0868FF" : "#D7DBE4"}`,
+    border: `1px solid ${on ? "#0868FF" : "#d5def2"}`,
     background: on ? "#0868FF" : "#FFFFFF",
     color: on ? "#FFFFFF" : "#454B5C",
     whiteSpace: "nowrap",
@@ -34,7 +34,7 @@ export default function Journey() {
       data-pad
       style={{
         background: "#FFFFFF",
-        border: "1px solid #D7DBE4",
+        border: "1px solid #d5def2",
         borderRadius: 18,
         padding: "34px 34px 30px",
       }}
@@ -52,8 +52,8 @@ export default function Journey() {
           <div
             style={{
               fontFamily: MONO,
-              fontSize: 10.5,
-              letterSpacing: "0.18em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#7A8296",
             }}
           >
@@ -70,7 +70,7 @@ export default function Journey() {
             From API call to customer experience.
           </h2>
         </div>
-        <div style={{ fontFamily: MONO, fontSize: 11, color: "#7A8296" }}>
+        <div style={{ fontFamily: MONO, fontSize: 13, color: "#7A8296" }}>
           {JOURNEYS.length} FLOWS
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function Journey() {
             <span
               style={{
                 fontFamily: MONO,
-                fontSize: 10,
+                fontSize: 13,
                 marginLeft: 7,
                 opacity: 0.75,
               }}
@@ -128,7 +128,7 @@ export default function Journey() {
           <div
             style={{
               background: "#EDEFF4",
-              border: "1px solid #D7DBE4",
+              border: "1px solid #d5def2",
               borderRadius: 18,
               padding: "22px 20px",
               display: "flex",
@@ -162,7 +162,7 @@ export default function Journey() {
                     justifyContent: "space-between",
                     alignItems: "center",
                     padding: "13px 24px 4px",
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: 600,
                     letterSpacing: "-0.01em",
                   }}
@@ -174,7 +174,7 @@ export default function Journey() {
                       gap: 5,
                       alignItems: "center",
                       fontFamily: MONO,
-                      fontSize: 10,
+                      fontSize: 13,
                     }}
                   >
                     <span>▮▮▮</span>
@@ -210,11 +210,11 @@ export default function Journey() {
                 <span
                   style={{
                     fontFamily: MONO,
-                    fontSize: 10,
-                    letterSpacing: "0.1em",
+                    fontSize: 13,
+                    letterSpacing: "0.02em",
                     color: meta.live ? "#2E7D53" : "#7A8296",
                     background: meta.live ? "#E3F1E9" : "#ECEEF2",
-                    border: `1px solid ${meta.live ? "#BFE0CD" : "#D7DBE4"}`,
+                    border: `1px solid ${meta.live ? "#BFE0CD" : "#d5def2"}`,
                     borderRadius: 999,
                     padding: "3px 9px",
                   }}
@@ -247,8 +247,8 @@ export default function Journey() {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10.5,
-                  letterSpacing: "0.16em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   color: "#7A8296",
                 }}
               >
@@ -257,7 +257,7 @@ export default function Journey() {
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 11,
+                  fontSize: 13,
                   color: "#0647E8",
                   border: "1px solid #CCE6FF",
                   background: "#EAF4FF",
@@ -322,11 +322,11 @@ export default function Journey() {
                 onClick={() => setStep(Math.max(0, step - 1))}
                 disabled={step === 0}
                 style={{
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 500,
                   padding: "10px 16px",
                   borderRadius: 10,
-                  border: "1px solid #D7DBE4",
+                  border: "1px solid #d5def2",
                   background: "#FFFFFF",
                   color: step === 0 ? "#B4BAC8" : "#07144F",
                   cursor: step === 0 ? "default" : "pointer",
@@ -338,7 +338,7 @@ export default function Journey() {
                 onClick={() => setStep(Math.min(screens.length - 1, step + 1))}
                 disabled={step >= screens.length - 1}
                 style={{
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 500,
                   padding: "10px 18px",
                   borderRadius: 10,

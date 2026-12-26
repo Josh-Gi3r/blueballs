@@ -46,6 +46,7 @@ const credit = (amount, currency, variable = "ACCOUNT") => ({
 export const GUIDES = [
   {
     slug: "open-source-banking-api",
+    photo: "studio",
     title: "Open-source banking API: what it does and how to run one",
     question: "What is an open-source banking API?",
     answer:
@@ -123,6 +124,7 @@ export const GUIDES = [
   },
   {
     slug: "neobank-tech-stack",
+    photo: "tower",
     title: "Neobank tech stack: the parts you need, and which to own",
     question: "What do you need to build a neobank?",
     answer:
@@ -217,6 +219,7 @@ export const GUIDES = [
   },
   {
     slug: "stablecoin-card-programme",
+    photo: "cafe",
     title: "How a stablecoin card programme works, with API examples",
     question: "How does a stablecoin card work?",
     answer:
@@ -331,6 +334,7 @@ export const GUIDES = [
   },
   {
     slug: "double-entry-ledger",
+    photo: "hall",
     title: "Double-entry ledger for fintech: how balances stay correct",
     question: "Why do financial products use a double-entry ledger?",
     answer:
@@ -407,6 +411,7 @@ export const GUIDES = [
   },
   {
     slug: "stablecoin-fx",
+    photo: "port",
     title: "Stablecoin FX: how exchange between digital currencies works",
     question: "What is stablecoin FX?",
     answer:
@@ -479,6 +484,7 @@ export const GUIDES = [
   },
   {
     slug: "fx-netting",
+    photo: "ferry",
     title: "FX netting: how payments in many currencies cancel out",
     question: "What is multi-currency netting?",
     answer:
@@ -568,6 +574,7 @@ export const GUIDES = [
   },
   {
     slug: "connect-payment-provider",
+    photo: "workshop",
     title: "How to connect a payment provider without locking in your product",
     question: "How do you connect a payment provider to a banking core?",
     answer:
@@ -693,8 +700,8 @@ const links = (list, current) =>
     .join("");
 const HEADER = `<header><a class="brand" href="/home"><img src="/blueballs-mark.svg" alt="" width="14" height="28">Blueballs</a><nav aria-label="Main">${links(NAV, "/guides")}</nav><a class="cta" href="/sandbox">Try the sandbox</a><details><summary>Menu</summary><nav aria-label="Main, small screens">${links([...NAV, ["Try the sandbox", "/sandbox"]], "/guides")}</nav></details></header>`;
 const FOOT = `<footer><p><b>Blueballs</b>Open-source software under the MIT licence. It is not a bank, and nothing here is legal or financial advice.</p>${FOOTER.map(([title, list]) => `<nav aria-label="${title}"><h2>${title}</h2>${links(list)}</nav>`).join("")}</footer>`;
-const CHROME = `header{position:relative;display:flex;align-items:center;gap:14px;max-width:1200px;min-height:70px;margin:16px auto;padding:12px 18px;border:1px solid #D7DBE4;border-radius:14px;background:#fff}header a{text-decoration:none;color:#4E576B}.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:#07144F!important}header>nav{display:flex;justify-content:flex-end;flex:1;white-space:nowrap}header>nav a{padding:9px;border-radius:8px;font-size:13px;font-weight:500}header nav a:hover,header [aria-current]{background:#F0F2F7;color:#07144F}.cta{padding:9px 14px;border-radius:10px;background:#07144F;color:#fff!important;font-size:13px;font-weight:600;white-space:nowrap}details{display:none;margin-left:auto}summary{padding:10px 16px;border:1px solid #D7DBE4;border-radius:11px;font-weight:600;font-size:16px;color:#07144F;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details nav{position:absolute;z-index:2;left:0;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;border:1px solid #D7DBE4;border-radius:14px;background:#fff;box-shadow:0 20px 40px -16px rgba(7,20,79,.35)}details nav a{padding:12px;border-radius:9px;font-size:16px}footer{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;max-width:1200px;margin:16px auto;padding:36px;border-radius:18px;background:#07144F;color:#C5CAD7;font-size:16px}footer p{max-width:34ch;margin:0}footer b{display:block;color:#fff;font-size:18px;margin-bottom:8px}footer nav{display:grid;align-content:start}footer h2{margin:0 0 6px;color:#C5CAD7;font-size:15px;font-weight:500;letter-spacing:0}footer a{padding:6px 0;color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}@media(max-width:1280px){header{margin:10px}header>nav,header>.cta{display:none}details{display:block}footer{margin:16px}}@media(max-width:760px){footer{grid-template-columns:1fr 1fr;padding:26px 22px}footer p{grid-column:1/-1}}`;
-const STYLE = `:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#EEF0F5;color:#2B3350;font:17px/1.65 Archivo,system-ui,sans-serif}a{color:#0647E8}a:focus-visible{outline:3px solid #0647E8;outline-offset:3px}main{max-width:820px;margin:0 auto;padding:0 24px}main{background:#fff;border-radius:16px;padding-top:44px;padding-bottom:52px}h1,h2,h3{color:#07144F;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(34px,6vw,50px);margin:0 0 18px}h2{font-size:28px;margin:48px 0 14px}h3{font-size:18px;letter-spacing:-.01em;margin:26px 0 8px}.answer{font-size:20px;line-height:1.55;color:#07144F}.meta{color:#5A6480;font-size:15px}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid #DDE2EC}th{color:#07144F}.scroll{overflow-x:auto}pre{background:#07144F;color:#fff;border-radius:10px;padding:18px;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace}li{margin:7px 0}.index{list-style:none;padding:0}.index li{border-bottom:1px solid #DDE2EC;padding:20px 0;margin:0}.index a{font-size:22px;font-weight:600;letter-spacing:-.015em}.index p{margin:6px 0 0}${CHROME}@media(max-width:860px){main{border-radius:0}}`;
+const CHROME = `header{position:fixed;z-index:9;inset:16px 0 auto;width:min(1424px,100% - 32px);margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 24px;border-radius:30px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 32px -12px rgba(7,20,79,.35)}header a{text-decoration:none;color:#07144F}.brand{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;font-size:16px}header>nav{display:flex;justify-content:center;flex:1;white-space:nowrap}header>nav a{display:flex;align-items:center;min-height:44px;padding:0 clamp(8px,.85vw,13px);border-radius:99px;font-size:15.5px;font-weight:500}header nav a:hover{color:#0A4DFF}header [aria-current]{background:#E6ECFA}.cta{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#07144F;color:#fff!important;font-size:15.5px;font-weight:600;white-space:nowrap}.cta:hover{background:#0A4DFF}details{display:none;margin-left:auto}summary{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#E6ECFA;font-weight:600;font-size:16px;color:#07144F;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details nav{position:absolute;left:0;right:0;top:calc(100% + 6px);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;border-radius:28px;background:#fff;box-shadow:0 20px 40px -16px rgba(7,20,79,.35)}details nav a{padding:12px 16px;border-radius:99px;font-size:16px}footer{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;width:min(1360px,100% - 32px);margin:24px auto;padding:44px;border-radius:28px;background:#07144F;color:#C5CAD7;font-size:16px}footer p{max-width:34ch;margin:0}footer b{display:block;color:#fff;font-size:18px;margin-bottom:8px}footer nav{display:grid;align-content:start}footer h2{margin:0 0 6px;color:#C5CAD7;font-size:15px;font-weight:500;letter-spacing:0}footer a{padding:6px 0;color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}@media(max-width:1280px){header>nav,header>.cta{display:none}details{display:block}}@media(max-width:760px){footer{grid-template-columns:1fr 1fr;padding:30px 24px}footer p{grid-column:1/-1}}`;
+const STYLE = `:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#E6ECFA;color:#2B3350;font:18px/1.65 Archivo,system-ui,sans-serif}a{color:#0647E8}a:focus-visible{outline:3px solid #0647E8;outline-offset:3px}h1,h2,h3{color:#07144F;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}.hero{position:relative;display:grid;align-items:end;min-height:min(72vh,680px);overflow:hidden;background:#07144F;color:#fff}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,20,79,.88),rgba(7,20,79,.05) 70%),linear-gradient(0deg,rgba(7,20,79,.7),transparent 45%)}.hero div{position:relative;z-index:1;width:min(1360px,100% - 64px);margin:0 auto;padding:130px 0 56px}.hero h1{max-width:18ch;margin:0;color:#fff;font-size:clamp(38px,4.8vw,70px);line-height:1;letter-spacing:-.045em}.hero p{max-width:54ch;margin:20px 0 0;font-size:19px;line-height:1.5}.hero a{color:#fff}.guide{width:min(920px,100% - 32px);margin:24px auto;padding:20px clamp(22px,6vw,72px) 56px;border-radius:28px;background:#fff}h2{font-size:32px;margin:48px 0 14px}h3{font-size:19px;letter-spacing:-.01em;margin:28px 0 8px}.answer{font-size:21px;line-height:1.55;color:#07144F}table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid #DDE2EC}th{color:#07144F}.scroll{overflow-x:auto}pre{background:#07144F;color:#fff;border-radius:18px;padding:22px;overflow-x:auto;font:15px/1.6 "IBM Plex Mono",ui-monospace,monospace}li{margin:7px 0}.index{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;width:min(1360px,100% - 32px);margin:24px auto;padding:0}.index li{grid-column:span 4;margin:0}.index li:nth-child(-n+4){grid-column:span 6}.index a{display:flex;flex-direction:column;height:100%;border-radius:28px;overflow:hidden;background:#fff;color:#2B3350;text-decoration:none}.index img{width:100%;height:210px;object-fit:cover}.index li:nth-child(-n+4) img{height:300px}.index span{padding:24px 28px 30px}.index b{display:block;margin-bottom:8px;color:#07144F;font-size:25px;line-height:1.15;letter-spacing:-.03em}.index a:hover b{color:#0A4DFF}${CHROME}@media(max-width:860px){.index li,.index li:nth-child(-n+4){grid-column:1/-1}.index li img,.index li:nth-child(-n+4) img{height:200px}.hero:after{background:linear-gradient(0deg,rgba(7,20,79,.94) 35%,rgba(7,20,79,.1) 90%)}.hero div{width:calc(100% - 40px);padding-bottom:36px}h2{font-size:27px}}`;
 
 function section({ heading, text = [], list, table }) {
   const id = heading
@@ -716,14 +723,15 @@ const dateLabel = (iso) =>
     timeZone: "UTC",
   });
 
+const hero = (photo, title, line) =>
+  `<section class="hero"><img src="/next/${photo}.webp" alt="" fetchpriority="high"><div><h1>${esc(title)}</h1><p>${line}</p></div></section>`;
+
 function guideBody(guide) {
-  return `<p class="meta"><a href="/guides">Guides</a> · Updated <time datetime="${guide.updated}">${dateLabel(guide.updated)}</time></p>
-<h1>${esc(guide.title)}</h1>
-<h2 id="answer">${esc(guide.question)}</h2><p class="answer">${esc(guide.answer)}</p>
+  return `<article class="guide"><h2 id="answer">${esc(guide.question)}</h2><p class="answer">${esc(guide.answer)}</p>
 ${guide.sections.map(section).join("\n")}
 <section><h2 id="try-it">${esc(guide.stepsHeading)}</h2><p>These commands run against the free Blueballs sandbox, which uses test data only. You need <code>curl</code> and <code>jq</code>. Run them in order in one terminal.</p>${guide.steps.map((step, index) => `<h3>${index + 1}. ${esc(step.title)}</h3><pre tabindex="0"><code>${esc(stepCommand(step))}</code></pre>`).join("")}<p>Prefer a visual version? <a href="/sandbox">Build it in the sandbox</a>, or read the <a href="/developers">API reference</a>.</p></section>
 <section><h2 id="questions">Common questions</h2>${guide.faq.map(([question, answer]) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join("")}</section>
-<section><h2 id="next">Read next</h2><ul>${guide.related.map((slug) => `<li><a href="/guides/${slug}">${esc(BY_PATH.get(`/guides/${slug}`).title)}</a></li>`).join("")}${guide.external ? `<li><a href="${guide.external.url}">${esc(guide.external.text)}</a></li>` : ""}<li><a href="${SOURCE}">Read the source code</a></li></ul></section>`;
+<section><h2 id="next">Read next</h2><ul>${guide.related.map((slug) => `<li><a href="/guides/${slug}">${esc(BY_PATH.get(`/guides/${slug}`).title)}</a></li>`).join("")}${guide.external ? `<li><a href="${guide.external.url}">${esc(guide.external.text)}</a></li>` : ""}<li><a href="${SOURCE}">Read the source code</a></li></ul></section></article>`;
 }
 
 const INDEX = {
@@ -778,8 +786,12 @@ export function guideDocument(pathname) {
         },
       ];
   const body = guide
-    ? guideBody(guide)
-    : `<h1>${INDEX.title}</h1><p class="answer">${INDEX.description}</p><ul class="index">${GUIDES.map((item) => `<li><a href="/guides/${item.slug}">${esc(item.title)}</a><p>${esc(item.description)}</p></li>`).join("")}</ul>`;
+    ? hero(
+        guide.photo,
+        guide.title,
+        `<a href="/guides">Guides</a>, updated <time datetime="${guide.updated}">${dateLabel(guide.updated)}</time>`,
+      ) + guideBody(guide)
+    : `${hero("farm", INDEX.title, esc(INDEX.description))}<ul class="index">${GUIDES.map((item) => `<li><a href="/guides/${item.slug}"><img src="/next/${item.photo}.webp" alt="" loading="lazy"><span><b>${esc(item.title)}</b>${esc(item.description)}</span></a></li>`).join("")}</ul>`;
   const title = esc(`${page.title} — Blueballs`);
   const description = esc(page.description);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="${guide ? "article" : "website"}"><meta property="og:site_name" content="Blueballs"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/social/home.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/blueballs-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&amp;family=IBM+Plex+Mono&amp;display=swap"><style>${STYLE}</style><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replaceAll("<", "\\u003c")}</script></head><body>${HEADER}<main>${body}</main>${FOOT}</body></html>`;

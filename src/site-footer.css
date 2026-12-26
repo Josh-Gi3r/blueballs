@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: 2fr repeat(3, 1fr);
   gap: 32px;
-  max-width: 1200px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 36px;
   border-radius: 18px;

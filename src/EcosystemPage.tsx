@@ -250,60 +250,6 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
   return (
     <div className="eco-page">
       <section className="eco-hero">
-        <div className="eco-hero-copy">
-          <div className="eco-eyebrow">FINANCIAL INFRASTRUCTURE DIRECTORY</div>
-          <h1>
-            <span>Find the services</span>
-            <span>your product needs.</span>
-          </h1>
-          <p>
-            Research, shortlist and compare companies across banking, identity,
-            payments, cards, custody, stablecoins and FX. Blueballs stays
-            provider-neutral; you decide what powers your product.
-          </p>
-          <div className="eco-hero-actions">
-            <button
-              type="button"
-              onClick={() =>
-                document
-                  .getElementById("eco-directory")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Browse the directory
-            </button>
-            <a
-              href={claimDirectoryHref}
-              target="_blank"
-              rel="noreferrer"
-              className="secondary"
-              onClick={() =>
-                trackGrowthEvent("provider_claim_start", {
-                  provider: "unselected",
-                  source: "directory_hero",
-                })
-              }
-            >
-              Claim a provider profile
-            </a>
-          </div>
-          <div className="eco-hero-guide">
-            <div>
-              <span>DISCOVER</span>
-              <strong>Find infrastructure by capability and market.</strong>
-            </div>
-            <div>
-              <span>DECIDE</span>
-              <strong>Shortlist up to three providers and compare them.</strong>
-            </div>
-            <div>
-              <span>BUILD</span>
-              <strong>
-                Connect the providers you choose behind Blueballs.
-              </strong>
-            </div>
-          </div>
-        </div>
         <CategoryMap
           active={active}
           setActive={(next) => {

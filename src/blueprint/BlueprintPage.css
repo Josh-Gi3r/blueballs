@@ -1,7 +1,7 @@
 .shared-blueprint-page {
   --blueprint-accent: #0868ff;
   min-height: 100vh;
-  background: #e8eaef;
+  background: #e6ecfa;
   color: #07144f;
   padding: 16px;
   display: flex;
@@ -14,13 +14,13 @@
 .shared-blueprint-hero,
 .shared-blueprint-architecture,
 .shared-blueprint-privacy {
-  width: min(1200px, 100%);
+  width: min(1360px, 100%);
   margin: 0 auto;
 }
 
 .shared-blueprint-header {
   background: #fff;
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 14px;
   padding: 12px 18px;
   display: flex;
@@ -41,9 +41,9 @@
 .shared-blueprint-privacy span {
   color: #727b90;
   font:
-    9px "IBM Plex Mono",
+    13px "IBM Plex Mono",
     monospace;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
 }
 
 .shared-blueprint-header > div > button {
@@ -52,7 +52,7 @@
   color: #07144f;
   border-radius: 8px;
   padding: 8px 10px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -124,14 +124,14 @@
   flex-direction: column;
   gap: 4px;
   text-align: left;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .shared-blueprint-hero > button small {
   color: #6e7689;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -143,7 +143,7 @@
 
 .shared-blueprint-architecture article {
   background: #fff;
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 14px;
   padding: 19px;
 }
@@ -165,7 +165,7 @@
   padding: 6px 8px;
   background: #f7f8fb;
   color: #26335d;
-  font-size: 10px;
+  font-size: 13px;
   text-transform: capitalize;
 }
 
@@ -173,16 +173,16 @@
   display: block;
   margin-top: 11px;
   color: #8b93a3;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .shared-blueprint-page > .builder-provider-panel {
-  width: min(1200px, 100%);
+  width: min(1360px, 100%);
   margin: 0 auto;
 }
 
 .shared-blueprint-privacy {
-  border: 1px solid #d7dbe4;
+  border: 1px solid #d5def2;
   border-radius: 14px;
   background: #fff;
   padding: 20px;
@@ -206,7 +206,7 @@
 .shared-blueprint-privacy p {
   margin: 0;
   color: #60687a;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 

@@ -41,8 +41,8 @@ export function ApiStatus() {
         alignItems: "center",
         gap: 6,
         fontFamily: MONO,
-        fontSize: 10,
-        letterSpacing: "0.12em",
+        fontSize: 13,
+        letterSpacing: "0.02em",
         color: tone,
         border: `1px solid ${tone}33`,
         background: `${tone}12`,
@@ -98,8 +98,8 @@ export function KeyIssuer() {
         <div
           style={{
             fontFamily: MONO,
-            fontSize: 9.5,
-            letterSpacing: "0.14em",
+            fontSize: 13,
+            letterSpacing: "0.02em",
             color: "#0647E8",
             marginBottom: 7,
           }}
@@ -110,7 +110,7 @@ export function KeyIssuer() {
           aria-label={revealed ? "Sandbox key revealed" : "Sandbox key masked"}
           style={{
             fontFamily: MONO,
-            fontSize: 12.5,
+            fontSize: 14,
             wordBreak: "break-all",
             color: "#07144F",
           }}
@@ -129,8 +129,8 @@ export function KeyIssuer() {
             onClick={() => setRevealed((current) => !current)}
             style={{
               fontFamily: MONO,
-              fontSize: 10.5,
-              letterSpacing: "0.08em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#0647E8",
               background: "none",
               border: "none",
@@ -146,8 +146,8 @@ export function KeyIssuer() {
             }}
             style={{
               fontFamily: MONO,
-              fontSize: 10.5,
-              letterSpacing: "0.08em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#0647E8",
               background: "none",
               border: "none",
@@ -164,8 +164,8 @@ export function KeyIssuer() {
             }}
             style={{
               fontFamily: MONO,
-              fontSize: 10.5,
-              letterSpacing: "0.08em",
+              fontSize: 13,
+              letterSpacing: "0.02em",
               color: "#7A8296",
               background: "none",
               border: "none",
@@ -175,7 +175,7 @@ export function KeyIssuer() {
           >
             REMOVE FROM BROWSER
           </button>
-          <span style={{ fontSize: 12, color: "#5B6376" }}>
+          <span style={{ fontSize: 14, color: "#5B6376" }}>
             The requests below now use this key.
           </span>
         </div>
@@ -225,7 +225,7 @@ export function KeyIssuer() {
         {busy ? "Issuing…" : "Get a sandbox key"}
       </button>
       {err && (
-        <div style={{ fontSize: 13, color: "#B4453C", flexBasis: "100%" }}>
+        <div style={{ fontSize: 14, color: "#B4453C", flexBasis: "100%" }}>
           {err}
         </div>
       )}
@@ -282,8 +282,8 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
     alignItems: "center",
     gap: 5,
     fontFamily: MONO,
-    fontSize: 10,
-    letterSpacing: "0.08em",
+    fontSize: 13,
+    letterSpacing: "0.02em",
     cursor: "pointer",
     border: `1px solid ${open ? "#0868FF" : "#DDE1E8"}`,
     borderRadius: 7,
@@ -308,7 +308,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
       >
         <span
           style={{
-            fontSize: 8,
+            fontSize: 13,
             transform: open ? "rotate(90deg)" : "none",
             transition: "transform .12s ease",
             display: "inline-block",
@@ -342,7 +342,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
             <span
               style={{
                 fontFamily: MONO,
-                fontSize: 11,
+                fontSize: 13,
                 color: VERB_COLOR[verb],
                 minWidth: 46,
               }}
@@ -356,7 +356,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
                 flex: "1 1 260px",
                 minWidth: 0,
                 fontFamily: MONO,
-                fontSize: 12.5,
+                fontSize: 14,
                 border: "1px solid #DDE1E8",
                 borderRadius: 8,
                 padding: "8px 10px",
@@ -368,7 +368,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
               onClick={run}
               disabled={busy}
               style={{
-                fontSize: 12.5,
+                fontSize: 14,
                 fontWeight: 500,
                 padding: "8px 18px",
                 cursor: busy ? "wait" : "pointer",
@@ -391,7 +391,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
               style={{
                 width: "100%",
                 fontFamily: MONO,
-                fontSize: 12,
+                fontSize: 14,
                 border: "1px solid #DDE1E8",
                 borderRadius: 8,
                 padding: 10,
@@ -411,8 +411,8 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
                   gap: 12,
                   alignItems: "center",
                   fontFamily: MONO,
-                  fontSize: 10.5,
-                  letterSpacing: "0.08em",
+                  fontSize: 13,
+                  letterSpacing: "0.02em",
                   marginBottom: 6,
                 }}
               >
@@ -430,7 +430,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
                   borderRadius: 10,
                   padding: "14px 16px",
                   fontFamily: MONO,
-                  fontSize: 12,
+                  fontSize: 14,
                   lineHeight: 1.7,
                   overflowX: "auto",
                   maxHeight: 320,

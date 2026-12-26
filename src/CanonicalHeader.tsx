@@ -54,7 +54,6 @@ export default function CanonicalHeader({ children }: { children: ReactNode }) {
               aria-label="Blueballs home"
             >
               <BrandLockup linked={false} />
-              <span>OPEN SOURCE</span>
             </button>
 
             <nav className="bb-canonical-nav" aria-label="Primary navigation">

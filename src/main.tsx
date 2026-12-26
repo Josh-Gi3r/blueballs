@@ -5,6 +5,7 @@ import SiteRoot from "./SiteRoot";
 import { attribution } from "./growth/events";
 import "./index.css";
 import "./header-stability.css";
+import "./site-system.css";
 
 attribution();
 createRoot(document.getElementById("root")!).render(
