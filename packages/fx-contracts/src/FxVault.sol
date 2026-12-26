@@ -1,17 +1,20 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.36;
 
+import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import { SafeERC20 } from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import { ReentrancyGuard } from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-
-import { IERC20Minimal } from "./interfaces/IERC20Minimal.sol";
 
 /// @title Blueballs FX Vault
 /// @notice Segregated token accounting for the FX settlement kernel.
 /// @dev Settlement may only reassign accounted balances. Only account owners withdraw physical tokens.
 contract FxVault is ReentrancyGuard {
+    using SafeERC20 for IERC20;
+
     error NotOwner();
     error NotSettlement();
     error SettlementAlreadySet();
+    error SettlementNotSet();
     error UnsupportedToken();
     error ZeroAddress();
     error ZeroAmount();
@@ -29,8 +32,9 @@ contract FxVault is ReentrancyGuard {
     event SettlementBound(address indexed settlement);
     event WithdrawDelaySet(uint64 previousBlocks, uint64 newBlocks);
     event Deposited(address indexed token, address indexed account, uint256 amount);
-    /// @param requestBlock Block the request was filed. Maturity is this plus the delay in
-    ///        force at execution, so consumers must not cache an absolute unlock height.
+    /// @param requestBlock Block the request was filed. Maturity is this, or a later
+    ///        clock restart, plus the delay in force at execution, so consumers must not
+    ///        cache an absolute unlock height.
     event WithdrawRequested(
         address indexed token,
         address indexed account,
@@ -63,6 +67,16 @@ contract FxVault is ReentrancyGuard {
     /// @dev Zero means immediate withdrawal. The delay never applies to settlement
     ///      `move`, so token-route atomicity is independent of the withdrawal control.
     uint64 public withdrawDelayBlocks;
+
+    /// @notice How long a request stays usable, and the shortest gap between clock restarts.
+    /// @dev Twice the longest delay. It does not depend on the current delay, so the owner
+    ///      cannot expire a request by lowering the delay.
+    uint64 public constant WITHDRAW_REQUEST_WINDOW_BLOCKS = MAX_WITHDRAW_DELAY_BLOCKS * 2;
+
+    /// @notice Block at which raising the delay last restarted the clock on pending requests.
+    /// @dev At most one restart per window. A later raise lengthens the wait but keeps this
+    ///      block, so repeated changes cannot hold a withdrawal back forever.
+    uint256 public withdrawClockRestartedAt;
 
     /// @dev Stores the block the request was filed. Maturity is evaluated against
     ///      the delay in force at execution time so incident-response changes apply
@@ -114,6 +128,11 @@ contract FxVault is ReentrancyGuard {
     /// @dev Only affects participant withdrawals; settlement `move()` is unaffected.
     function setWithdrawDelayBlocks(uint64 blocks_) external onlyOwner {
         if (blocks_ > MAX_WITHDRAW_DELAY_BLOCKS) revert WithdrawDelayTooLong();
+        uint256 restartedAt = withdrawClockRestartedAt;
+        if (
+            blocks_ > withdrawDelayBlocks
+                && (restartedAt == 0 || block.number > restartedAt + WITHDRAW_REQUEST_WINDOW_BLOCKS)
+        ) withdrawClockRestartedAt = block.number;
         emit WithdrawDelaySet(withdrawDelayBlocks, blocks_);
         withdrawDelayBlocks = blocks_;
     }
@@ -123,7 +142,7 @@ contract FxVault is ReentrancyGuard {
     }
 
     function physicalBalance(address token) public view returns (uint256) {
-        return IERC20Minimal(token).balanceOf(address(this));
+        return IERC20(token).balanceOf(address(this));
     }
 
     function surplus(address token) public view returns (uint256) {
@@ -141,11 +160,10 @@ contract FxVault is ReentrancyGuard {
     {
         if (!isSupportedToken[token]) revert UnsupportedToken();
         if (amount == 0) revert ZeroAmount();
+        if (settlement == address(0)) revert SettlementNotSet();
 
         uint256 beforeBalance = physicalBalance(token);
-        if (!IERC20Minimal(token).transferFrom(msg.sender, address(this), amount)) {
-            revert TransferFailed();
-        }
+        IERC20(token).safeTransferFrom(msg.sender, address(this), amount);
         uint256 afterBalance = physicalBalance(token);
 
         if (afterBalance <= beforeBalance) revert TransferFailed();
@@ -159,7 +177,8 @@ contract FxVault is ReentrancyGuard {
     }
 
     /// @notice Request a future withdrawal when a delay is configured.
-    /// @dev A pending request starts the clock but does not lock settlement balance.
+    /// @dev A pending request does not lock settlement balance. Trading below the requested
+    ///      amount cancels it, so it never covers money that arrived later.
     function requestWithdraw(address token, uint256 amount, address recipient) external {
         if (!isSupportedToken[token]) revert UnsupportedToken();
         if (recipient == address(0)) revert ZeroAddress();
@@ -194,7 +213,7 @@ contract FxVault is ReentrancyGuard {
         if (withdrawDelayBlocks != 0) {
             if (req.amount == 0) revert WithdrawNotRequested();
             if (req.amount != amount || req.recipient != recipient) revert WithdrawParamsMismatch();
-            if (block.number < req.requestBlock + withdrawDelayBlocks) revert WithdrawNotMatured();
+            if (block.number < _clockStart(req) + withdrawDelayBlocks) revert WithdrawNotMatured();
             if (_requestExpired(req)) revert WithdrawRequestExpired();
         }
 
@@ -208,7 +227,7 @@ contract FxVault is ReentrancyGuard {
             totalLiabilities[token] -= amount;
         }
 
-        if (!IERC20Minimal(token).transfer(recipient, amount)) revert TransferFailed();
+        IERC20(token).safeTransfer(recipient, amount);
         _assertSolvent(token);
 
         emit Withdrawn(token, msg.sender, recipient, amount);
@@ -232,6 +251,11 @@ contract FxVault is ReentrancyGuard {
         }
         _balances[token][to] += amount;
 
+        if (from != to && pendingWithdrawal[token][from].amount > available - amount) {
+            delete pendingWithdrawal[token][from];
+            emit WithdrawCancelled(token, from);
+        }
+
         _assertSolvent(token);
         emit BalanceMoved(token, from, to, amount, settlementRef);
     }
@@ -248,16 +272,21 @@ contract FxVault is ReentrancyGuard {
         if (amount == 0) revert ZeroAmount();
         if (amount > surplus(token)) revert RescueExceedsSurplus();
 
-        if (!IERC20Minimal(token).transfer(recipient, amount)) revert TransferFailed();
+        IERC20(token).safeTransfer(recipient, amount);
         _assertSolvent(token);
 
         emit SurplusRescued(token, recipient, amount);
     }
 
-    /// @notice A request stays valid for one further delay period after it matures.
+    /// @dev A request waits from when it was filed or from the last restart, whichever is later.
+    function _clockStart(PendingWithdrawal memory req) internal view returns (uint256) {
+        uint256 restartedAt = withdrawClockRestartedAt;
+        return req.requestBlock > restartedAt ? req.requestBlock : restartedAt;
+    }
+
     function _requestExpired(PendingWithdrawal memory req) internal view returns (bool) {
         if (withdrawDelayBlocks == 0) return false;
-        return block.number > req.requestBlock + (uint256(withdrawDelayBlocks) * 2);
+        return block.number > _clockStart(req) + WITHDRAW_REQUEST_WINDOW_BLOCKS;
     }
 
     function _assertSolvent(address token) internal view {

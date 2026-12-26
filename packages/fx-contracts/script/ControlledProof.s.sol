@@ -126,16 +126,15 @@ contract ControlledProof is Script {
     function _executeSignedRoute() internal {
         FxTypes.MakerOrder memory order = _makerOrder();
         bytes memory makerSignature = _sign(makerKey, settlement.hashMakerOrder(order));
-        FxTypes.TakerIntent memory intent = _takerIntent();
-        intent.policyAuthorizationHash = router.hashPolicyIntent(intent);
-        bytes memory takerSignature = _sign(takerKey, router.hashTakerIntent(intent));
-
         FxTypes.MakerFill[] memory fills = new FxTypes.MakerFill[](1);
         fills[0] = FxTypes.MakerFill({
             order: order,
             signature: makerSignature,
             makerSellAmount: MAKER_SELL
         });
+        FxTypes.TakerIntent memory intent = _takerIntent(router.hashRoute(fills));
+        intent.policyAuthorizationHash = router.hashPolicyIntent(intent);
+        bytes memory takerSignature = _sign(takerKey, router.hashTakerIntent(intent));
 
         vm.startBroadcast(ownerKey);
         policyRegistry.authorize(
@@ -162,7 +161,7 @@ contract ControlledProof is Script {
         });
     }
 
-    function _takerIntent() internal view returns (FxTypes.TakerIntent memory) {
+    function _takerIntent(bytes32 routeHash) internal view returns (FxTypes.TakerIntent memory) {
         return FxTypes.TakerIntent({
             taker: taker,
             inputToken: address(inputToken),
@@ -172,6 +171,7 @@ contract ControlledProof is Script {
             recipient: taker,
             deadline: uint64(block.timestamp + 1 days),
             nonce: 1,
+            routeHash: routeHash,
             policyAuthorizationHash: bytes32(0)
         });
     }

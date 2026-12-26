@@ -37,11 +37,11 @@ Semantics:
 - `epoch` is checked against the maker's on-chain invalidation floor.
 - `salt` makes otherwise identical orders unique.
 
-Order hash is the canonical EIP-712 digest.
+Order hash is the canonical EIP-712 digest. A production `signatureVerifier` must recompute it from the order and reject a submitted `orderHash` that differs, as well as checking the signature.
 
 ## TakerIntent
 
-A taker authorises a bounded conversion, not a specific list of counterparties.
+A taker authorises a bounded conversion through one exact route.
 
 ```text
 TakerIntent {
@@ -53,6 +53,7 @@ TakerIntent {
   recipient: address
   deadline: uint64
   nonce: uint256
+  routeHash: bytes32
   policyAuthorizationHash: bytes32
 }
 ```
@@ -62,7 +63,8 @@ Semantics:
 - total taker debit must be `<= maxInput`
 - total output delivered must be `>= minOutput`
 - output must go to `recipient`
-- nonce is one-time consumable
+- nonce is one-time consumable, and the taker can cancel it before execution
+- `routeHash` commits to every maker order hash and `makerSellAmount`, in order; a different maker or amount needs a new policy decision and signature
 - `policyAuthorizationHash` binds execution to the institution-approved transaction context where the deployment enables policy attestation enforcement
 
 ## Fill

@@ -43,6 +43,8 @@ Vault-to-Settlement and Settlement-to-Router bindings are one-time operations. C
 
 Only explicitly allowlisted tokens can be deposited.
 
+Tokens that return no value from `transfer` and `transferFrom` are supported. Never allowlist two addresses that share one balance ledger. A token whose issuer can reduce the vault's balance stops withdrawals of that token until the shortfall is covered.
+
 Evaluate each token's transfer behavior, decimals, administrative controls, upgradeability, pausing/blocklist model and issuer/redemption characteristics before adding it to the deployment allowlist.
 
 `FxVault.deposit()` credits the actual physical balance delta received, so transfer-fee behavior cannot create unbacked internal credit. Physical token-transfer paths are reentrancy-guarded, and every successful token movement rechecks vault solvency.
@@ -101,7 +103,7 @@ Makers can invalidate:
 
 Policy authorization is bound to the exact taker intent rather than acting as a bearer credential.
 
-Construct the intended taker constraints with `policyAuthorizationHash = bytes32(0)`, then calculate:
+Set `routeHash` to `AtomicRouter.hashRoute(fills)`, which commits to each maker order and amount in order. Construct the remaining taker constraints with `policyAuthorizationHash = bytes32(0)`, then calculate:
 
 ```text
 AtomicRouter.hashPolicyIntent(intent)
@@ -118,6 +120,7 @@ minOutput
 recipient
 deadline
 nonce
+routeHash
 chain id
 router deployment
 ```
@@ -130,9 +133,9 @@ PolicyAuthorizationRegistry.authorize(policyAuthorizationHash, validUntil, epoch
 
 and then have the taker sign the final `TakerIntent`.
 
-At execution, `AtomicRouter` recomputes the exact policy hash from the current intent and requires equality before consulting the registry. A valid authorization therefore cannot be copied to another taker, pair, amount bound, recipient, nonce, chain or router deployment.
+At execution, `AtomicRouter` recomputes the exact policy hash from the current intent and requires equality before consulting the registry. A valid authorization therefore cannot be copied to another taker, pair, amount bound, recipient, nonce, route, chain or router deployment.
 
-Institution governance can revoke one authorization or advance the minimum policy epoch. Maker and taker signatures alone are insufficient when institution policy authority is expired, revoked, below the active epoch or does not exactly match the signed intent constraints.
+Institution governance can permanently revoke one authorization or advance the minimum policy epoch. Maker and taker signatures alone are insufficient when institution policy authority is expired, revoked, below the active epoch or does not exactly match the signed intent constraints.
 
 ## Taker intent
 
@@ -147,10 +150,11 @@ minOutput
 recipient
 deadline
 nonce
+routeHash
 policyAuthorizationHash
 ```
 
-The nonce is consumed on successful execution. A revert rolls the nonce back with every other state change.
+The nonce is consumed on successful execution. A taker can withdraw a signed intent earlier with `AtomicRouter.cancelNonce(nonce)`. A revert rolls the nonce back with every other state change.
 
 ## Route execution
 
@@ -160,7 +164,7 @@ The nonce is consumed on successful execution. A revert rolls the nonce back wit
 2. recomputes and matches the exact intent-bound policy authorization hash;
 3. validates the registered institution policy authorization;
 4. validates the taker signature;
-5. rejects a used nonce;
+5. rejects a used nonce and any route other than the signed `routeHash`;
 6. verifies every maker order/signature;
 7. enforces cancellation and maker epoch;
 8. moves pre-funded Vault balances for each fill;
@@ -172,6 +176,12 @@ If any fill or final bound fails, the entire EVM transaction reverts.
 ## Withdrawal and incident controls
 
 `FxVault` can operate with immediate withdrawals or an institution-configured withdrawal delay. The delay is capped by the contract and applies only to participant withdrawals, not settlement `move()` operations.
+
+Raising the delay restarts the clock on requests that are already pending. That happens at most once per request window (twice the longest delay), so changing the delay repeatedly cannot hold a withdrawal back for longer. If the delay is raised, removed and raised again inside one window, requests filed in between keep their original clock.
+
+A request covers only balance the account has kept since filing. A trade that takes the balance below the requested amount cancels the request.
+
+Deposits open once `bindSettlement` has been called.
 
 Pending withdrawals are explicit, cancellable and time-bounded. This creates a finite incident-response window while keeping participant withdrawal rights encoded directly in the contract.
 

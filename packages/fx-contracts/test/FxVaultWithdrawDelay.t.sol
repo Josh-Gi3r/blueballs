@@ -50,6 +50,7 @@ contract FxVaultWithdrawDelayTest {
         address[] memory tokens = new address[](1);
         tokens[0] = address(token);
         vault = new FxVault(address(this), tokens);
+        vault.bindSettlement(address(this));
 
         alice = new DelayActor();
         token.mint(address(alice), 100 ether);
@@ -212,7 +213,7 @@ contract FxVaultWithdrawDelayTest {
         alice.requestWithdraw(vault, address(token), 40 ether, address(alice));
 
         // far beyond the request's validity window
-        vm.roll(block.number + 10_000);
+        vm.roll(block.number + vault.WITHDRAW_REQUEST_WINDOW_BLOCKS() + 1);
 
         bool reverted = _expectRevert(
             abi.encodeWithSelector(
@@ -268,5 +269,68 @@ contract FxVaultWithdrawDelayTest {
         // the owner can set it
         vault.setWithdrawDelayBlocks(7);
         require(vault.withdrawDelayBlocks() == 7, "owner set delay");
+    }
+
+    function _withdrawReverts(uint256 amount) internal returns (bool) {
+        return _expectRevert(
+            abi.encodeWithSelector(
+                DelayActor.withdraw.selector, vault, address(token), amount, address(alice)
+            )
+        );
+    }
+
+    /// @dev A request that has already aged past the new delay must still wait for it.
+    function testRaisingDelayRestartsAgedRequests() public {
+        alice.requestWithdraw(vault, address(token), 40 ether, address(alice));
+        vm.roll(block.number + 1500);
+
+        uint256 raisedAt = block.number;
+        vault.setWithdrawDelayBlocks(1000);
+        require(_withdrawReverts(40 ether), "aged request skipped the new delay");
+        vm.roll(raisedAt + 999);
+        require(_withdrawReverts(40 ether), "matured one block early");
+        vm.roll(raisedAt + 1000);
+        alice.withdraw(vault, address(token), 40 ether, address(alice));
+    }
+
+    /// @dev Money that arrives after a request matured needs its own request.
+    function testRequestDoesNotCoverLaterFunds() public {
+        vault.setWithdrawDelayBlocks(10);
+        uint256 filedAt = block.number;
+        alice.requestWithdraw(vault, address(token), 100 ether, address(alice));
+        vault.move(address(token), address(alice), address(this), 1 ether, bytes32("out"));
+        vault.move(address(token), address(this), address(alice), 1 ether, bytes32("in"));
+
+        vm.roll(filedAt + 10);
+        require(_withdrawReverts(100 ether), "old request covered new funds");
+    }
+
+    function testRequestSurvivesTradesThatLeaveItCovered() public {
+        vault.setWithdrawDelayBlocks(10);
+        uint256 filedAt = block.number;
+        alice.requestWithdraw(vault, address(token), 40 ether, address(alice));
+        vault.move(address(token), address(alice), address(this), 60 ether, bytes32("out"));
+
+        vm.roll(filedAt + 10);
+        alice.withdraw(vault, address(token), 40 ether, address(alice));
+    }
+
+    /// @dev The owner changes the delay every block it can, in whichever way hurts most.
+    ///      The withdrawal must still go through within two maximum delays of filing.
+    function testOwnerCannotFreezeWithdrawalsByChangingTheDelay() public {
+        uint64 maxDelay = vault.MAX_WITHDRAW_DELAY_BLOCKS();
+        vault.setWithdrawDelayBlocks(maxDelay);
+        // Let the first restart lapse so the owner holds a fresh one.
+        uint256 filedAt = block.number + vault.WITHDRAW_REQUEST_WINDOW_BLOCKS() + 1;
+        vm.roll(filedAt);
+        alice.requestWithdraw(vault, address(token), 40 ether, address(alice));
+
+        for (uint256 elapsed = maxDelay - 1; elapsed < uint256(maxDelay) * 2 - 1; elapsed += 700) {
+            vm.roll(filedAt + elapsed);
+            vault.setWithdrawDelayBlocks(1);
+            vault.setWithdrawDelayBlocks(maxDelay);
+        }
+        vm.roll(filedAt + uint256(maxDelay) * 2);
+        alice.withdraw(vault, address(token), 40 ether, address(alice));
     }
 }

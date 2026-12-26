@@ -65,4 +65,18 @@ contract PolicyAuthorizationRegistryTest {
         require(revokeReverted, "non-owner revoked policy");
         require(registry.isValid(authorizationHash), "attacker changed authorization");
     }
+
+    function testRevocationIsPermanent() public {
+        bytes32 authorizationHash = keccak256("authorization");
+        registry.revoke(authorizationHash);
+
+        bool reverted;
+        try registry.authorize(authorizationHash, type(uint64).max, 1) {
+            reverted = false;
+        } catch {
+            reverted = true;
+        }
+        require(reverted, "revoked authorization was revived");
+        require(!registry.isValid(authorizationHash), "revoked authorization is valid");
+    }
 }

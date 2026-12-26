@@ -9,6 +9,7 @@ contract PolicyAuthorizationRegistry {
     error ZeroAddress();
     error ZeroAuthorizationHash();
     error AuthorizationExpired();
+    error AuthorizationWasRevoked();
     error EpochBelowMinimum();
     error EpochNotIncreasing();
 
@@ -43,11 +44,13 @@ contract PolicyAuthorizationRegistry {
         if (authorizationHash == bytes32(0)) revert ZeroAuthorizationHash();
         if (validUntil <= block.timestamp) revert AuthorizationExpired();
         if (epoch < minimumEpoch) revert EpochBelowMinimum();
+        if (authorizations[authorizationHash].revoked) revert AuthorizationWasRevoked();
         authorizations[authorizationHash] =
             Authorization({ validUntil: validUntil, epoch: epoch, revoked: false });
         emit AuthorizationGranted(authorizationHash, validUntil, epoch);
     }
 
+    /// @notice Revoke permanently. The same hash can never be authorized again.
     function revoke(bytes32 authorizationHash) external onlyOwner {
         if (authorizationHash == bytes32(0)) revert ZeroAuthorizationHash();
         Authorization storage authorization = authorizations[authorizationHash];

@@ -63,7 +63,7 @@ contract AtomicRouterTest {
 
     function testMultiMakerRouteSettlesWithinSignedBounds() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 1);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 1, fills);
         bytes memory takerSignature = _signTaker(intent, TAKER_PK);
 
         (uint256 totalInput, uint256 totalOutput) = router.execute(intent, takerSignature, fills);
@@ -79,7 +79,7 @@ contract AtomicRouterTest {
 
     function testReplayIsRejected() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 2);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 2, fills);
         bytes memory takerSignature = _signTaker(intent, TAKER_PK);
 
         router.execute(intent, takerSignature, fills);
@@ -95,7 +95,7 @@ contract AtomicRouterTest {
 
     function testMaxInputFailureRollsBackEveryMakerFillAndNonce() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory intent = _authorizedIntent(193 ether, 100 ether, 3);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(193 ether, 100 ether, 3, fills);
         bytes memory takerSignature = _signTaker(intent, TAKER_PK);
         bytes32 firstOrderHash = settlement.hashMakerOrder(fills[0].order);
 
@@ -118,7 +118,7 @@ contract AtomicRouterTest {
         fills[0] = _makerFill(
             makerOne, MAKER_ONE_PK, 40 ether, 80 ether, 40 ether, bytes32("maker-one-min")
         );
-        FxTypes.TakerIntent memory intent = _authorizedIntent(100 ether, 50 ether, 4);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(100 ether, 50 ether, 4, fills);
         bytes memory takerSignature = _signTaker(intent, TAKER_PK);
         bytes32 orderHash = settlement.hashMakerOrder(fills[0].order);
 
@@ -143,7 +143,7 @@ contract AtomicRouterTest {
         vm.prank(makerTwo);
         cancellation.cancelOrder(secondHash);
 
-        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 5);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 5, fills);
         bytes memory takerSignature = _signTaker(intent, TAKER_PK);
 
         bool reverted;
@@ -162,7 +162,7 @@ contract AtomicRouterTest {
 
     function testWrongTakerSignatureIsRejected() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 6);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 6, fills);
         bytes memory wrongSignature = _signTaker(intent, OTHER_PK);
 
         bool reverted;
@@ -177,7 +177,7 @@ contract AtomicRouterTest {
 
     function testIntentSignatureBindsPolicyAuthorizationHash() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory signedIntent = _authorizedIntent(200 ether, 100 ether, 7);
+        FxTypes.TakerIntent memory signedIntent = _authorizedIntent(200 ether, 100 ether, 7, fills);
         bytes memory signature = _signTaker(signedIntent, TAKER_PK);
 
         FxTypes.TakerIntent memory tamperedIntent = signedIntent;
@@ -194,7 +194,7 @@ contract AtomicRouterTest {
 
     function testPolicyAuthorizationCannotBeCopiedToAnotherTaker() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory approved = _authorizedIntent(200 ether, 100 ether, 72);
+        FxTypes.TakerIntent memory approved = _authorizedIntent(200 ether, 100 ether, 72, fills);
 
         address otherTaker = vm.addr(OTHER_PK);
         FxTypes.TakerIntent memory stolen = approved;
@@ -213,7 +213,7 @@ contract AtomicRouterTest {
 
     function testPolicyAuthorizationCannotBeReusedWithDifferentEconomics() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory approved = _authorizedIntent(200 ether, 100 ether, 73);
+        FxTypes.TakerIntent memory approved = _authorizedIntent(200 ether, 100 ether, 73, fills);
 
         FxTypes.TakerIntent memory expanded = approved;
         expanded.maxInput = 300 ether;
@@ -231,7 +231,7 @@ contract AtomicRouterTest {
 
     function testRevokedPolicyAuthorizationBlocksStillValidSignatures() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 70);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 70, fills);
         bytes memory signature = _signTaker(intent, TAKER_PK);
         policyRegistry.revoke(intent.policyAuthorizationHash);
 
@@ -247,7 +247,7 @@ contract AtomicRouterTest {
 
     function testPolicyEpochInvalidationBlocksOldAuthorizedIntent() public {
         FxTypes.MakerFill[] memory fills = _twoFills();
-        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 71);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 71, fills);
         bytes memory signature = _signTaker(intent, TAKER_PK);
         policyRegistry.invalidateBefore(2);
 
@@ -281,7 +281,7 @@ contract AtomicRouterTest {
             makerSellAmount: 10 ether
         });
 
-        FxTypes.TakerIntent memory intent = _authorizedIntent(20 ether, 10 ether, 8);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(20 ether, 10 ether, 8, fills);
         bytes memory signature = _signTaker(intent, TAKER_PK);
 
         bool reverted;
@@ -295,6 +295,7 @@ contract AtomicRouterTest {
 
     function testExpiredTakerIntentIsRejected() public {
         vm.warp(100);
+        FxTypes.MakerFill[] memory fills = _twoFills();
         FxTypes.TakerIntent memory intent = FxTypes.TakerIntent({
             taker: taker,
             inputToken: address(inputToken),
@@ -304,12 +305,12 @@ contract AtomicRouterTest {
             recipient: recipient,
             deadline: 99,
             nonce: 9,
+            routeHash: router.hashRoute(fills),
             policyAuthorizationHash: bytes32(0)
         });
         intent.policyAuthorizationHash = router.hashPolicyIntent(intent);
         policyRegistry.authorize(intent.policyAuthorizationHash, 200, 1);
         bytes memory signature = _signTaker(intent, TAKER_PK);
-        FxTypes.MakerFill[] memory fills = _twoFills();
 
         bool reverted;
         try router.execute(intent, signature, fills) {
@@ -318,6 +319,53 @@ contract AtomicRouterTest {
             reverted = true;
         }
         require(reverted, "expired intent settled");
+    }
+
+    /// @dev Whoever submits the transaction must not be able to fill it themselves at the
+    ///      worst price the taker allows.
+    function testAnotherMakerCannotTakeOverASignedRoute() public {
+        FxTypes.MakerFill[] memory approved = new FxTypes.MakerFill[](1);
+        approved[0] =
+            _makerFill(makerOne, MAKER_ONE_PK, 100 ether, 100 ether, 100 ether, bytes32("approved"));
+        FxTypes.TakerIntent memory intent = _authorizedIntent(101 ether, 99 ether, 20, approved);
+        bytes memory signature = _signTaker(intent, TAKER_PK);
+
+        FxTypes.MakerFill[] memory substituted = new FxTypes.MakerFill[](1);
+        substituted[0] = _makerFill(
+            makerTwo, MAKER_TWO_PK, 99 ether, 101 ether, 99 ether, bytes32("substituted")
+        );
+        require(!_executes(intent, signature, substituted), "another maker took the route");
+        require(!router.usedNonce(taker, 20), "substitution consumed the nonce");
+
+        approved[0].makerSellAmount = 99 ether;
+        require(!_executes(intent, signature, approved), "amount changed after signing");
+        approved[0].makerSellAmount = 100 ether;
+        require(_executes(intent, signature, approved), "approved route rejected");
+    }
+
+    function testTakerCanCancelASignedIntent() public {
+        FxTypes.MakerFill[] memory fills = _twoFills();
+        FxTypes.TakerIntent memory intent = _authorizedIntent(200 ether, 100 ether, 21, fills);
+        bytes memory signature = _signTaker(intent, TAKER_PK);
+
+        router.cancelNonce(21);
+        require(!router.usedNonce(taker, 21), "a stranger cancelled the intent");
+
+        vm.prank(taker);
+        router.cancelNonce(21);
+        require(!_executes(intent, signature, fills), "cancelled intent settled");
+    }
+
+    function _executes(
+        FxTypes.TakerIntent memory intent,
+        bytes memory signature,
+        FxTypes.MakerFill[] memory fills
+    ) internal returns (bool) {
+        try router.execute(intent, signature, fills) {
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     function _twoFills() internal returns (FxTypes.MakerFill[] memory fills) {
@@ -355,10 +403,12 @@ contract AtomicRouterTest {
         });
     }
 
-    function _authorizedIntent(uint256 maxInput, uint256 minOutput, uint256 nonce)
-        internal
-        returns (FxTypes.TakerIntent memory intent)
-    {
+    function _authorizedIntent(
+        uint256 maxInput,
+        uint256 minOutput,
+        uint256 nonce,
+        FxTypes.MakerFill[] memory fills
+    ) internal returns (FxTypes.TakerIntent memory intent) {
         intent = FxTypes.TakerIntent({
             taker: taker,
             inputToken: address(inputToken),
@@ -368,6 +418,7 @@ contract AtomicRouterTest {
             recipient: recipient,
             deadline: type(uint64).max,
             nonce: nonce,
+            routeHash: router.hashRoute(fills),
             policyAuthorizationHash: bytes32(0)
         });
         intent.policyAuthorizationHash = router.hashPolicyIntent(intent);

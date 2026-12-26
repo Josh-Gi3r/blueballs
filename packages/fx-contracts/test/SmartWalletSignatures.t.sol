@@ -77,7 +77,7 @@ contract SmartWalletSignaturesTest {
         fills[0] =
             FxTypes.MakerFill({ order: order, signature: hex"01", makerSellAmount: 50 ether });
 
-        FxTypes.TakerIntent memory intent = _authorizedIntent(1);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(1, fills);
         bytes32 takerDigest = router.hashTakerIntent(intent);
         (uint8 v, bytes32 r, bytes32 s) = vm.sign(TAKER_PK, takerDigest);
         bytes memory takerSignature = abi.encodePacked(r, s, v);
@@ -109,7 +109,7 @@ contract SmartWalletSignaturesTest {
         fills[0] =
             FxTypes.MakerFill({ order: order, signature: hex"01", makerSellAmount: 50 ether });
 
-        FxTypes.TakerIntent memory intent = _authorizedIntent(2);
+        FxTypes.TakerIntent memory intent = _authorizedIntent(2, fills);
         bytes32 takerDigest = router.hashTakerIntent(intent);
         (uint8 v, bytes32 r, bytes32 s) = vm.sign(TAKER_PK, takerDigest);
         bytes memory takerSignature = abi.encodePacked(r, s, v);
@@ -124,7 +124,7 @@ contract SmartWalletSignaturesTest {
         require(!router.usedNonce(taker, 2), "nonce survived reverted route");
     }
 
-    function _authorizedIntent(uint256 nonce)
+    function _authorizedIntent(uint256 nonce, FxTypes.MakerFill[] memory fills)
         internal
         returns (FxTypes.TakerIntent memory intent)
     {
@@ -137,6 +137,7 @@ contract SmartWalletSignaturesTest {
             recipient: recipient,
             deadline: type(uint64).max,
             nonce: nonce,
+            routeHash: router.hashRoute(fills),
             policyAuthorizationHash: bytes32(0)
         });
         intent.policyAuthorizationHash = router.hashPolicyIntent(intent);

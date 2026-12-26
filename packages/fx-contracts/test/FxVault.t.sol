@@ -2,6 +2,7 @@
 pragma solidity ^0.8.36;
 
 import { FxVault } from "../src/FxVault.sol";
+import { BareERC20 } from "./mocks/BareERC20.sol";
 import { MockERC20 } from "./mocks/MockERC20.sol";
 import { ReentrantERC20 } from "./mocks/ReentrantERC20.sol";
 
@@ -86,6 +87,7 @@ contract FxVaultTest {
         address[] memory supported = new address[](1);
         supported[0] = address(reentrant);
         FxVault guarded = new FxVault(address(this), supported);
+        guarded.bindSettlement(address(settlement));
 
         VaultActor actor = new VaultActor();
         reentrant.mint(address(actor), 100 ether);
@@ -191,5 +193,37 @@ contract FxVaultTest {
             vault.physicalBalance(address(token)) >= vault.totalLiabilities(address(token)),
             "vault insolvent"
         );
+    }
+
+    function testTokenWithoutReturnValuesCanBeDepositedAndWithdrawn() public {
+        BareERC20 bare = new BareERC20();
+        address[] memory supported = new address[](1);
+        supported[0] = address(bare);
+        FxVault bareVault = new FxVault(address(this), supported);
+        bareVault.bindSettlement(address(settlement));
+
+        bare.mint(address(this), 100 ether);
+        bare.approve(address(bareVault), 100 ether);
+        bareVault.deposit(address(bare), 100 ether);
+        bareVault.withdraw(address(bare), 100 ether, address(this));
+
+        require(bare.balanceOf(address(this)) == 100 ether, "funds locked");
+        require(bareVault.totalLiabilities(address(bare)) == 0, "liability left behind");
+    }
+
+    function testDepositsWaitForTheSettlementBinding() public {
+        address[] memory supported = new address[](1);
+        supported[0] = address(token);
+        FxVault unbound = new FxVault(address(this), supported);
+        token.mint(address(this), 1 ether);
+        token.approve(address(unbound), 1 ether);
+
+        bool reverted;
+        try unbound.deposit(address(token), 1 ether) {
+            reverted = false;
+        } catch {
+            reverted = true;
+        }
+        require(reverted, "deposit accepted before settlement was fixed");
     }
 }

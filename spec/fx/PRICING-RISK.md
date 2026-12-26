@@ -305,7 +305,7 @@ interface FxQuote {
 }
 ```
 
-The taker subsequently signs a TakerIntent with a max input/min output envelope derived from this quote.
+The taker subsequently signs a TakerIntent with a max input/min output envelope and `routeHash` derived from this quote.
 
 ## 15. Honest outcomes
 

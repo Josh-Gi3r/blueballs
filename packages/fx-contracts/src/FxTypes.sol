@@ -30,6 +30,8 @@ library FxTypes {
         address recipient;
         uint64 deadline;
         uint256 nonce;
+        /// @dev Exact makers and amounts, in order. See AtomicRouter.hashRoute.
+        bytes32 routeHash;
         bytes32 policyAuthorizationHash;
     }
 }

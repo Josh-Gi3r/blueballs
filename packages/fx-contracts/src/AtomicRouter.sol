@@ -21,9 +21,11 @@ contract AtomicRouter is EIP712, ReentrancyGuard {
     error NonceAlreadyUsed();
     error EmptyRoute();
     error WrongAssetPair();
+    error RouteMismatch();
     error MaxInputExceeded();
     error MinOutputNotMet();
 
+    event NonceCancelled(address indexed taker, uint256 nonce);
     event RouteExecuted(
         bytes32 indexed intentHash,
         address indexed taker,
@@ -37,14 +39,14 @@ contract AtomicRouter is EIP712, ReentrancyGuard {
     );
 
     bytes32 public constant TAKER_INTENT_TYPEHASH = keccak256(
-        "TakerIntent(address taker,address inputToken,address outputToken,uint256 maxInput,uint256 minOutput,address recipient,uint64 deadline,uint256 nonce,bytes32 policyAuthorizationHash)"
+        "TakerIntent(address taker,address inputToken,address outputToken,uint256 maxInput,uint256 minOutput,address recipient,uint64 deadline,uint256 nonce,bytes32 routeHash,bytes32 policyAuthorizationHash)"
     );
 
     /// @dev Institution policy authorizes these exact taker constraints before the
     /// taker signs the final TakerIntent containing the resulting authorization hash.
     /// The EIP-712 domain binds the authorization to this router deployment and chain.
     bytes32 public constant POLICY_INTENT_TYPEHASH = keccak256(
-        "PolicyIntent(address taker,address inputToken,address outputToken,uint256 maxInput,uint256 minOutput,address recipient,uint64 deadline,uint256 nonce)"
+        "PolicyIntent(address taker,address inputToken,address outputToken,uint256 maxInput,uint256 minOutput,address recipient,uint64 deadline,uint256 nonce,bytes32 routeHash)"
     );
 
     FxSettlement public immutable settlement;
@@ -80,10 +82,31 @@ contract AtomicRouter is EIP712, ReentrancyGuard {
                     intent.minOutput,
                     intent.recipient,
                     intent.deadline,
-                    intent.nonce
+                    intent.nonce,
+                    intent.routeHash
                 )
             )
         );
+    }
+
+    /// @notice Commitment to the exact maker orders and amounts of a route, in order.
+    /// @dev Policy and taker both sign this, so whoever submits the transaction cannot
+    ///      swap in another maker and keep the difference up to the signed bounds.
+    function hashRoute(FxTypes.MakerFill[] calldata fills) public view returns (bytes32) {
+        uint256 length = fills.length;
+        bytes32[] memory parts = new bytes32[](length * 2);
+        for (uint256 i; i < length; ++i) {
+            parts[i * 2] = settlement.hashMakerOrder(fills[i].order);
+            parts[i * 2 + 1] = bytes32(fills[i].makerSellAmount);
+        }
+        return keccak256(abi.encodePacked(parts));
+    }
+
+    /// @notice Withdraw a signed intent before it executes.
+    function cancelNonce(uint256 nonce) external {
+        if (usedNonce[msg.sender][nonce]) revert NonceAlreadyUsed();
+        usedNonce[msg.sender][nonce] = true;
+        emit NonceCancelled(msg.sender, nonce);
     }
 
     /// @notice Execute a route. Anyone may submit it, but customer and institution authority are both required.
@@ -97,6 +120,7 @@ contract AtomicRouter is EIP712, ReentrancyGuard {
         if (block.timestamp > intent.deadline) revert IntentExpired();
         if (fills.length == 0) revert EmptyRoute();
         if (usedNonce[intent.taker][intent.nonce]) revert NonceAlreadyUsed();
+        if (hashRoute(fills) != intent.routeHash) revert RouteMismatch();
 
         bytes32 expectedPolicyAuthorizationHash = hashPolicyIntent(intent);
         if (intent.policyAuthorizationHash != expectedPolicyAuthorizationHash) {
@@ -175,7 +199,8 @@ contract AtomicRouter is EIP712, ReentrancyGuard {
         ) revert ZeroAddress();
         if (
             intent.inputToken == intent.outputToken || intent.maxInput == 0 || intent.minOutput == 0
-                || intent.deadline == 0 || intent.policyAuthorizationHash == bytes32(0)
+                || intent.deadline == 0 || intent.routeHash == bytes32(0)
+                || intent.policyAuthorizationHash == bytes32(0)
         ) revert InvalidIntent();
     }
 
@@ -195,6 +220,7 @@ contract AtomicRouter is EIP712, ReentrancyGuard {
                 intent.recipient,
                 intent.deadline,
                 intent.nonce,
+                intent.routeHash,
                 intent.policyAuthorizationHash
             )
         );
