@@ -32,7 +32,7 @@
     "security:secrets": "node scripts/scan-secrets.mjs",
     "security:dependencies": "pnpm audit --audit-level high",
     "security:release": "pnpm security:secrets && pnpm security:dependencies && pnpm lint",
-    "security:container": "docker build --pull=false -f Dockerfile.reference -t blueballs/reference:security . && docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.66.0 image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed blueballs/reference:security",
+    "security:container": "node scripts/check-containers.mjs",
     "sbom": "node scripts/dependency-inventory.mjs",
     "sdk:pack": "pnpm --dir packages/fx-sdk pack:check",
     "build:openapi": "node scripts/build-openapi.mjs && node scripts/build-bank-openapi.mjs",

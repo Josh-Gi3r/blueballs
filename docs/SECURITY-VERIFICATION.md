@@ -20,7 +20,7 @@ This runs:
 pnpm security:container
 ```
 
-The command builds `Dockerfile.reference` from the current checkout and scans the resulting image with the pinned Trivy container. HIGH/CRITICAL findings with available fixes fail the gate.
+The command builds `Dockerfile.reference` and `apps/fx-node/Dockerfile` from the current checkout, proves the FX image starts and answers its health check, and scans both images with the pinned Trivy container. The images that run contain no package managers. HIGH/CRITICAL findings with available fixes fail the gate.
 
 ## Dependency inventory
 

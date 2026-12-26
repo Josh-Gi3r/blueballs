@@ -44,7 +44,7 @@ services:
 
   site:
     <<: *blueballs-image
-    command: ["pnpm", "exec", "vite", "--host", "0.0.0.0", "--port", "5280"]
+    command: ["node", "node_modules/vite/bin/vite.js", "--host", "0.0.0.0", "--port", "5280"]
     environment:
       VITE_API_BASE: http://localhost:5290
       VITE_FX_NODE_BASE: http://localhost:8788

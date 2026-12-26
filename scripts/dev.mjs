@@ -25,8 +25,8 @@ const procs = [
   {
     name: "site",
     color: "\x1b[36m", // cyan
-    cmd: "pnpm",
-    args: ["exec", "vite"],
+    cmd: "node",
+    args: ["node_modules/vite/bin/vite.js"],
     cwd: ROOT,
     env: {
       VITE_FX_NODE_BASE: FX_BASE,
