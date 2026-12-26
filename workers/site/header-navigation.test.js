@@ -7,12 +7,18 @@ const siteRoot = readFileSync(
   new URL("../../src/SiteRoot.tsx", import.meta.url),
   "utf8",
 );
-const brand = readFileSync(new URL("../../src/Brand.tsx", import.meta.url), "utf8");
+const brand = readFileSync(
+  new URL("../../src/Brand.tsx", import.meta.url),
+  "utf8",
+);
 const headerCss = readFileSync(
   new URL("../../src/header-stability.css", import.meta.url),
   "utf8",
 );
-const main = readFileSync(new URL("../../src/main.tsx", import.meta.url), "utf8");
+const main = readFileSync(
+  new URL("../../src/main.tsx", import.meta.url),
+  "utf8",
+);
 
 test("Cards and Providers in the main shell use the shared browser router", () => {
   assert.match(

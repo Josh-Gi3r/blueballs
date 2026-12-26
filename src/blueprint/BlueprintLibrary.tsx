@@ -29,7 +29,9 @@ function openPath(
   onNavigate(`${destination === "inspect" ? "/blueprint" : "/sandbox"}${hash}`);
 }
 
-export default function BlueprintLibrary({ onNavigate }: BlueprintLibraryProps) {
+export default function BlueprintLibrary({
+  onNavigate,
+}: BlueprintLibraryProps) {
   return (
     <section className="blueprint-library">
       <div className="blueprint-library-head">

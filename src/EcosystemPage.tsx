@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-  type ChangeEvent,
-} from "react";
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { trackGrowthEvent } from "./growth/events";
 import { CATEGORIES, CATEGORY_MAP, PROVIDERS } from "./ecosystem/data";
 import CategoryMap, { type FilterId } from "./ecosystem/CategoryMap";
@@ -32,9 +27,7 @@ function initialShortlist() {
     if (!Array.isArray(parsed)) return [];
     const valid = new Set(PROVIDERS.map((provider) => provider.id));
     return parsed
-      .filter(
-        (id): id is string => typeof id === "string" && valid.has(id),
-      )
+      .filter((id): id is string => typeof id === "string" && valid.has(id))
       .slice(0, MAX_SHORTLIST);
   } catch {
     return [] as string[];
@@ -158,7 +151,9 @@ function ComparePanel({
       <div className="eco-compare-commercial">
         <div>
           <span>BUILD THE STACK</span>
-          <strong>Need help turning the shortlist into an implementation?</strong>
+          <strong>
+            Need help turning the shortlist into an implementation?
+          </strong>
         </div>
         <button
           type="button"
@@ -185,7 +180,9 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    trackGrowthEvent("provider_directory_view", { providers: PROVIDERS.length });
+    trackGrowthEvent("provider_directory_view", {
+      providers: PROVIDERS.length,
+    });
   }, []);
 
   useEffect(() => {
@@ -301,7 +298,9 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
             </div>
             <div>
               <span>BUILD</span>
-              <strong>Connect the providers you choose behind Blueballs.</strong>
+              <strong>
+                Connect the providers you choose behind Blueballs.
+              </strong>
             </div>
           </div>
         </div>
@@ -453,7 +452,9 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
           <span>
             {filtered.length} {filtered.length === 1 ? "listing" : "listings"}
           </span>
-          <span>Reviewed against official provider information · 20 Aug 2026</span>
+          <span>
+            Reviewed against official provider information · 20 Aug 2026
+          </span>
         </div>
         <div className="eco-provider-grid">
           {filtered.map((provider) => (

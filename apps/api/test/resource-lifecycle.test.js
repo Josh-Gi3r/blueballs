@@ -83,7 +83,11 @@ test("closed accounts cannot be mutated or back new transfers, cards, details, v
 
   const attempts = [
     ["PATCH", `/v2/accounts/${a.id}`, { label: "Zombie Account" }],
-    ["POST", "/v2/transfers", { from: a.id, amount: "1.00", rail: "sepa_instant" }],
+    [
+      "POST",
+      "/v2/transfers",
+      { from: a.id, amount: "1.00", rail: "sepa_instant" },
+    ],
     ["POST", "/v2/cards", { customer: c.id, account: a.id, type: "virtual" }],
     ["POST", `/v2/accounts/${a.id}/details`, { rail: "sepa_instant" }],
     ["POST", "/v2/vaults", { account: a.id }],

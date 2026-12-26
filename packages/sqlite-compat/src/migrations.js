@@ -24,10 +24,15 @@ function assertComponent(component) {
 }
 
 function normalizeMigrations(migrations) {
-  if (!Array.isArray(migrations)) throw new TypeError("migrations must be an array");
+  if (!Array.isArray(migrations))
+    throw new TypeError("migrations must be an array");
   let previous = 0;
   return migrations.map((migration) => {
-    if (!migration || !Number.isSafeInteger(migration.version) || migration.version < 1) {
+    if (
+      !migration ||
+      !Number.isSafeInteger(migration.version) ||
+      migration.version < 1
+    ) {
       throw new TypeError("every migration needs a positive integer version");
     }
     if (migration.version !== previous + 1) {
@@ -35,13 +40,18 @@ function normalizeMigrations(migrations) {
         `migrations must be contiguous from version 1; expected ${previous + 1}, found ${migration.version}`,
       );
     }
-    if (typeof migration.name !== "string" || !MIGRATION_NAME.test(migration.name)) {
+    if (
+      typeof migration.name !== "string" ||
+      !MIGRATION_NAME.test(migration.name)
+    ) {
       throw new TypeError(
         `migration ${migration.version} needs a stable lowercase name using letters, digits, _ or -`,
       );
     }
     if (typeof migration.up !== "function") {
-      throw new TypeError(`migration ${migration.version} needs an up(database) function`);
+      throw new TypeError(
+        `migration ${migration.version} needs an up(database) function`,
+      );
     }
     previous = migration.version;
     return migration;
@@ -82,7 +92,9 @@ export function migrate(database, component, migrations) {
   ensureMigrationTable(database);
 
   const applied = appliedMigrations(database, component);
-  const appliedByVersion = new Map(applied.map((row) => [Number(row.version), row]));
+  const appliedByVersion = new Map(
+    applied.map((row) => [Number(row.version), row]),
+  );
   const latestDeclared = declared.at(-1)?.version ?? 0;
   const latestApplied = applied.length ? Number(applied.at(-1).version) : 0;
 
@@ -105,7 +117,9 @@ export function migrate(database, component, migrations) {
   }
 
   for (const row of applied) {
-    const migration = declared.find((candidate) => candidate.version === Number(row.version));
+    const migration = declared.find(
+      (candidate) => candidate.version === Number(row.version),
+    );
     if (!migration) {
       throw new Error(
         `${component} schema contains applied migration ${row.version} (${row.name}) that this binary does not declare`,

@@ -37,7 +37,13 @@ export function validateQueryParameters(method, pattern, url) {
         "validation-error",
         400,
         `Unknown query parameter ${name} for ${method} ${pattern}`,
-        [{ field: name, message: "query parameter is not documented for this operation", code: "unknown_parameter" }],
+        [
+          {
+            field: name,
+            message: "query parameter is not documented for this operation",
+            code: "unknown_parameter",
+          },
+        ],
       );
     }
     const count = (seen.get(name) ?? 0) + 1;
@@ -47,7 +53,13 @@ export function validateQueryParameters(method, pattern, url) {
         "validation-error",
         400,
         `Query parameter ${name} must be supplied at most once`,
-        [{ field: name, message: "duplicate query parameter", code: "duplicate_parameter" }],
+        [
+          {
+            field: name,
+            message: "duplicate query parameter",
+            code: "duplicate_parameter",
+          },
+        ],
       );
     }
     if (raw.length === 0) {
@@ -55,7 +67,13 @@ export function validateQueryParameters(method, pattern, url) {
         "validation-error",
         400,
         `Query parameter ${name} must not be empty`,
-        [{ field: name, message: "query parameter must not be empty", code: "empty_parameter" }],
+        [
+          {
+            field: name,
+            message: "query parameter must not be empty",
+            code: "empty_parameter",
+          },
+        ],
       );
     }
     const schema = contract[name].schema;
@@ -81,7 +99,13 @@ export function validateQueryParameters(method, pattern, url) {
         "validation-error",
         400,
         `Missing required query parameter ${name}`,
-        [{ field: name, message: "query parameter is required", code: "missing" }],
+        [
+          {
+            field: name,
+            message: "query parameter is required",
+            code: "missing",
+          },
+        ],
       );
     }
   }

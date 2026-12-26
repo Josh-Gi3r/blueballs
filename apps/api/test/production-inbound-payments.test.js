@@ -6,7 +6,8 @@ import { createApiFixture } from "./helpers/api-process.js";
 
 const BOOTSTRAP_KEY = "bb_inbound_bootstrap_1234567890abcdef123456";
 const OPERATOR_KEY = "bb_inbound_operator_1234567890abcdef123456";
-const INBOUND_SECRET = "provider-inbound-test-secret-0123456789abcdef0123456789abcdef";
+const INBOUND_SECRET =
+  "provider-inbound-test-secret-0123456789abcdef0123456789abcdef";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const signed = (body, options = {}) =>
   signProviderInboundBody(body, { secret: INBOUND_SECRET, ...options });
@@ -23,7 +24,9 @@ test("settled provider account credits are exact, tenant-bound, signed and repla
   });
   t.after(() => api.close());
 
-  const principal = await api.request("GET", "/v2/keys", { key: BOOTSTRAP_KEY });
+  const principal = await api.request("GET", "/v2/keys", {
+    key: BOOTSTRAP_KEY,
+  });
   assert.equal(principal.status, 200);
   const tenantId = principal.body.current.tenant_id;
 

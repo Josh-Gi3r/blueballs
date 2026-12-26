@@ -31,5 +31,9 @@ test("production webhook creation fails closed without durable secret encryption
     key: BOOTSTRAP_KEY,
   });
   assert.equal(list.status, 200);
-  assert.equal(list.body.data.length, 0, "failed webhook creation must roll back target state");
+  assert.equal(
+    list.body.data.length,
+    0,
+    "failed webhook creation must roll back target state",
+  );
 });

@@ -8,7 +8,8 @@ import { createApiFixture } from "./helpers/api-process.js";
 const BOOTSTRAP_KEY = "bb_custody_bootstrap_1234567890abcdef123456";
 const OPERATOR_KEY = "bb_custody_operator_1234567890abcdef123456";
 const PROVIDER_TOKEN = "custody-provider-test-token-123456";
-const INBOUND_SECRET = "custody-inbound-test-secret-0123456789abcdef0123456789abcdef";
+const INBOUND_SECRET =
+  "custody-inbound-test-secret-0123456789abcdef0123456789abcdef";
 const PAYLOAD_KEY =
   "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
 
@@ -111,7 +112,9 @@ test("production wallets use custody provisioning, signed idempotent inbound dep
   t.after(() => gateway.close());
   const api = await productionApi(t, gateway);
 
-  const principal = await api.request("GET", "/v2/keys", { key: BOOTSTRAP_KEY });
+  const principal = await api.request("GET", "/v2/keys", {
+    key: BOOTSTRAP_KEY,
+  });
   assert.equal(principal.status, 200);
   const tenantId = principal.body.current.tenant_id;
 
@@ -200,19 +203,23 @@ test("production wallets use custody provisioning, signed idempotent inbound dep
   // Provider settlement identity is provider/source scoped, not event-type scoped.
   // The same upstream movement cannot be applied again as an account credit under
   // a fresh transport event ID after it already funded the custody wallet.
-  const crossTypeReplay = await api.request("POST", "/internal/provider/events", {
-    key: OPERATOR_KEY,
-    body: signedInbound({
-      event_id: "account-credit-reuses-custody-settlement",
-      tenant_id: tenantId,
-      type: "payments.account_credit_settled",
-      resource_id: account.body.id,
-      amount: { amount: "100.00", currency: "USDC" },
-      rail: "provider",
-      provider_reference: depositEvidence.provider_reference,
-      provider_state: "settled",
-    }),
-  });
+  const crossTypeReplay = await api.request(
+    "POST",
+    "/internal/provider/events",
+    {
+      key: OPERATOR_KEY,
+      body: signedInbound({
+        event_id: "account-credit-reuses-custody-settlement",
+        tenant_id: tenantId,
+        type: "payments.account_credit_settled",
+        resource_id: account.body.id,
+        amount: { amount: "100.00", currency: "USDC" },
+        rail: "provider",
+        provider_reference: depositEvidence.provider_reference,
+        provider_state: "settled",
+      }),
+    },
+  );
   assert.equal(crossTypeReplay.status, 409);
   assert.match(crossTypeReplay.body.detail, /already applied/);
 

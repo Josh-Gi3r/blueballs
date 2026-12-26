@@ -27,7 +27,9 @@ export const PAGINATION_PARAMETERS = Object.freeze({
     }),
   ),
   starting_after: parameter(string("Return rows after this resource id")),
-  ending_before: parameter(string("Return rows immediately before this resource id")),
+  ending_before: parameter(
+    string("Return rows immediately before this resource id"),
+  ),
 });
 
 const CUSTOM = Object.freeze({
@@ -38,14 +40,18 @@ const CUSTOM = Object.freeze({
   },
   getAuthorisations: {
     card: parameter(string("Filter authorisations by card id")),
-    status: parameter(string("Filter authorisations by decision/settlement state")),
+    status: parameter(
+      string("Filter authorisations by decision/settlement state"),
+    ),
   },
   getDisputes: {
     card: parameter(string("Filter disputes by card id")),
     status: parameter(string("Filter disputes by dispute state")),
   },
   getApprovals: {
-    status: parameter(string("Approval status; use all to include terminal records")),
+    status: parameter(
+      string("Approval status; use all to include terminal records"),
+    ),
   },
   getLedger: {
     account: parameter(string("Filter ledger rows by account id")),
@@ -69,9 +75,12 @@ const CUSTOM = Object.freeze({
       }),
     ),
     to: parameter(
-      string("Destination currency filter. Must be supplied together with from.", {
-        pattern: "^[A-Za-z0-9]{3,12}$",
-      }),
+      string(
+        "Destination currency filter. Must be supplied together with from.",
+        {
+          pattern: "^[A-Za-z0-9]{3,12}$",
+        },
+      ),
     ),
   },
   getFxDepth: {

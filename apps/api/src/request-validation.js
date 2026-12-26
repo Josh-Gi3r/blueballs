@@ -70,7 +70,10 @@ export function validateRequestBody(method, pattern, body) {
 
   const contract = REQUEST_BODIES[id];
   if (!contract) return body; // internal/non-catalogue helper; its handler validates explicitly
-  if (contract.required === false && (!body || Object.keys(body).length === 0)) {
+  if (
+    contract.required === false &&
+    (!body || Object.keys(body).length === 0)
+  ) {
     return body;
   }
 

@@ -134,7 +134,11 @@ contract FxVault is ReentrancyGuard {
 
     /// @notice Deposit an allowlisted token and credit exactly the amount physically received.
     /// @dev Balance-delta accounting prevents transfer-fee behavior from creating unbacked credit.
-    function deposit(address token, uint256 amount) external nonReentrant returns (uint256 credited) {
+    function deposit(address token, uint256 amount)
+        external
+        nonReentrant
+        returns (uint256 credited)
+    {
         if (!isSupportedToken[token]) revert UnsupportedToken();
         if (amount == 0) revert ZeroAmount();
 

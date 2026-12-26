@@ -16,7 +16,9 @@
   gap: 4px;
 }
 .eco-search span {
-  font: 8px "IBM Plex Mono", monospace;
+  font:
+    8px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.12em;
   color: var(--eco-muted);
 }
@@ -48,7 +50,9 @@
 .eco-shortlist-bar span,
 .eco-compare-head span,
 .eco-compare-commercial span {
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.15em;
   color: #5265aa;
 }
@@ -123,7 +127,9 @@
   background: var(--eco-wash);
 }
 .eco-compare-grid article > span {
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.12em;
   color: #5265aa;
 }
@@ -145,7 +151,9 @@
   border-top: 1px solid var(--eco-soft);
 }
 .eco-compare-grid dt {
-  font: 8px "IBM Plex Mono", monospace;
+  font:
+    8px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.1em;
   color: var(--eco-muted);
   margin-bottom: 4px;
@@ -216,7 +224,9 @@
   font-weight: 550;
 }
 .eco-filter-row button span {
-  font: 8.5px "IBM Plex Mono", monospace;
+  font:
+    8.5px "IBM Plex Mono",
+    monospace;
   color: var(--eco-muted);
   background: var(--eco-wash);
   border-radius: 999px;
@@ -257,7 +267,9 @@
   flex-wrap: wrap;
 }
 .eco-category-brief b {
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   background: #fff;
   border: 1px solid #dbe0eb;
   border-radius: 999px;
@@ -270,7 +282,9 @@
   gap: 16px;
   border-top: 1px solid var(--eco-soft);
   padding: 14px 2px;
-  font: 9.5px "IBM Plex Mono", monospace;
+  font:
+    9.5px "IBM Plex Mono",
+    monospace;
   color: var(--eco-muted);
 }
 .eco-provider-grid {

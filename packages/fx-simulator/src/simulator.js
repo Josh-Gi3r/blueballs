@@ -15,7 +15,8 @@ function abs(value) {
 }
 
 function seeded(seed) {
-  if (!Number.isSafeInteger(seed)) throw new RangeError("seed must be a safe integer");
+  if (!Number.isSafeInteger(seed))
+    throw new RangeError("seed must be a safe integer");
   let state = BigInt(seed) & 0xffffffffn;
   return () => {
     state = (1664525n * state + 1013904223n) & 0xffffffffn;
@@ -30,7 +31,9 @@ function clone(value) {
 function decimalScale(value, name) {
   const text = String(value);
   if (!/^(?:0|[1-9]\d*)(?:\.\d{1,6})?$/.test(text)) {
-    throw new RangeError(`${name} must be a positive decimal with up to 6 places`);
+    throw new RangeError(
+      `${name} must be a positive decimal with up to 6 places`,
+    );
   }
   const [whole, fraction = ""] = text.split(".");
   const scaled =
@@ -139,14 +142,18 @@ export function runSimulation(config) {
     throw new TypeError("config required");
   const seed = config.seed ?? 1;
   const rng = seeded(seed);
-  if (!Array.isArray(config.sources)) throw new TypeError("sources must be an array");
-  if (!Array.isArray(config.requests)) throw new TypeError("requests must be an array");
+  if (!Array.isArray(config.sources))
+    throw new TypeError("sources must be an array");
+  if (!Array.isArray(config.requests))
+    throw new TypeError("requests must be an array");
   if (config.events !== undefined && !Array.isArray(config.events))
     throw new TypeError("events must be an array");
 
   const sources = clone(config.sources);
   sources.forEach(assertSource);
-  if (new Set(sources.map((source) => source.sourceId)).size !== sources.length) {
+  if (
+    new Set(sources.map((source) => source.sourceId)).size !== sources.length
+  ) {
     throw new Error("sourceId values must be unique so events are unambiguous");
   }
 
@@ -156,7 +163,10 @@ export function runSimulation(config) {
 
   const state = {
     referenceAvailable: true,
-    referenceIndex: decimalScale(config.referenceIndex ?? "1", "referenceIndex"),
+    referenceIndex: decimalScale(
+      config.referenceIndex ?? "1",
+      "referenceIndex",
+    ),
     settlementFailureProbability: probability(
       config.settlementFailureProbability ?? 0,
       "settlementFailureProbability",
@@ -213,7 +223,10 @@ export function runSimulation(config) {
         "failureProbability",
       );
     else if (event.type === "PRICE_SHOCK") {
-      const multiplier = decimalScale(event.multiplier ?? "1", "price shock multiplier");
+      const multiplier = decimalScale(
+        event.multiplier ?? "1",
+        "price shock multiplier",
+      );
       state.referenceIndex = (state.referenceIndex * multiplier) / INDEX_SCALE;
       if (state.referenceIndex <= 0n)
         throw new Error("price shock produced a non-positive reference index");
@@ -319,11 +332,16 @@ export function runSimulation(config) {
     }
   }
 
-  while (eventIndex < events.length && events[eventIndex].at === requests.length) {
+  while (
+    eventIndex < events.length &&
+    events[eventIndex].at === requests.length
+  ) {
     applyEvent(events[eventIndex++]);
   }
   if (eventIndex !== events.length)
-    throw new Error("SIMULATION_INVARIANT: unapplied event remained after final request");
+    throw new Error(
+      "SIMULATION_INVARIANT: unapplied event remained after final request",
+    );
 
   if (abs(state.principalExposureB) > hardLimit)
     throw new Error("SIMULATION_INVARIANT: principal hard limit exceeded");

@@ -171,7 +171,9 @@ export function queueProviderOperation({
 }) {
   const commandId = currentCommandId();
   if (!commandId) {
-    throw new Error("queueProviderOperation requires an active banking command");
+    throw new Error(
+      "queueProviderOperation requires an active banking command",
+    );
   }
   if (!providerTransportAvailable()) {
     throw new ApiError(
@@ -181,7 +183,9 @@ export function queueProviderOperation({
     );
   }
   if (!capability || !action || !resource_type || !resource_id || !owner) {
-    throw new Error("Provider operation requires capability/action/resource/owner");
+    throw new Error(
+      "Provider operation requires capability/action/resource/owner",
+    );
   }
   const createdAt = now();
   const job = {
@@ -233,7 +237,9 @@ function due(job, at = Date.now()) {
 }
 
 function scheduleFrom(job, delayMs) {
-  job.next_attempt_at = new Date(Date.now() + Math.max(0, delayMs)).toISOString();
+  job.next_attempt_at = new Date(
+    Date.now() + Math.max(0, delayMs),
+  ).toISOString();
 }
 
 function retryDelay(attemptCount, requested = null) {
@@ -386,7 +392,8 @@ async function finish(claimed, result) {
       attempt.finished_at = stamp;
     }
 
-    if (result.provider_reference) job.provider_reference = result.provider_reference;
+    if (result.provider_reference)
+      job.provider_reference = result.provider_reference;
     if (result.provider_state) job.provider_state = result.provider_state;
     if (result.funds_state) job.funds_state = result.funds_state;
     job.last_error_code = result.error_code ?? null;
@@ -512,7 +519,9 @@ let draining = null;
 export function drainProviderOutbox({ limit = 25 } = {}) {
   if (!providerTransportAvailable()) return Promise.resolve([]);
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
-    return Promise.reject(new RangeError("provider outbox limit must be 1..100"));
+    return Promise.reject(
+      new RangeError("provider outbox limit must be 1..100"),
+    );
   }
   if (draining) return draining;
   draining = (async () => {
@@ -554,7 +563,7 @@ export function nextProviderOutboxAt() {
     const candidate =
       job.status === "in_flight"
         ? job.lease_expires_at
-        : job.next_attempt_at ?? job.created_at;
+        : (job.next_attempt_at ?? job.created_at);
     const timestamp = Date.parse(candidate);
     if (!Number.isFinite(timestamp)) continue;
     next = next === null ? timestamp : Math.min(next, timestamp);

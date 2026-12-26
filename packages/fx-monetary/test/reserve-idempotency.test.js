@@ -29,11 +29,15 @@ test("identical provider reserve evidence replays to one deposit before and afte
     assert.equal(settled.state, "SETTLED");
     assert.deepEqual(first.settleReserveDeposit(created.depositId), settled);
     assert.equal(
-      first.events({ limit: 20 }).filter((event) => event.kind === "RESERVE_DEPOSIT_CREATED").length,
+      first
+        .events({ limit: 20 })
+        .filter((event) => event.kind === "RESERVE_DEPOSIT_CREATED").length,
       1,
     );
     assert.equal(
-      first.events({ limit: 20 }).filter((event) => event.kind === "RESERVE_DEPOSIT_SETTLED").length,
+      first
+        .events({ limit: 20 })
+        .filter((event) => event.kind === "RESERVE_DEPOSIT_SETTLED").length,
       1,
     );
     first.close();
@@ -46,13 +50,20 @@ test("identical provider reserve evidence replays to one deposit before and afte
     });
     assert.equal(afterRestart.depositId, created.depositId);
     assert.equal(afterRestart.state, "SETTLED");
-    assert.deepEqual(second.settleReserveDeposit(created.depositId), afterRestart);
+    assert.deepEqual(
+      second.settleReserveDeposit(created.depositId),
+      afterRestart,
+    );
     assert.equal(
-      second.events({ limit: 20 }).filter((event) => event.kind === "RESERVE_DEPOSIT_CREATED").length,
+      second
+        .events({ limit: 20 })
+        .filter((event) => event.kind === "RESERVE_DEPOSIT_CREATED").length,
       1,
     );
     assert.equal(
-      second.events({ limit: 20 }).filter((event) => event.kind === "RESERVE_DEPOSIT_SETTLED").length,
+      second
+        .events({ limit: 20 })
+        .filter((event) => event.kind === "RESERVE_DEPOSIT_SETTLED").length,
       1,
     );
     second.close();

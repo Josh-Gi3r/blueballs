@@ -6,10 +6,7 @@ import {
   robotsText,
   sitemapXml,
 } from "./crawler-pages.js";
-import {
-  handleGrowthEvent,
-  logServerGrowthEvent,
-} from "./growth-events.js";
+import { handleGrowthEvent, logServerGrowthEvent } from "./growth-events.js";
 import { runtimeForPath } from "../../spec/runtime-ownership.mjs";
 import { getAgentByName } from "agents";
 export { NeobankBuilder } from "./neobank-builder.js";

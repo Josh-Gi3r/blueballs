@@ -126,7 +126,9 @@ export class PrincipalRiskBook {
     const next = BigInt(position);
     const projected = next + this.activeReservedDelta(asset);
     if (abs(projected) > BigInt(row.hard_limit))
-      throw new Error("settled position plus reserved exposure exceeds hard limit");
+      throw new Error(
+        "settled position plus reserved exposure exceeds hard limit",
+      );
     this.db
       .prepare(
         "UPDATE principal_positions SET settled_position = ? WHERE asset = ?",
@@ -248,16 +250,16 @@ export class PrincipalRiskBook {
       throw new TypeError("quoteId required");
     return this.#transaction(() => {
       const rows = this.db
-        .prepare(
-          "SELECT state FROM principal_reservations WHERE quote_id = ?",
-        )
+        .prepare("SELECT state FROM principal_reservations WHERE quote_id = ?")
         .all(quoteId);
       if (rows.length === 0) throw new Error("principal reservation not found");
       if (rows.every((row) => row.state === "SUBMITTED")) {
         return { quoteId, duplicate: true };
       }
       if (rows.some((row) => row.state !== "ACTIVE")) {
-        throw new Error("principal reservation cannot be submitted from current state");
+        throw new Error(
+          "principal reservation cannot be submitted from current state",
+        );
       }
       const result = this.db
         .prepare(
@@ -295,18 +297,12 @@ export class PrincipalRiskBook {
         if (identity.duplicate) return { duplicate: true, released: 0 };
       }
       const rows = this.db
-        .prepare(
-          "SELECT state FROM principal_reservations WHERE quote_id = ?",
-        )
+        .prepare("SELECT state FROM principal_reservations WHERE quote_id = ?")
         .all(quoteId);
       if (rows.length === 0) throw new Error("principal reservation not found");
       if (rows.every((row) => row.state === "FAILED"))
         return { duplicate: true, released: 0 };
-      if (
-        rows.some(
-          (row) => !["ACTIVE", "SUBMITTED"].includes(row.state),
-        )
-      ) {
+      if (rows.some((row) => !["ACTIVE", "SUBMITTED"].includes(row.state))) {
         throw new Error("principal reservation cannot fail from current state");
       }
       const result = this.db

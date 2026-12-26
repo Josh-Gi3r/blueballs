@@ -28,11 +28,14 @@ test("a failed transfer with settled funds is reconciliation, not a refund signa
 });
 
 test("custody transfers use the same explicit funds-finality contract", () => {
-  const incomplete = enforceProviderResultContract(claimed("custody.transfer"), {
-    outcome: "succeeded",
-    provider_reference: "custody_tx_1",
-    funds_state: "submitted",
-  });
+  const incomplete = enforceProviderResultContract(
+    claimed("custody.transfer"),
+    {
+      outcome: "succeeded",
+      provider_reference: "custody_tx_1",
+      funds_state: "submitted",
+    },
+  );
   assert.equal(incomplete.outcome, "ambiguous");
   assert.equal(
     incomplete.error_code,
@@ -68,11 +71,14 @@ test("custody wallet success requires a provider-backed address", () => {
 });
 
 test("identity success requires a canonical decision", () => {
-  const result = enforceProviderResultContract(claimed("identity.verification"), {
-    outcome: "succeeded",
-    provider_reference: "kyc_1",
-    result: {},
-  });
+  const result = enforceProviderResultContract(
+    claimed("identity.verification"),
+    {
+      outcome: "succeeded",
+      provider_reference: "kyc_1",
+      result: {},
+    },
+  );
   assert.equal(result.outcome, "ambiguous");
   assert.equal(result.error_code, "identity_success_requires_decision");
 });

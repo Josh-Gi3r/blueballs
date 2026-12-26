@@ -22,8 +22,16 @@ test("a failed financial request leaves no resource, ledger or event trace", asy
       commands.set("cmd_failed", { id: "cmd_failed", status: "started" });
       post(
         [
-          { account: "external:atomicity-source", currency: "EUR", amount: -100n },
-          { account: "external:atomicity-destination", currency: "EUR", amount: 100n },
+          {
+            account: "external:atomicity-source",
+            currency: "EUR",
+            amount: -100n,
+          },
+          {
+            account: "external:atomicity-destination",
+            currency: "EUR",
+            amount: 100n,
+          },
         ],
         "request atomicity rollback probe",
       );
@@ -50,8 +58,16 @@ test("a successful financial request commits resource, ledger and event together
     commands.set("cmd_ok", { id: "cmd_ok", status: "started" });
     post(
       [
-        { account: "external:atomicity-source", currency: "EUR", amount: -250n },
-        { account: "external:atomicity-destination", currency: "EUR", amount: 250n },
+        {
+          account: "external:atomicity-source",
+          currency: "EUR",
+          amount: -250n,
+        },
+        {
+          account: "external:atomicity-destination",
+          currency: "EUR",
+          amount: 250n,
+        },
       ],
       "request atomicity commit probe",
     );
@@ -70,15 +86,24 @@ test("a successful financial request commits resource, ledger and event together
 
 test("records never share an object borrowed from another record", async () => {
   await inRequestScope(async () => {
-    db.quotes.set("borrowed_from", { id: "borrowed_from", amount: { amount: "10.00" } });
+    db.quotes.set("borrowed_from", {
+      id: "borrowed_from",
+      amount: { amount: "10.00" },
+    });
   });
   await inRequestScope(async () => {
     const { amount } = db.quotes.get("borrowed_from");
-    db.transfers.set("borrower", { id: "borrower", amount, history: [{ amount }] });
+    db.transfers.set("borrower", {
+      id: "borrower",
+      amount,
+      history: [{ amount }],
+    });
   });
   await inRequestScope(async () => {
     db.transfers.get("borrower").amount.amount = "99.00";
-    db.transfers.get("borrower").history.push({ amount: db.quotes.get("borrowed_from").amount });
+    db.transfers
+      .get("borrower")
+      .history.push({ amount: db.quotes.get("borrowed_from").amount });
   });
 
   assert.equal(db.quotes.get("borrowed_from").amount.amount, "10.00");

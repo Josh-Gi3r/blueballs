@@ -50,7 +50,9 @@ for (const value of diff(declared, queued))
 for (const value of diff(queued, declared))
   problems.push(`provider intent uses undeclared capability: ${value}`);
 for (const value of diff(declared, handled))
-  problems.push(`declared provider capability has no outcome handler: ${value}`);
+  problems.push(
+    `declared provider capability has no outcome handler: ${value}`,
+  );
 for (const value of diff(handled, declared))
   problems.push(`provider outcome handler is undeclared: ${value}`);
 
@@ -63,24 +65,34 @@ for (const key of declared) {
     problems.push(`provider capability missing from conformance docs: ${key}`);
   }
   if (!fakeAdapter.includes(`case "${key}"`)) {
-    problems.push(`provider capability missing deterministic fake adapter: ${key}`);
+    problems.push(
+      `provider capability missing deterministic fake adapter: ${key}`,
+    );
   }
 }
 for (const type of PROVIDER_INBOUND_EVENTS) {
   if (!inboundSource.includes(`"${type}"`))
-    problems.push(`declared inbound provider event missing from runtime: ${type}`);
+    problems.push(
+      `declared inbound provider event missing from runtime: ${type}`,
+    );
   if (!docs.includes(`\`${type}\``) && !conformanceDocs.includes(`\`${type}\``))
     problems.push(`inbound provider event missing from docs: ${type}`);
 }
 
 if (!conformance.includes("PROVIDER_CAPABILITIES")) {
-  problems.push("provider conformance test does not iterate the declared capability contract");
+  problems.push(
+    "provider conformance test does not iterate the declared capability contract",
+  );
 }
 if (!inboundSource.includes("verifyProviderInboundBody")) {
-  problems.push("provider inbound settlement is not protected by dedicated signed evidence");
+  problems.push(
+    "provider inbound settlement is not protected by dedicated signed evidence",
+  );
 }
 if (!conformanceDocs.includes("BANK_PROVIDER_INBOUND_SECRET")) {
-  problems.push("provider inbound signing secret is missing from conformance docs");
+  problems.push(
+    "provider inbound signing secret is missing from conformance docs",
+  );
 }
 
 if (problems.length) {

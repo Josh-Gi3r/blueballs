@@ -17,10 +17,14 @@ const files = [
 const referenced = new Set();
 for (const file of files) {
   const source = readFileSync(file, "utf8");
-  for (const match of source.matchAll(/\bcollection\(\s*["']([^"']+)["']\s*\)/g)) {
+  for (const match of source.matchAll(
+    /\bcollection\(\s*["']([^"']+)["']\s*\)/g,
+  )) {
     referenced.add(match[1]);
   }
-  for (const match of source.matchAll(/\bnew\s+PersistentMap\(\s*["']([^"']+)["']\s*\)/g)) {
+  for (const match of source.matchAll(
+    /\bnew\s+PersistentMap\(\s*["']([^"']+)["']\s*\)/g,
+  )) {
     referenced.add(match[1]);
   }
 
@@ -33,8 +37,12 @@ for (const file of files) {
 }
 
 const declared = new Set(BANKING_COLLECTION_TABLES);
-const missingFromSchema = [...referenced].filter((name) => !declared.has(name)).sort();
-const unusedInRuntime = [...declared].filter((name) => !referenced.has(name)).sort();
+const missingFromSchema = [...referenced]
+  .filter((name) => !declared.has(name))
+  .sort();
+const unusedInRuntime = [...declared]
+  .filter((name) => !referenced.has(name))
+  .sort();
 
 if (missingFromSchema.length || unusedInRuntime.length) {
   if (missingFromSchema.length) {

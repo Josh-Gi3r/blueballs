@@ -7,10 +7,7 @@ test("documented query parameters are validated and filtered responses keep one 
   t.after(() => api.close());
   const tenant = await api.signup("query-contracts@example.test");
 
-  const filteredRate = await api.request(
-    "GET",
-    "/v2/rates?from=USD&to=EUR",
-  );
+  const filteredRate = await api.request("GET", "/v2/rates?from=USD&to=EUR");
   assert.equal(filteredRate.status, 200);
   assert.equal(filteredRate.body.object, "list");
   assert.equal(filteredRate.body.data.length, 1);
@@ -21,10 +18,7 @@ test("documented query parameters are validated and filtered responses keep one 
   assert.equal(halfRateFilter.status, 400);
   assert.equal(halfRateFilter.body.type, "validation-error");
 
-  const missingFxPriceSide = await api.request(
-    "GET",
-    "/v2/fx/price?from=USDC",
-  );
+  const missingFxPriceSide = await api.request("GET", "/v2/fx/price?from=USDC");
   assert.equal(missingFxPriceSide.status, 400);
 
   const price = await api.request(
@@ -40,11 +34,9 @@ test("documented query parameters are validated and filtered responses keep one 
   assert.equal(unknown.status, 400);
   assert.equal(unknown.body.errors[0].code, "unknown_parameter");
 
-  const duplicate = await api.request(
-    "GET",
-    "/v2/customers?limit=1&limit=2",
-    { key: tenant.key },
-  );
+  const duplicate = await api.request("GET", "/v2/customers?limit=1&limit=2", {
+    key: tenant.key,
+  });
   assert.equal(duplicate.status, 400);
   assert.equal(duplicate.body.errors[0].code, "duplicate_parameter");
 
@@ -53,7 +45,10 @@ test("documented query parameters are validated and filtered responses keep one 
   });
   assert.equal(invalidLimit.status, 400);
 
-  const invalidDays = await api.request("GET", "/v2/rails/ach/calendar?days=91");
+  const invalidDays = await api.request(
+    "GET",
+    "/v2/rails/ach/calendar?days=91",
+  );
   assert.equal(invalidDays.status, 400);
 
   const calendar = await api.request("GET", "/v2/rails/ach/calendar?days=2");

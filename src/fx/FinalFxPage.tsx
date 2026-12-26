@@ -301,7 +301,11 @@ export default function FinalFxPage() {
   };
 
   return (
-    <div ref={rootRef} className="bbfx" aria-label="Blueballs FX architecture lab">
+    <div
+      ref={rootRef}
+      className="bbfx"
+      aria-label="Blueballs FX architecture lab"
+    >
       <HeroSection ctx={ctx} />
       <FxProductBuilder ctx={ctx} />
       <WalkthroughSection ctx={ctx} />

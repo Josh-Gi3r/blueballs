@@ -58,8 +58,13 @@ async function terminate(child) {
 }
 
 export async function createApiFixture({ env = {}, nodeArgs = [] } = {}) {
-  if (!Array.isArray(nodeArgs) || nodeArgs.some((arg) => typeof arg !== "string")) {
-    throw new TypeError("createApiFixture nodeArgs must be an array of strings");
+  if (
+    !Array.isArray(nodeArgs) ||
+    nodeArgs.some((arg) => typeof arg !== "string")
+  ) {
+    throw new TypeError(
+      "createApiFixture nodeArgs must be an array of strings",
+    );
   }
   const directory = await mkdtemp(join(tmpdir(), "blueballs-api-test-"));
   const databasePath = join(directory, "blueballs.sqlite");
@@ -125,7 +130,11 @@ export async function createApiFixture({ env = {}, nodeArgs = [] } = {}) {
    * behavior rather than creating a fresh fixture that hides persisted state. */
   async function restart(options = {}) {
     if (options.env !== undefined) {
-      if (!options.env || typeof options.env !== "object" || Array.isArray(options.env)) {
+      if (
+        !options.env ||
+        typeof options.env !== "object" ||
+        Array.isArray(options.env)
+      ) {
         throw new TypeError("restart env must be an object");
       }
       runtimeEnv = { ...runtimeEnv, ...options.env };

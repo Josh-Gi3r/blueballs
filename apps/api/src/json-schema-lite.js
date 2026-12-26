@@ -9,15 +9,18 @@ function typeMatches(value, type) {
   if (type === "object")
     return value !== null && typeof value === "object" && !Array.isArray(value);
   if (type === "integer") return Number.isInteger(value);
-  if (type === "number") return typeof value === "number" && Number.isFinite(value);
+  if (type === "number")
+    return typeof value === "number" && Number.isFinite(value);
   return typeof value === type;
 }
 
 function validateFormat(value, format) {
   if (format === "date-time") return Number.isFinite(Date.parse(value));
   if (format === "date")
-    return /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-      Number.isFinite(Date.parse(`${value}T00:00:00Z`));
+    return (
+      /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      Number.isFinite(Date.parse(`${value}T00:00:00Z`))
+    );
   if (format === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   if (format === "uri") {
     try {
@@ -60,7 +63,9 @@ export function schemaErrors(value, inputSchema, registry, path = "$") {
       schemaErrors(value, candidate, registry, path),
     );
     const matches = alternatives.filter((errors) => errors.length === 0).length;
-    return matches === 1 ? [] : [`${path}: expected exactly one matching schema`];
+    return matches === 1
+      ? []
+      : [`${path}: expected exactly one matching schema`];
   }
   if (schema.allOf) {
     return schema.allOf.flatMap((candidate) =>
@@ -129,11 +134,16 @@ export function schemaErrors(value, inputSchema, registry, path = "$") {
       errors.push(`${path}: needs at least ${schema.minItems} item(s)`);
     if (schema.maxItems !== undefined && value.length > schema.maxItems)
       errors.push(`${path}: exceeds maxItems ${schema.maxItems}`);
-    if (schema.uniqueItems && new Set(value.map((item) => JSON.stringify(item))).size !== value.length)
+    if (
+      schema.uniqueItems &&
+      new Set(value.map((item) => JSON.stringify(item))).size !== value.length
+    )
       errors.push(`${path}: array items must be unique`);
     if (schema.items) {
       value.forEach((item, index) =>
-        errors.push(...schemaErrors(item, schema.items, registry, `${path}[${index}]`)),
+        errors.push(
+          ...schemaErrors(item, schema.items, registry, `${path}[${index}]`),
+        ),
       );
     }
   }
@@ -146,7 +156,9 @@ export function schemaErrors(value, inputSchema, registry, path = "$") {
     }
     for (const [key, child] of Object.entries(value)) {
       if (properties[key]) {
-        errors.push(...schemaErrors(child, properties[key], registry, `${path}.${key}`));
+        errors.push(
+          ...schemaErrors(child, properties[key], registry, `${path}.${key}`),
+        );
       } else if (schema.additionalProperties === false) {
         errors.push(`${path}.${key}: undocumented property`);
       } else if (

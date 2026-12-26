@@ -48,7 +48,8 @@ function cleanProperties(value) {
       const safeKey = cleanString(key, 48);
       if (!safeKey) return [];
       if (typeof item === "string") return [[safeKey, cleanString(item)]];
-      if (typeof item === "number" && Number.isFinite(item)) return [[safeKey, item]];
+      if (typeof item === "number" && Number.isFinite(item))
+        return [[safeKey, item]];
       if (typeof item === "boolean" || item === null) return [[safeKey, item]];
       return [];
     }),
@@ -120,12 +121,18 @@ export async function handleGrowthEvent(request, env) {
 
   const declared = Number(request.headers.get("content-length") || 0);
   if (declared > MAX_BODY_BYTES) {
-    return Response.json({ error: "Event payload too large." }, { status: 413 });
+    return Response.json(
+      { error: "Event payload too large." },
+      { status: 413 },
+    );
   }
 
   const raw = await request.text();
   if (raw.length > MAX_BODY_BYTES) {
-    return Response.json({ error: "Event payload too large." }, { status: 413 });
+    return Response.json(
+      { error: "Event payload too large." },
+      { status: 413 },
+    );
   }
 
   let body;

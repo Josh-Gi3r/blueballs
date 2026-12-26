@@ -16,7 +16,8 @@ test("stored events recursively redact persistence-only ownership metadata", asy
   const events = await api.request("GET", "/v2/events", { key: principal.key });
   assert.equal(events.status, 200);
   const created = events.body.data.find(
-    (event) => event.type === "customer.created" && event.data.id === customer.body.id,
+    (event) =>
+      event.type === "customer.created" && event.data.id === customer.body.id,
   );
   assert.ok(created);
   assert.equal("owner" in created.data, false);

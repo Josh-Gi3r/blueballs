@@ -104,7 +104,8 @@ export function enforceProviderResultContract(claimed, input) {
         instrument &&
         ["iban", "account_number", "proxy", "address"].some(
           (field) =>
-            typeof instrument[field] === "string" && instrument[field].length > 0,
+            typeof instrument[field] === "string" &&
+            instrument[field].length > 0,
         );
       if (!hasIdentifier) {
         return ambiguous(
@@ -129,9 +130,15 @@ export function enforceProviderResultContract(claimed, input) {
     }
   }
 
-  if (claimed.capability === "custody.wallet" && result.outcome === "succeeded") {
+  if (
+    claimed.capability === "custody.wallet" &&
+    result.outcome === "succeeded"
+  ) {
     const wallet = result.result ?? {};
-    if (typeof wallet.address !== "string" || wallet.address.trim().length < 8) {
+    if (
+      typeof wallet.address !== "string" ||
+      wallet.address.trim().length < 8
+    ) {
       return ambiguous(result, "custody_wallet_success_requires_address");
     }
   }

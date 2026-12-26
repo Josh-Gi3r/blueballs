@@ -70,13 +70,18 @@ const REQUIRED_SANDBOX_BOUNDARIES = new Set([
 
 const failures = [];
 for (const operation of SANDBOX_ONLY_OPERATIONS) {
-  if (!catalogue.has(operation)) failures.push(`${operation}: not in catalogue`);
+  if (!catalogue.has(operation))
+    failures.push(`${operation}: not in catalogue`);
 }
 for (const operation of REQUIRED_SANDBOX_BOUNDARIES) {
   if (!catalogue.has(operation)) {
-    failures.push(`${operation}: required production boundary is not in catalogue`);
+    failures.push(
+      `${operation}: required production boundary is not in catalogue`,
+    );
   } else if (!SANDBOX_ONLY_OPERATIONS.has(operation)) {
-    failures.push(`${operation}: high-risk local authority is not fail-closed in production`);
+    failures.push(
+      `${operation}: high-risk local authority is not fail-closed in production`,
+    );
   }
 }
 

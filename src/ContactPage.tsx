@@ -156,7 +156,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 margin: 0,
                 maxWidth: "12ch",
                 fontSize: "clamp(42px, 7vw, 84px)",
-                lineHeight: .98,
+                lineHeight: 0.98,
                 letterSpacing: "-.055em",
                 fontWeight: 600,
               }}
@@ -311,9 +311,9 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 You never need permission to fork Blueballs.
               </h2>
               <p style={{ margin: 0, color: "#5B6376", lineHeight: 1.65 }}>
-                The commercial path is for teams that want Blueballs involved
-                in product design, integration, deployment, provider composition
-                or operating architecture. The MIT-licensed core stays open.
+                The commercial path is for teams that want Blueballs involved in
+                product design, integration, deployment, provider composition or
+                operating architecture. The MIT-licensed core stays open.
               </p>
             </div>
             <div>

@@ -234,7 +234,9 @@
   border-radius: 9px;
   background: #fff;
   color: #07144f;
-  font: 600 9px "IBM Plex Mono", monospace;
+  font:
+    600 9px "IBM Plex Mono",
+    monospace;
   display: flex;
   align-items: center;
   justify-content: center;

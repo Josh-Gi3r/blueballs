@@ -50,7 +50,9 @@
 .shared-blueprint-invalid > span,
 .shared-blueprint-privacy span {
   color: #727b90;
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.14em;
 }
 

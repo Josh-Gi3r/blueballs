@@ -140,10 +140,9 @@ test("liability terms are immutable while instrument supply is outstanding", () 
     { enabled: false },
     { kind: INSTRUMENT_KINDS.TOKENIZED_DEPOSIT },
   ]) {
-    assert.throws(
-      () => engine.configureInstrument({ ...base, ...mutation }),
-      { code: "INSTRUMENT_HAS_SUPPLY" },
-    );
+    assert.throws(() => engine.configureInstrument({ ...base, ...mutation }), {
+      code: "INSTRUMENT_HAS_SUPPLY",
+    });
   }
   engine.close();
 });

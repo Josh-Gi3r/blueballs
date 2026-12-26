@@ -133,12 +133,21 @@ test("submitted principal exposure can fail only through reconciliation", () => 
 
 test("principal finality event identity cannot cross quote or outcome", () => {
   const risk = book();
-  risk.reserve({ quoteId: "q1", deltas: { USD: "100" }, expiresAt: NOW + 10_000 });
-  risk.reserve({ quoteId: "q2", deltas: { EUR: "100" }, expiresAt: NOW + 10_000 });
+  risk.reserve({
+    quoteId: "q1",
+    deltas: { USD: "100" },
+    expiresAt: NOW + 10_000,
+  });
+  risk.reserve({
+    quoteId: "q2",
+    deltas: { EUR: "100" },
+    expiresAt: NOW + 10_000,
+  });
   risk.settle({ quoteId: "q1", eventId: "shared-event" });
   assert.throws(
     () => risk.settle({ quoteId: "q2", eventId: "shared-event" }),
-    (error) => error.code === "FINALITY_EVENT_COLLISION" && error.status === 409,
+    (error) =>
+      error.code === "FINALITY_EVENT_COLLISION" && error.status === 409,
   );
   assert.throws(
     () =>

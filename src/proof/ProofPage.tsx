@@ -68,14 +68,16 @@ export default function ProofPage({ onNavigate }: ProofPageProps) {
 
   useEffect(() => {
     let alive = true;
-    trackGrowthEvent("proof_page_view", { catalogue_operations: TOTAL_ENDPOINTS });
+    trackGrowthEvent("proof_page_view", {
+      catalogue_operations: TOTAL_ENDPOINTS,
+    });
     void fetch("/api/health", { cache: "no-store" })
       .then(async (response) => {
-        const body = await response
-          .json()
-          .catch(() => null);
+        const body = await response.json().catch(() => null);
         if (!body || typeof body !== "object") {
-          throw new Error(`Health response was not JSON: HTTP ${response.status}`);
+          throw new Error(
+            `Health response was not JSON: HTTP ${response.status}`,
+          );
         }
         return body as Health;
       })
@@ -130,8 +132,8 @@ export default function ProofPage({ onNavigate }: ProofPageProps) {
           <p>
             Blueballs keeps verification inspectable. The live card below reads
             the source SHAs reported by the deployed site, banking and FX stack.
-            The rest of this page documents the release gate that must run before
-            a production promotion.
+            The rest of this page documents the release gate that must run
+            before a production promotion.
           </p>
         </div>
         <div className="proof-hero-stat">
@@ -157,7 +159,7 @@ export default function ProofPage({ onNavigate }: ProofPageProps) {
             <b>{shortSha(health?.source_commit)}</b>
             <small>
               {healthState === "ready"
-                ? health?.status ?? "unknown"
+                ? (health?.status ?? "unknown")
                 : healthState}
             </small>
           </article>
@@ -200,7 +202,9 @@ export default function ProofPage({ onNavigate }: ProofPageProps) {
               target="_blank"
               rel="noreferrer"
               onClick={() =>
-                trackGrowthEvent("proof_source_open", { surface: "live_commit" })
+                trackGrowthEvent("proof_source_open", {
+                  surface: "live_commit",
+                })
               }
             >
               Inspect deployed commit ↗
@@ -250,9 +254,9 @@ export default function ProofPage({ onNavigate }: ProofPageProps) {
           </h2>
           <p>
             Release proof is generated for an exact checkout and tied to its
-            commit. The scripts, tests and deployment checks are part of the MIT-
-            licensed repository, so teams can inspect, extend or replace the gate
-            alongside the product.
+            commit. The scripts, tests and deployment checks are part of the
+            MIT- licensed repository, so teams can inspect, extend or replace
+            the gate alongside the product.
           </p>
         </div>
         <div>

@@ -92,7 +92,9 @@ if (!preconditionFailure) {
     }
     if (releaseChecks.every((check) => check.passed)) {
       releaseChecks.push(
-        executeGate("financial restart and chaos suite", "pnpm", ["stress:chaos"]),
+        executeGate("financial restart and chaos suite", "pnpm", [
+          "stress:chaos",
+        ]),
       );
     }
     if (releaseChecks.every((check) => check.passed)) {
@@ -159,6 +161,8 @@ mkdirSync(resolve(ROOT, "artifacts"), { recursive: true });
 const reportPath = resolve(ROOT, "artifacts/verification-report.json");
 writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
 console.log(`\nVerification evidence: ${reportPath}`);
-console.log(`Release profile: ${report.profile} · commit ${commit ?? "unknown"}`);
+console.log(
+  `Release profile: ${report.profile} · commit ${commit ?? "unknown"}`,
+);
 
 if (!passed) process.exit(1);

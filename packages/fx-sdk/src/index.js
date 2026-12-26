@@ -294,7 +294,9 @@ export class BlueballsFxClient {
         method: "POST",
         auth: "operator",
         body: {
-          ...(eventId === undefined ? {} : { eventId: requiredString(eventId, "eventId") }),
+          ...(eventId === undefined
+            ? {}
+            : { eventId: requiredString(eventId, "eventId") }),
           reason: requiredString(reason, "reason"),
         },
       },

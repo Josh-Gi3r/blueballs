@@ -329,7 +329,10 @@ function DirectoryShell({
             >
               Blueprints
             </button>
-            <button onClick={() => navigate("/proof")} className="eco-shell-link">
+            <button
+              onClick={() => navigate("/proof")}
+              className="eco-shell-link"
+            >
               Proof
             </button>
             <button

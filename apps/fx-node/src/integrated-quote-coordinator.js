@@ -297,7 +297,12 @@ export class IntegratedQuoteCoordinator {
     const desired = BigInt(String(exactOutput));
     if (desired <= 0n) throw new RangeError("exactOutput must be positive");
     if (!this.assetFor(inputAsset) || !this.assetFor(outputAsset)) {
-      throw errorWithCode("unknown reference asset", "VALIDATION_ERROR", undefined, 400);
+      throw errorWithCode(
+        "unknown reference asset",
+        "VALIDATION_ERROR",
+        undefined,
+        400,
+      );
     }
 
     const now = this.now();
@@ -524,7 +529,11 @@ export class IntegratedQuoteCoordinator {
       throw errorWithCode(
         "quote is already confirmed by a different finality event",
         "FINALITY_EVENT_COLLISION",
-        { quoteId, existingEventId: quote.row.event_id, requestedEventId: eventId },
+        {
+          quoteId,
+          existingEventId: quote.row.event_id,
+          requestedEventId: eventId,
+        },
         409,
       );
     }
@@ -564,7 +573,11 @@ export class IntegratedQuoteCoordinator {
         throw errorWithCode(
           "quote is already failed by a different finality event",
           "FINALITY_EVENT_COLLISION",
-          { quoteId, existingEventId: quote.row.event_id, requestedEventId: eventId },
+          {
+            quoteId,
+            existingEventId: quote.row.event_id,
+            requestedEventId: eventId,
+          },
           409,
         );
       }

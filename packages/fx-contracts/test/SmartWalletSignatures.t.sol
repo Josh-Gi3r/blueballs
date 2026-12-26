@@ -124,7 +124,10 @@ contract SmartWalletSignaturesTest {
         require(!router.usedNonce(taker, 2), "nonce survived reverted route");
     }
 
-    function _authorizedIntent(uint256 nonce) internal returns (FxTypes.TakerIntent memory intent) {
+    function _authorizedIntent(uint256 nonce)
+        internal
+        returns (FxTypes.TakerIntent memory intent)
+    {
         intent = FxTypes.TakerIntent({
             taker: taker,
             inputToken: address(inputToken),

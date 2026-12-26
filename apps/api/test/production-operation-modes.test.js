@@ -29,7 +29,10 @@ test("every sandbox-only catalogue operation is rejected before its handler in p
   assert.ok(SANDBOX_ONLY_OPERATIONS.size > 0);
 
   for (const operation of [...SANDBOX_ONLY_OPERATIONS].sort()) {
-    assert.ok(catalogue.has(operation), `${operation} is not in the public catalogue`);
+    assert.ok(
+      catalogue.has(operation),
+      `${operation} is not in the public catalogue`,
+    );
     const space = operation.indexOf(" ");
     const method = operation.slice(0, space);
     const pattern = operation.slice(space + 1);

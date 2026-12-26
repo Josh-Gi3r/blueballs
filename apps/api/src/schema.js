@@ -84,7 +84,8 @@ export const BANKING_SCHEMA_MIGRATIONS = Object.freeze([
     version: 1,
     name: "initial-banking-schema",
     up(database) {
-      for (const table of V1_COLLECTION_TABLES) createJsonCollection(database, table);
+      for (const table of V1_COLLECTION_TABLES)
+        createJsonCollection(database, table);
 
       database.exec(`CREATE TABLE IF NOT EXISTS ledger (
         seq INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -170,7 +170,8 @@ function createRequestStore(context = {}) {
 /** Add actor/operation metadata after authentication without leaving the unit of work. */
 export function setCommandContext(patch) {
   const store = requestScope.getStore();
-  if (!store) throw new Error("setCommandContext requires an active request scope");
+  if (!store)
+    throw new Error("setCommandContext requires an active request scope");
   Object.assign(store.context, patch);
   return store.commandId;
 }
@@ -190,7 +191,8 @@ function unwrap(value) {
  * and the pre-change snapshot cannot be taken. */
 function detached(value) {
   const raw = unwrap(value);
-  if (raw === null || typeof raw !== "object" || raw instanceof Date) return raw;
+  if (raw === null || typeof raw !== "object" || raw instanceof Date)
+    return raw;
   for (const key of Object.keys(raw)) {
     const nested = raw[key];
     if (nested === null || typeof nested !== "object") continue;
@@ -303,7 +305,8 @@ export async function inRequestScope(run, context = {}) {
         // Subscribers may stage durable outbox rows. They run before the audit
         // snapshot so those rows are included in the command's resource changes.
         for (const evt of store.events) {
-          for (const subscriber of eventBeforeCommitSubscribers) subscriber(evt);
+          for (const subscriber of eventBeforeCommitSubscribers)
+            subscriber(evt);
         }
 
         const successAudit = auditRecord(store, "succeeded");
@@ -341,10 +344,14 @@ export async function inRequestScope(run, context = {}) {
           try {
             sqlite.transactionSync(() => db.audit._persist(failedAudit));
           } catch (auditError) {
-            console.error("failed to persist command failure audit", auditError);
+            console.error(
+              "failed to persist command failure audit",
+              auditError,
+            );
           }
         }
-        if (error && typeof error === "object") error.command_id = store.commandId;
+        if (error && typeof error === "object")
+          error.command_id = store.commandId;
         throw error;
       } finally {
         store.snapshots.clear();

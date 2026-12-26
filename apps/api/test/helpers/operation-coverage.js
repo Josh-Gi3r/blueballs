@@ -18,7 +18,9 @@ const matchers = FAMILIES.flatMap(({ name: family, endpoints }) =>
         endpoint.path
           .split("/")
           .map((part) =>
-            part.startsWith(":") ? "[^/]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+            part.startsWith(":")
+              ? "[^/]+"
+              : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
           )
           .join("/") +
         "$",

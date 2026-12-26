@@ -78,12 +78,22 @@ test("webhook delivery intent commits with the event and survives retry/restart 
     const [record] = rows;
     return record?.status === "failed" ? { rows, record } : null;
   }, 3_000);
-  assert.ok(terminal, "delivery did not resume and exhaust retries after restart");
-  assert.equal(terminal.rows.length, 1, "retry created a duplicate logical delivery");
+  assert.ok(
+    terminal,
+    "delivery did not resume and exhaust retries after restart",
+  );
+  assert.equal(
+    terminal.rows.length,
+    1,
+    "retry created a duplicate logical delivery",
+  );
   assert.equal(terminal.record.id, deliveryId);
   assert.equal(terminal.record.attempt_count, 3);
   assert.equal(terminal.record.response_code, null);
-  assert.match(terminal.record.error ?? "", /fetch|connect|ECONN|network|failed/i);
+  assert.match(
+    terminal.record.error ?? "",
+    /fetch|connect|ECONN|network|failed/i,
+  );
 
   const finalJobs = jsonRows(api.databasePath, "webhookOutbox");
   assert.equal(finalJobs.length, 1);

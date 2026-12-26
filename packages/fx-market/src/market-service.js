@@ -50,9 +50,7 @@ export class FxMarketService {
   #assertChainEventIdentity(eventId, routeId, kind) {
     if (!eventId) return null;
     const existing = this.db
-      .prepare(
-        "SELECT route_id, kind FROM chain_events WHERE event_id = ?",
-      )
+      .prepare("SELECT route_id, kind FROM chain_events WHERE event_id = ?")
       .get(eventId);
     if (!existing) return null;
     if (existing.route_id !== routeId || existing.kind !== kind) {
@@ -281,11 +279,7 @@ export class FxMarketService {
     if (route.state !== "SUBMITTED")
       throw new Error("route must be SUBMITTED before confirmation");
 
-    this.#assertChainEventIdentity(
-      eventId,
-      routeId,
-      "SETTLEMENT_CONFIRMED",
-    );
+    this.#assertChainEventIdentity(eventId, routeId, "SETTLEMENT_CONFIRMED");
     const result = this.market.confirmRoute({ routeId, eventId, fills });
     this.db
       .prepare(
@@ -312,7 +306,9 @@ export class FxMarketService {
           "SETTLEMENT_FAILED",
         );
         if (!existing)
-          throw new Error("route already failed by another reconciliation event");
+          throw new Error(
+            "route already failed by another reconciliation event",
+          );
       }
       return { duplicate: true, released: 0 };
     }

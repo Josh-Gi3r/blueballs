@@ -598,8 +598,7 @@ export class MonetaryEngine {
       0n,
     );
     const requiredCoverage = liabilities.reduce(
-      (sum, row) =>
-        sum + coverageRequired(row.amount, row.min_coverage_bps),
+      (sum, row) => sum + coverageRequired(row.amount, row.min_coverage_bps),
       0n,
     );
     const lockedReceipts = this.db
@@ -728,7 +727,9 @@ export class MonetaryEngine {
       const postRedemptionCoverage = liabilities.reduce((sum, liability) => {
         const remainingSupply =
           liability.code === code ? nextSupply : BigInt(liability.amount);
-        return sum + coverageRequired(remainingSupply, liability.min_coverage_bps);
+        return (
+          sum + coverageRequired(remainingSupply, liability.min_coverage_bps)
+        );
       }, 0n);
       if (
         totals.settled - amountValue - totals.lockedReceipts <
@@ -1060,9 +1061,7 @@ export function previewRemittance({
   }
   const sourceIds = [
     ...new Set(
-      oracle.sourceIds.map((id) =>
-        typeof id === "string" ? id.trim() : "",
-      ),
+      oracle.sourceIds.map((id) => (typeof id === "string" ? id.trim() : "")),
     ),
   ].filter(Boolean);
   if (sourceIds.length < 2) {

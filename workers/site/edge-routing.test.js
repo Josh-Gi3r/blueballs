@@ -17,7 +17,11 @@ const edgeSource = readFileSync(new URL("./index.js", import.meta.url), "utf8");
 
 test("all 181 catalogued /v2 operations have one production edge runtime owner", () => {
   const endpoints = FAMILIES.flatMap((family) => family.endpoints);
-  assert.equal(endpoints.length, 181, "edge proof must track the complete catalogue");
+  assert.equal(
+    endpoints.length,
+    181,
+    "edge proof must track the complete catalogue",
+  );
 
   const seen = new Set();
   const runtimeCounts = { banking: 0, fx: 0 };
@@ -42,9 +46,18 @@ test("the production Site Worker consumes the shared ownership contract directly
     edgeSource,
     /import\s*\{\s*runtimeForPath\s*\}\s*from\s*["']\.\.\/\.\.\/spec\/runtime-ownership\.mjs["']/,
   );
-  assert.match(edgeSource, /runtimeForPath\(url\.pathname\)\s*===\s*["']fx["']/);
-  assert.match(edgeSource, /env\.FX\.fetch\(internalRequest\(target,\s*\{\}\)\)/);
-  assert.match(edgeSource, /env\.API\.fetch\(internalRequest\(request,\s*\{\}\)\)/);
+  assert.match(
+    edgeSource,
+    /runtimeForPath\(url\.pathname\)\s*===\s*["']fx["']/,
+  );
+  assert.match(
+    edgeSource,
+    /env\.FX\.fetch\(internalRequest\(target,\s*\{\}\)\)/,
+  );
+  assert.match(
+    edgeSource,
+    /env\.API\.fetch\(internalRequest\(request,\s*\{\}\)\)/,
+  );
   assert.doesNotMatch(edgeSource, /FX_NODE_PATHS|FX_PATHS|fxPaths/);
 });
 
@@ -66,8 +79,8 @@ test("every public FX edge prefix is published in a public contract", () => {
 });
 
 test("operator-only FX edge prefixes route to FX without leaking into the public catalogue", () => {
-  const concrete = FAMILIES.flatMap((family) => family.endpoints).map((endpoint) =>
-    concretePath(endpoint.path),
+  const concrete = FAMILIES.flatMap((family) => family.endpoints).map(
+    (endpoint) => concretePath(endpoint.path),
   );
 
   assert.deepEqual(FX_NODE_PRIVATE_PATH_PREFIXES, ["/v2/fx/ops"]);
@@ -92,7 +105,10 @@ test("edge forwarding preserves caller credentials and never injects an operator
 
   // FX forwarding passes an empty override object, so the caller's Authorization
   // and x-api-key survive while Origin is removed for the internal service hop.
-  assert.match(edgeSource, /env\.FX\.fetch\(internalRequest\(target,\s*\{\}\)\)/);
+  assert.match(
+    edgeSource,
+    /env\.FX\.fetch\(internalRequest\(target,\s*\{\}\)\)/,
+  );
 });
 
 test("growth events are owned by the public site edge, not the banking API", () => {

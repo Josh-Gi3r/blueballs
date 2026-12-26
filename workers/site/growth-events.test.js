@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  handleGrowthEvent,
-  logServerGrowthEvent,
-} from "./growth-events.js";
+import { handleGrowthEvent, logServerGrowthEvent } from "./growth-events.js";
 
 const env = { BLUEBALLS_GIT_SHA: "test-sha" };
 

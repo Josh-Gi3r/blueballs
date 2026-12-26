@@ -90,7 +90,11 @@ export function trustedActorFromRequest({
     );
   }
   if (!ACTOR_ID.test(actorId)) {
-    throw new ApiError("authentication-error", 401, "Trusted actor id is invalid");
+    throw new ApiError(
+      "authentication-error",
+      401,
+      "Trusted actor id is invalid",
+    );
   }
   if (!ASSURANCE.has(assurance)) {
     throw new ApiError(
@@ -100,7 +104,11 @@ export function trustedActorFromRequest({
     );
   }
   if (!/^\d{10}$/.test(timestamp)) {
-    throw new ApiError("authentication-error", 401, "Trusted actor timestamp is invalid");
+    throw new ApiError(
+      "authentication-error",
+      401,
+      "Trusted actor timestamp is invalid",
+    );
   }
   const seconds = Number(timestamp);
   if (
@@ -115,7 +123,11 @@ export function trustedActorFromRequest({
   }
   const match = /^v1=([0-9a-f]{64})$/i.exec(signature.trim());
   if (!match) {
-    throw new ApiError("authentication-error", 401, "Trusted actor signature is invalid");
+    throw new ApiError(
+      "authentication-error",
+      401,
+      "Trusted actor signature is invalid",
+    );
   }
   const requestHash = trustedActorRequestHash({ body, url });
   const expected = createHmac("sha256", configuredSecret())
@@ -132,7 +144,11 @@ export function trustedActorFromRequest({
     )
     .digest("hex");
   if (!equalHex(match[1], expected)) {
-    throw new ApiError("authentication-error", 401, "Trusted actor signature is invalid");
+    throw new ApiError(
+      "authentication-error",
+      401,
+      "Trusted actor signature is invalid",
+    );
   }
   return Object.freeze({
     subject: actorId,

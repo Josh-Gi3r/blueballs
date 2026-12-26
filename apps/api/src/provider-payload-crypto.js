@@ -5,11 +5,7 @@
  * deployment-owned and supplied through secret storage; ciphertext records carry
  * a key id so operators can rotate keys without making queued work unreadable.
  */
-import {
-  createCipheriv,
-  createDecipheriv,
-  randomBytes,
-} from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
 const ALGORITHM = "aes-256-gcm";
 const FORMAT = "A256GCM";
@@ -19,7 +15,9 @@ let configuredEnvironment = null;
 
 function keyBytes(material) {
   if (typeof material !== "string" || !material.trim()) {
-    throw new Error("Provider payload encryption key must be a non-empty string");
+    throw new Error(
+      "Provider payload encryption key must be a non-empty string",
+    );
   }
   const value = material.trim();
   let decoded;
@@ -40,17 +38,25 @@ function parseKeyring(env) {
     try {
       parsed = JSON.parse(configured);
     } catch {
-      throw new Error("BANK_PROVIDER_PAYLOAD_KEYS must be a JSON object of key_id -> key");
+      throw new Error(
+        "BANK_PROVIDER_PAYLOAD_KEYS must be a JSON object of key_id -> key",
+      );
     }
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error("BANK_PROVIDER_PAYLOAD_KEYS must be a JSON object of key_id -> key");
+      throw new Error(
+        "BANK_PROVIDER_PAYLOAD_KEYS must be a JSON object of key_id -> key",
+      );
     }
     const keys = new Map();
     for (const [id, material] of Object.entries(parsed)) {
-      if (!KEY_ID.test(id)) throw new Error(`Invalid provider payload key id ${id}`);
+      if (!KEY_ID.test(id))
+        throw new Error(`Invalid provider payload key id ${id}`);
       keys.set(id, keyBytes(String(material)));
     }
-    if (!keys.size) throw new Error("BANK_PROVIDER_PAYLOAD_KEYS must contain at least one key");
+    if (!keys.size)
+      throw new Error(
+        "BANK_PROVIDER_PAYLOAD_KEYS must contain at least one key",
+      );
     const active = env.BANK_PROVIDER_PAYLOAD_ACTIVE_KEY_ID;
     if (!active || !keys.has(active)) {
       throw new Error(
@@ -62,7 +68,8 @@ function parseKeyring(env) {
 
   if (env?.BANK_PROVIDER_PAYLOAD_KEY) {
     const active = env.BANK_PROVIDER_PAYLOAD_ACTIVE_KEY_ID || "default";
-    if (!KEY_ID.test(active)) throw new Error(`Invalid provider payload key id ${active}`);
+    if (!KEY_ID.test(active))
+      throw new Error(`Invalid provider payload key id ${active}`);
     return {
       active,
       keys: new Map([[active, keyBytes(env.BANK_PROVIDER_PAYLOAD_KEY)]]),
@@ -145,7 +152,9 @@ export function openProviderPayload(sealed, env) {
   }
   if (sealed.format === "PLAINTEXT_TEST_ONLY") {
     if (productionMode(active)) {
-      throw new Error("Production refuses a plaintext provider payload envelope");
+      throw new Error(
+        "Production refuses a plaintext provider payload envelope",
+      );
     }
     return structuredClone(sealed.value ?? {});
   }
@@ -155,20 +164,30 @@ export function openProviderPayload(sealed, env) {
   const ring = parseKeyring(active);
   const key = ring?.keys.get(sealed.kid);
   if (!key) {
-    const error = new Error(`Provider payload key ${sealed.kid} is unavailable`);
+    const error = new Error(
+      `Provider payload key ${sealed.kid} is unavailable`,
+    );
     error.code = "PROVIDER_PAYLOAD_KEY_UNAVAILABLE";
     throw error;
   }
   const iv = Buffer.from(String(sealed.iv ?? ""), "base64");
   const ciphertext = Buffer.from(String(sealed.ciphertext ?? ""), "base64");
   const tag = Buffer.from(String(sealed.tag ?? ""), "base64");
-  if (iv.length !== 12 || tag.length !== 16 || ciphertext.length > MAX_PAYLOAD_BYTES + 32) {
+  if (
+    iv.length !== 12 ||
+    tag.length !== 16 ||
+    ciphertext.length > MAX_PAYLOAD_BYTES + 32
+  ) {
     throw new Error("Provider payload envelope is malformed");
   }
   const decipher = createDecipheriv(ALGORITHM, key, iv);
   decipher.setAuthTag(tag);
-  const decoded = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
-  if (decoded.length > MAX_PAYLOAD_BYTES) throw new Error("Provider payload is too large");
+  const decoded = Buffer.concat([
+    decipher.update(ciphertext),
+    decipher.final(),
+  ]);
+  if (decoded.length > MAX_PAYLOAD_BYTES)
+    throw new Error("Provider payload is too large");
   const parsed = JSON.parse(decoded.toString("utf8"));
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error("Provider payload plaintext must be a JSON object");

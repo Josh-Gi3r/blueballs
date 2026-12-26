@@ -14,10 +14,7 @@ test("FX monetary conversions stay exact above Number.MAX_SAFE_INTEGER", () => {
     huge,
     "zero-spread conversion must be identity even above JS safe integer",
   );
-  assert.equal(
-    convertWithSpread(10_000_000n, "USDC", "USDC", 4),
-    9_996_000n,
-  );
+  assert.equal(convertWithSpread(10_000_000n, "USDC", "USDC", 4), 9_996_000n);
 });
 
 test("sub-centibps ladder spreads use fixed point and netting percentage stays exact", () => {

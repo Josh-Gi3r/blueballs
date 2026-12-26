@@ -50,7 +50,10 @@ function vaultRateBasisPoints(value) {
   }
   const scaled = value * 10_000;
   const basisPoints = Math.round(scaled);
-  if (!Number.isSafeInteger(basisPoints) || Math.abs(scaled - basisPoints) > 1e-9) {
+  if (
+    !Number.isSafeInteger(basisPoints) ||
+    Math.abs(scaled - basisPoints) > 1e-9
+  ) {
     throw new ApiError(
       "validation-error",
       400,

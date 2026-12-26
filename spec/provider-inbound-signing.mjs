@@ -36,7 +36,9 @@ export function signProviderInboundBody(
   delete payload.authentication;
   const stamp = String(timestamp);
   if (!/^\d{10}$/.test(stamp)) {
-    throw new TypeError("provider inbound signing timestamp must be unix seconds");
+    throw new TypeError(
+      "provider inbound signing timestamp must be unix seconds",
+    );
   }
   const signature = createHmac("sha256", secret)
     .update(`${stamp}.${canonicalProviderInboundBody(payload)}`)

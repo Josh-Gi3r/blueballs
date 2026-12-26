@@ -327,10 +327,7 @@ test("SDK exposes the connected public reference trade and scenario API", async 
   assert.deepEqual(JSON.parse(requests[0].options.body), {
     inputAmount: "50000.00",
   });
-  assert.equal(
-    requests[1].url,
-    "http://localhost:8788/v2/fx/reference/trades",
-  );
+  assert.equal(requests[1].url, "http://localhost:8788/v2/fx/reference/trades");
   assert.deepEqual(JSON.parse(requests[2].options.body), {
     id: "issuer_policy_blocked",
   });

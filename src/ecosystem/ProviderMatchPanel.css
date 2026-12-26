@@ -21,7 +21,9 @@
 
 .builder-provider-panel-head span,
 .builder-provider-match-head > div > span {
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.14em;
   color: #6170a8;
 }
@@ -105,7 +107,9 @@
   background: #fff;
   padding: 4px 6px;
   color: #5b6ba7;
-  font: 8px "IBM Plex Mono", monospace;
+  font:
+    8px "IBM Plex Mono",
+    monospace;
   text-align: right;
 }
 
@@ -147,7 +151,9 @@
   background: #fff;
   color: #07144f;
   padding: 7px 8px;
-  font: 600 8.5px "IBM Plex Mono", monospace;
+  font:
+    600 8.5px "IBM Plex Mono",
+    monospace;
   text-align: center;
   display: flex;
   align-items: center;

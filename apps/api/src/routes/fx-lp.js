@@ -187,10 +187,8 @@ export function creditProviders(pair, currency, spreadMinor, fillId) {
 
   const credited = [];
   for (const position of active) {
-    const gross =
-      (spreadMinor * toMinor(position.committed)) / total;
-    const providerCut =
-      (gross * BigInt(shareBpsOf(position))) / 10000n;
+    const gross = (spreadMinor * toMinor(position.committed)) / total;
+    const providerCut = (gross * BigInt(shareBpsOf(position))) / 10000n;
     if (providerCut <= 0n) continue;
 
     post(
@@ -284,7 +282,11 @@ route("POST", "/v2/fx/lp/:id/withdraw", ({ params, key }) => {
   post(
     [
       { account: pool, currency: position.currency, amount: -committed },
-      { account: position.account, currency: position.currency, amount: committed },
+      {
+        account: position.account,
+        currency: position.currency,
+        amount: committed,
+      },
     ],
     `lp withdraw ${position.id}`,
   );

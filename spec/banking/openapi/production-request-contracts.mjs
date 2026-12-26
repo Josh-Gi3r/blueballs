@@ -3,8 +3,16 @@ import { REQUEST_BODIES as LEGACY_REQUEST_BODIES } from "./request-contracts.mjs
 import { KEY_PERMISSIONS } from "../key-permission-catalog.mjs";
 
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
-const string = (description, extra = {}) => ({ type: "string", description, ...extra });
-const integer = (description, extra = {}) => ({ type: "integer", description, ...extra });
+const string = (description, extra = {}) => ({
+  type: "string",
+  description,
+  ...extra,
+});
+const integer = (description, extra = {}) => ({
+  type: "integer",
+  description,
+  ...extra,
+});
 const array = (items, description) => ({
   type: "array",
   items,

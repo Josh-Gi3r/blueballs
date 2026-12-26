@@ -116,7 +116,10 @@ test("future-dated payment evidence is rejected", () => {
 test("observed payment timestamp cannot be in the future", () => {
   const store = new FiatSettlementStore({ now: () => NOW });
   const i = submitted(store, "future-observation");
-  assert.throws(() => store.observePayment(i.intentId, NOW + 1), /observedAt invalid/);
+  assert.throws(
+    () => store.observePayment(i.intentId, NOW + 1),
+    /observedAt invalid/,
+  );
   assert.equal(store.getIntent(i.intentId).state, "SUBMITTED");
   store.close();
 });
@@ -139,7 +142,10 @@ test("disabled verifier cannot attest a fiat payment", () => {
 test("one provider payment id cannot satisfy two intents even through different verifiers", () => {
   const store = new FiatSettlementStore({ now: () => NOW });
   store.registerVerifier({ verifierId: "verifier-1", verifierType: "TEE" });
-  store.registerVerifier({ verifierId: "verifier-2", verifierType: "BANK_API" });
+  store.registerVerifier({
+    verifierId: "verifier-2",
+    verifierType: "BANK_API",
+  });
 
   const first = submitted(store, "first");
   store.acceptAttestation(attestation(first, { paymentId: "shared-payment" }));

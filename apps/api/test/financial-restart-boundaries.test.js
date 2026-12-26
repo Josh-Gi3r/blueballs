@@ -99,7 +99,8 @@ test("committed money lifecycles and idempotency survive repeated process restar
     headers: transferHeaders,
     body: { from: usd.id, amount: "30.00", rail: "ach" },
   };
-  const transfer = (await ok(api, "POST", "/v2/transfers", transferRequest)).body;
+  const transfer = (await ok(api, "POST", "/v2/transfers", transferRequest))
+    .body;
   assert.equal(transfer.status, "funds_received");
   await api.restart();
 

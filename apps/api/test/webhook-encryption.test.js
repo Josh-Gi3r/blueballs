@@ -13,7 +13,11 @@ function rawRows(databasePath, table) {
     return database
       .prepare(`SELECT id, data FROM "${table}" ORDER BY id`)
       .all()
-      .map((row) => ({ id: row.id, raw: String(row.data), data: JSON.parse(row.data) }));
+      .map((row) => ({
+        id: row.id,
+        raw: String(row.data),
+        data: JSON.parse(row.data),
+      }));
   } finally {
     database.close();
   }
@@ -68,9 +72,13 @@ test("production webhook target and durable delivery job never persist signing s
   assert.equal(jobs[0].data.secret_envelope?.format, "A256GCM");
   assert.equal(jobs[0].data.secret_envelope?.kid, "webhook-test-v1");
 
-  const readTarget = await api.request("GET", `/v2/webhooks/${target.body.id}`, {
-    key: BOOTSTRAP_KEY,
-  });
+  const readTarget = await api.request(
+    "GET",
+    `/v2/webhooks/${target.body.id}`,
+    {
+      key: BOOTSTRAP_KEY,
+    },
+  );
   assert.equal(readTarget.status, 200);
   assert.equal(readTarget.body.secret, undefined);
   assert.equal(readTarget.body.secret_envelope, undefined);

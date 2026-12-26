@@ -355,8 +355,8 @@ export function ClosingSection({ ctx }: { ctx: FinalFxContext }) {
         <div>
           <p>
             Policy, private orders, multi-source liquidity, exact pricing,
-            treasury risk, fiat evidence, reconciliation, production adapters and
-            atomic token settlement live in one open-source financial stack.
+            treasury risk, fiat evidence, reconciliation, production adapters
+            and atomic token settlement live in one open-source financial stack.
           </p>
           <button
             className="btn"
@@ -366,8 +366,8 @@ export function ClosingSection({ ctx }: { ctx: FinalFxContext }) {
             Inspect the engine
           </button>
           <div className="closing-note">
-            OPEN SOURCE · PROVIDER NEUTRAL · EXACT MONEY · POLICY-AWARE ROUTING ·
-            EXPLICIT FINALITY
+            OPEN SOURCE · PROVIDER NEUTRAL · EXACT MONEY · POLICY-AWARE ROUTING
+            · EXPLICIT FINALITY
           </div>
         </div>
       </div>

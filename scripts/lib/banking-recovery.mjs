@@ -60,12 +60,17 @@ function validateMigrationHistory(database, { requireCurrentSchema }) {
   return latest;
 }
 
-export function validateBankingDatabase(path, { requireCurrentSchema = true } = {}) {
+export function validateBankingDatabase(
+  path,
+  { requireCurrentSchema = true } = {},
+) {
   const database = new DatabaseSync(resolve(path), { readOnly: true });
   try {
     const integrity = database.prepare("PRAGMA integrity_check").all();
     if (integrity.length !== 1 || integrity[0].integrity_check !== "ok") {
-      throw new Error(`SQLite integrity check failed: ${JSON.stringify(integrity)}`);
+      throw new Error(
+        `SQLite integrity check failed: ${JSON.stringify(integrity)}`,
+      );
     }
     const migrationTable = database
       .prepare(
@@ -114,7 +119,11 @@ export async function backupBankingDatabase({ source, destination }) {
 
   try {
     const verification = validateBankingDatabase(destinationPath);
-    return { source: sourcePath, destination: destinationPath, ...verification };
+    return {
+      source: sourcePath,
+      destination: destinationPath,
+      ...verification,
+    };
   } catch (error) {
     await rm(destinationPath, { force: true });
     throw error;
@@ -123,7 +132,11 @@ export async function backupBankingDatabase({ source, destination }) {
 
 /** Restore a validated snapshot to a stopped/fenced Node banking runtime.
  * Copy-then-rename keeps a partial restore from becoming the active database. */
-export async function restoreBankingDatabase({ backup, destination, force = false }) {
+export async function restoreBankingDatabase({
+  backup,
+  destination,
+  force = false,
+}) {
   const backupPath = resolve(backup);
   const destinationPath = resolve(destination);
   if (backupPath === destinationPath) {

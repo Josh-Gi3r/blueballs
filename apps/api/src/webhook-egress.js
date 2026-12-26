@@ -25,7 +25,9 @@ if (
   MAX_CONCURRENCY < 1 ||
   MAX_CONCURRENCY > 256
 ) {
-  throw new Error("WEBHOOK_MAX_CONCURRENCY must be an integer between 1 and 256");
+  throw new Error(
+    "WEBHOOK_MAX_CONCURRENCY must be an integer between 1 and 256",
+  );
 }
 
 let active = 0;

@@ -186,7 +186,16 @@ const SCHEMA_EXAMPLES = {
   Organisation: {
     id: "org_example",
     name: "Example Bank",
-    members: [{ id: "mem_example", key: null, email: "member@example.test", role: "member", status: "invited", joined_at: T }],
+    members: [
+      {
+        id: "mem_example",
+        key: null,
+        email: "member@example.test",
+        role: "member",
+        status: "invited",
+        joined_at: T,
+      },
+    ],
     created_at: T,
   },
   OrganisationMember: {
@@ -206,8 +215,21 @@ const SCHEMA_EXAMPLES = {
     amount: "75.00",
     memo: "example posting",
   },
-  FeeConfig: { object: "fee_config", schedule: {}, payout_account: null, updated_at: null },
-  Rail: { id: "sepa", currency: "EUR", speed: "next business day", cutoff: "15:00 CET", weekend: false, min: "0.01", max: "999999.00" },
+  FeeConfig: {
+    object: "fee_config",
+    schedule: {},
+    payout_account: null,
+    updated_at: null,
+  },
+  Rail: {
+    id: "sepa",
+    currency: "EUR",
+    speed: "next business day",
+    cutoff: "15:00 CET",
+    weekend: false,
+    min: "0.01",
+    max: "999999.00",
+  },
   Subscription: {
     id: "sub_example",
     customer: "cus_example",
@@ -218,15 +240,62 @@ const SCHEMA_EXAMPLES = {
     next_run_date: "2026-10-10T00:00:00.000Z",
     created_at: T,
   },
-  Webhook: { id: "whk_example", url: "https://hooks.example.test/blueballs", events: ["transfer.created"], status: "enabled", delivery_mode: "allowlist", created_at: T },
-  WebhookDelivery: { id: "whd_example", webhook: "whk_example", event_id: "evt_example", event_type: "transfer.created", status: "pending", attempt_count: 0, response_code: null, attempted_at: null, next_attempt_at: T },
-  Event: { id: "evt_example", type: "transfer.created", data: { id: "trf_example" }, created_at: T },
-  SandboxRun: { id: "sim_example", object: "sandbox.payment", scenario: "payment.success", status: "settled", history: [], created_at: T },
-  SandboxScenario: { name: "payment.success", kind: "payment", awaiting_advance: false, does: "Inbound payment settles immediately." },
-  DestinationVerification: { destination: "dst_example", recipient: "rcp_example", checked_name: "Example Supplier", held_name: "Example Supplier", result: "match", checked_at: T },
+  Webhook: {
+    id: "whk_example",
+    url: "https://hooks.example.test/blueballs",
+    events: ["transfer.created"],
+    status: "enabled",
+    delivery_mode: "allowlist",
+    created_at: T,
+  },
+  WebhookDelivery: {
+    id: "whd_example",
+    webhook: "whk_example",
+    event_id: "evt_example",
+    event_type: "transfer.created",
+    status: "pending",
+    attempt_count: 0,
+    response_code: null,
+    attempted_at: null,
+    next_attempt_at: T,
+  },
+  Event: {
+    id: "evt_example",
+    type: "transfer.created",
+    data: { id: "trf_example" },
+    created_at: T,
+  },
+  SandboxRun: {
+    id: "sim_example",
+    object: "sandbox.payment",
+    scenario: "payment.success",
+    status: "settled",
+    history: [],
+    created_at: T,
+  },
+  SandboxScenario: {
+    name: "payment.success",
+    kind: "payment",
+    awaiting_advance: false,
+    does: "Inbound payment settles immediately.",
+  },
+  DestinationVerification: {
+    destination: "dst_example",
+    recipient: "rcp_example",
+    checked_name: "Example Supplier",
+    held_name: "Example Supplier",
+    result: "match",
+    checked_at: T,
+  },
   Country: { code: "DE", name: "Germany", currency: "EUR" },
   CurrencyReference: { code: "EUR", thin_liquidity: false },
-  Network: { id: "base", name: "Base", chain_id: 8453, native_currency: "ETH", supports: ["USDC"] },
+  Network: {
+    id: "base",
+    name: "Base",
+    chain_id: 8453,
+    native_currency: "ETH",
+    supports: ["USDC"],
+  },
 };
 
 const OPERATION_EXAMPLES = {
@@ -264,7 +333,9 @@ const OPERATION_EXAMPLES = {
 
 function schemaName(schema) {
   const prefix = "#/components/schemas/";
-  return schema?.$ref?.startsWith(prefix) ? schema.$ref.slice(prefix.length) : null;
+  return schema?.$ref?.startsWith(prefix)
+    ? schema.$ref.slice(prefix.length)
+    : null;
 }
 
 function exampleFor(name, fallback) {
@@ -288,7 +359,12 @@ export function responseContractFor(input) {
           next_cursor: { type: ["string", "null"] },
         },
       },
-      example: { object: "list", data: [exampleFor(listSchema, {})], has_more: false, next_cursor: null },
+      example: {
+        object: "list",
+        data: [exampleFor(listSchema, {})],
+        has_more: false,
+        next_cursor: null,
+      },
     };
   }
 
@@ -304,8 +380,9 @@ export function responseContractFor(input) {
   }
 
   const singleName = schemaName(base.schema);
-  const example = OPERATION_EXAMPLES[input.operationId]
-    ?? (singleName ? exampleFor(singleName, base.example) : base.example);
+  const example =
+    OPERATION_EXAMPLES[input.operationId] ??
+    (singleName ? exampleFor(singleName, base.example) : base.example);
   return { ...base, example };
 }
 

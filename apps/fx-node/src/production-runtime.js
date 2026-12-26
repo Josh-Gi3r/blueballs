@@ -45,7 +45,9 @@ function assertMethod(value, method, label) {
 
 export function validateProductionRuntime(runtime) {
   if (!runtime || typeof runtime !== "object" || Array.isArray(runtime)) {
-    throw new Error("FX production adapter factory must return a runtime object");
+    throw new Error(
+      "FX production adapter factory must return a runtime object",
+    );
   }
 
   assertMethod(runtime.market, "aggregateDepth", "market");
@@ -71,10 +73,17 @@ export function validateProductionRuntime(runtime) {
   assertMethod(runtime.executionAdapter, "submit", "executionAdapter");
 
   if (runtime.close !== undefined && typeof runtime.close !== "function") {
-    throw new Error("FX production runtime close must be a function when provided");
+    throw new Error(
+      "FX production runtime close must be a function when provided",
+    );
   }
-  if (runtime.publicDepth !== undefined && typeof runtime.publicDepth !== "boolean") {
-    throw new Error("FX production runtime publicDepth must be boolean when provided");
+  if (
+    runtime.publicDepth !== undefined &&
+    typeof runtime.publicDepth !== "boolean"
+  ) {
+    throw new Error(
+      "FX production runtime publicDepth must be boolean when provided",
+    );
   }
 
   return runtime;

@@ -7,10 +7,16 @@ const generator = readFileSync(
   new URL("../../scripts/build-bank-openapi.mjs", import.meta.url),
   "utf8",
 );
-const gitignore = readFileSync(new URL("../../.gitignore", import.meta.url), "utf8");
+const gitignore = readFileSync(
+  new URL("../../.gitignore", import.meta.url),
+  "utf8",
+);
 
 test("banking OpenAPI is generated once and served from the canonical public asset", () => {
-  assert.match(generator, /writeFileSync\(fileURLToPath\(new URL\("public\/openapi\.yaml"/);
+  assert.match(
+    generator,
+    /writeFileSync\(fileURLToPath\(new URL\("public\/openapi\.yaml"/,
+  );
   assert.doesNotMatch(generator, /workers\/site\/openapi\.generated\.js/);
   assert.match(gitignore, /^public\/openapi\.yaml$/m);
   assert.equal(
@@ -31,6 +37,12 @@ test("the Site Worker serves /openapi.yaml from the generated asset binding", ()
 });
 
 test("adapter-required operations cannot emit duplicate 503 response keys", () => {
-  assert.match(generator, /const adapterRequired = ADAPTER_REQUIRED_OPERATIONS\.has\(operationId\)/);
-  assert.match(generator, /if \(adapterRequired && status === "503"\) continue;/);
+  assert.match(
+    generator,
+    /const adapterRequired = ADAPTER_REQUIRED_OPERATIONS\.has\(operationId\)/,
+  );
+  assert.match(
+    generator,
+    /if \(adapterRequired && status === "503"\) continue;/,
+  );
 });

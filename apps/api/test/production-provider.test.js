@@ -10,7 +10,8 @@ const OPERATOR_KEY = "bb_production_operator_test_key_1234567890";
 const GATEWAY_TOKEN = "provider-gateway-test-token-123456";
 const INBOUND_SECRET =
   "production-provider-inbound-test-secret-0123456789abcdef0123456789abcdef";
-const PAYLOAD_KEY = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
+const PAYLOAD_KEY =
+  "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
 async function listenGateway(handler) {
@@ -209,7 +210,11 @@ test("production cards, receiving details, onboarding and transfers execute thro
     body: { customer: customer.body.id, currency: "SGD" },
   });
   assert.equal(account.status, 201);
-  assert.equal(account.body.details, null, "production must not invent bank details");
+  assert.equal(
+    account.body.details,
+    null,
+    "production must not invent bank details",
+  );
 
   const details = await api.request(
     "POST",
@@ -224,9 +229,13 @@ test("production cards, receiving details, onboarding and transfers execute thro
   assert.equal(details.body.proxy, undefined);
 
   const issuedDetails = await waitFor(async () => {
-    const response = await api.request("GET", `/v2/details/${details.body.id}`, {
-      key: BOOTSTRAP_KEY,
-    });
+    const response = await api.request(
+      "GET",
+      `/v2/details/${details.body.id}`,
+      {
+        key: BOOTSTRAP_KEY,
+      },
+    );
     return response.status === 200 && response.body.status === "active"
       ? response.body
       : null;
@@ -243,7 +252,11 @@ test("production cards, receiving details, onboarding and transfers execute thro
   });
   assert.equal(card.status, 201);
   assert.equal(card.body.status, "pending_issuance");
-  assert.equal(card.body.last4, null, "production must not return sandbox card digits");
+  assert.equal(
+    card.body.last4,
+    null,
+    "production must not return sandbox card digits",
+  );
   assert.equal(card.body.bin, null);
   assert.equal(card.body.expires, null);
 
@@ -322,9 +335,13 @@ test("production cards, receiving details, onboarding and transfers execute thro
   assert.equal(transfer.body.provider_status, "queued");
 
   const settled = await waitFor(async () => {
-    const response = await api.request("GET", `/v2/transfers/${transfer.body.id}`, {
-      key: BOOTSTRAP_KEY,
-    });
+    const response = await api.request(
+      "GET",
+      `/v2/transfers/${transfer.body.id}`,
+      {
+        key: BOOTSTRAP_KEY,
+      },
+    );
     return response.status === 200 && response.body.status === "settled"
       ? response.body
       : null;
@@ -407,14 +424,22 @@ test("ambiguous transfer submission reconciles with the same provider idempotenc
   });
   assert.equal(transfer.status, 201);
 
-  const reconciled = await waitFor(async () => {
-    const response = await api.request("GET", `/v2/transfers/${transfer.body.id}`, {
-      key: BOOTSTRAP_KEY,
-    });
-    return response.status === 200 && response.body.status === "settled"
-      ? response.body
-      : null;
-  }, "ambiguous provider submission reconciliation", 8_000);
+  const reconciled = await waitFor(
+    async () => {
+      const response = await api.request(
+        "GET",
+        `/v2/transfers/${transfer.body.id}`,
+        {
+          key: BOOTSTRAP_KEY,
+        },
+      );
+      return response.status === 200 && response.body.status === "settled"
+        ? response.body
+        : null;
+    },
+    "ambiguous provider submission reconciliation",
+    8_000,
+  );
   assert.equal(reconciled.provider_reference, "reconciled-payment-1");
 
   const transferAttempts = attempts.filter(
@@ -424,7 +449,9 @@ test("ambiguous transfer submission reconciles with the same provider idempotenc
   assert.equal(transferAttempts[0].phase, "submit");
   assert.equal(transferAttempts[1].phase, "reconcile");
   assert.ok(
-    transferAttempts.every((entry) => entry.jobId === transferAttempts[0].jobId),
+    transferAttempts.every(
+      (entry) => entry.jobId === transferAttempts[0].jobId,
+    ),
     "submission and reconciliation must use one stable provider idempotency key",
   );
 });

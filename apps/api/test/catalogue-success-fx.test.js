@@ -190,7 +190,9 @@ test("all 26 compatibility FX catalogue operations have explicit successful life
     },
   });
   assert.equal(taker.filled, true);
-  assert.ok(taker.fill_legs.some((leg) => leg.source === "lp" && !leg.declined));
+  assert.ok(
+    taker.fill_legs.some((leg) => leg.source === "lp" && !leg.declined),
+  );
 
   const fillsAfterLp = await ok(api, "GET", "/v2/fx/fills?limit=20", {
     key: tenant.key,

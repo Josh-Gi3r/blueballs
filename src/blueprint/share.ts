@@ -24,7 +24,10 @@ const MAX_ITEM_LENGTH = 40;
 
 function cleanString(value: unknown, max: number) {
   return typeof value === "string"
-    ? value.trim().slice(0, max).replace(/[\u0000-\u001f\u007f]/g, "")
+    ? value
+        .trim()
+        .slice(0, max)
+        .replace(/[\u0000-\u001f\u007f]/g, "")
     : "";
 }
 
@@ -32,9 +35,7 @@ function cleanArray(value: unknown) {
   if (!Array.isArray(value)) return [] as string[];
   return [
     ...new Set(
-      value
-        .map((item) => cleanString(item, MAX_ITEM_LENGTH))
-        .filter(Boolean),
+      value.map((item) => cleanString(item, MAX_ITEM_LENGTH)).filter(Boolean),
     ),
   ].slice(0, MAX_ITEMS);
 }
@@ -53,7 +54,9 @@ export function sanitizeSharedBlueprint(
   const capabilities = cleanArray(input.capabilities);
   const rails = cleanArray(input.rails);
   const brand =
-    input.brand && typeof input.brand === "object" && !Array.isArray(input.brand)
+    input.brand &&
+    typeof input.brand === "object" &&
+    !Array.isArray(input.brand)
       ? (input.brand as Record<string, unknown>)
       : null;
   const directAccent = (input as Record<string, unknown>).accent;

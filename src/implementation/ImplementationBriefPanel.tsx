@@ -32,7 +32,10 @@ export default function ImplementationBriefPanel({
 }: ImplementationBriefPanelProps) {
   const [shortlist, setShortlist] = useState<string[]>(readProviderShortlist);
   const [copied, setCopied] = useState(false);
-  const providers = useMemo(() => providersForShortlist(shortlist), [shortlist]);
+  const providers = useMemo(
+    () => providersForShortlist(shortlist),
+    [shortlist],
+  );
   const brief = useMemo(
     () => buildImplementationBrief(blueprint, providers),
     [blueprint, providers],

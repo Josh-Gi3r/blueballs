@@ -291,9 +291,7 @@ export class PrincipalLiquidityAdapter {
   markSubmitted({ reservationHandle, submissionRef }) {
     requiredString(submissionRef, "submissionRef");
     const rows = this.riskBook.db
-      .prepare(
-        "SELECT state FROM principal_reservations WHERE quote_id = ?",
-      )
+      .prepare("SELECT state FROM principal_reservations WHERE quote_id = ?")
       .all(reservationHandle);
     if (rows.length === 0) throw new Error("principal reservation not found");
     if (rows.every((row) => row.state === "SUBMITTED")) {
@@ -308,11 +306,7 @@ export class PrincipalLiquidityAdapter {
     return this.riskBook.settle({ quoteId: reservationHandle, eventId });
   }
 
-  fail({
-    reservationHandle,
-    eventId = null,
-    reason = "SETTLEMENT_FAILED",
-  }) {
+  fail({ reservationHandle, eventId = null, reason = "SETTLEMENT_FAILED" }) {
     return this.riskBook.fail({
       quoteId: reservationHandle,
       eventId,

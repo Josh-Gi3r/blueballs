@@ -507,7 +507,8 @@ export class ReferenceLiquidityBook {
       const source = this.db
         .prepare("SELECT * FROM reference_liquidity WHERE slice_id = ?")
         .get(row.slice_id);
-      if (!source) throw new Error("reference source missing during confirmation");
+      if (!source)
+        throw new Error("reference source missing during confirmation");
       const output = BigInt(row.output_amount);
       const reserved = BigInt(source.reserved_output);
       const capacity = BigInt(source.max_output);

@@ -45,7 +45,9 @@ export function normalizeSettlementEdge(edge) {
     settlementWindowMs !== null &&
     (!Number.isSafeInteger(settlementWindowMs) || settlementWindowMs < 0)
   ) {
-    throw new RangeError("settlementWindowMs must be a non-negative safe integer");
+    throw new RangeError(
+      "settlementWindowMs must be a non-negative safe integer",
+    );
   }
   const metadata = edge.metadata ?? {};
   if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {

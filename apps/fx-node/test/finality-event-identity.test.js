@@ -92,12 +92,15 @@ test("one finality event cannot settle two integrated quotes or opposite outcome
     const first = await submittedQuote(coordinator, "first");
     const second = await submittedQuote(coordinator, "second");
 
-    const confirmed = coordinator.confirm(first.id, { eventId: "external-event-1" });
+    const confirmed = coordinator.confirm(first.id, {
+      eventId: "external-event-1",
+    });
     assert.equal(confirmed.quote.state, "CONFIRMED");
 
     assert.throws(
       () => coordinator.confirm(second.id, { eventId: "external-event-1" }),
-      (error) => error.code === "FINALITY_EVENT_COLLISION" && error.status === 409,
+      (error) =>
+        error.code === "FINALITY_EVENT_COLLISION" && error.status === 409,
     );
     assert.equal(coordinator.getQuote(second.id).state, "SUBMITTED");
 
@@ -107,7 +110,8 @@ test("one finality event cannot settle two integrated quotes or opposite outcome
           eventId: "external-event-1",
           reason: "provider-reverted",
         }),
-      (error) => error.code === "FINALITY_EVENT_COLLISION" && error.status === 409,
+      (error) =>
+        error.code === "FINALITY_EVENT_COLLISION" && error.status === 409,
     );
     assert.equal(coordinator.getQuote(second.id).state, "SUBMITTED");
   } finally {
@@ -116,12 +120,15 @@ test("one finality event cannot settle two integrated quotes or opposite outcome
 });
 
 test("partial confirmation binds the event so only the same evidence can finish retry", async () => {
-  const { coordinator, confirmCalls } = buildCoordinator({ failConfirmOnce: true });
+  const { coordinator, confirmCalls } = buildCoordinator({
+    failConfirmOnce: true,
+  });
   try {
     const quote = await submittedQuote(coordinator, "partial");
 
     assert.throws(
-      () => coordinator.confirm(quote.id, { eventId: "external-event-partial" }),
+      () =>
+        coordinator.confirm(quote.id, { eventId: "external-event-partial" }),
       /simulated reconciliation interruption/,
     );
     assert.equal(coordinator.getQuote(quote.id).state, "SUBMITTED");
@@ -132,7 +139,8 @@ test("partial confirmation binds the event so only the same evidence can finish 
     );
     for (const eventId of [null, "failure-event"]) {
       assert.throws(
-        () => coordinator.fail(quote.id, { eventId, reason: "provider-reverted" }),
+        () =>
+          coordinator.fail(quote.id, { eventId, reason: "provider-reverted" }),
         (error) => error.code === "FINALITY_EVENT_COLLISION",
       );
     }
@@ -143,7 +151,8 @@ test("partial confirmation binds the event so only the same evidence can finish 
     assert.equal(retried.quote.state, "CONFIRMED");
     assert.equal(confirmCalls.length, 2);
     assert.equal(
-      coordinator.confirm(quote.id, { eventId: "external-event-partial" }).duplicate,
+      coordinator.confirm(quote.id, { eventId: "external-event-partial" })
+        .duplicate,
       true,
     );
   } finally {

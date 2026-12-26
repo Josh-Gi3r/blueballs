@@ -24,12 +24,13 @@ export class BlueballsBankApi extends DurableObject {
       providerTransport.configureProviderEnvironment(env);
       providerPayloadCrypto.configureProviderPayloadEnvironment(env);
 
-      const [{ FAMILIES }, api, webhookOutbox, providerOutbox] = await Promise.all([
-        import("../../src/endpoints.ts"),
-        import("../../apps/api/src/server.js"),
-        import("../../apps/api/src/webhook-outbox.js"),
-        import("../../apps/api/src/provider-outbox.js"),
-      ]);
+      const [{ FAMILIES }, api, webhookOutbox, providerOutbox] =
+        await Promise.all([
+          import("../../src/endpoints.ts"),
+          import("../../apps/api/src/server.js"),
+          import("../../apps/api/src/webhook-outbox.js"),
+          import("../../apps/api/src/provider-outbox.js"),
+        ]);
       api.registerCatalogue(FAMILIES.flatMap((family) => family.endpoints));
       this.port = api.API_PORT;
       this.webhookOutbox = webhookOutbox;

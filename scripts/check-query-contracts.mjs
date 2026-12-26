@@ -64,7 +64,9 @@ for (const file of files) {
 
 for (const operationId of CUSTOM_QUERY_OPERATIONS) {
   if (!catalogue.has(operationId)) {
-    failures.push(`${operationId}: custom query contract exists for no catalogue operation`);
+    failures.push(
+      `${operationId}: custom query contract exists for no catalogue operation`,
+    );
     continue;
   }
   const documented = queryParametersFor(operationId);

@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-import { mkdtemp, readFile, readdir, rm, writeFile, mkdir } from "node:fs/promises";
+import {
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+  mkdir,
+} from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -78,12 +85,14 @@ try {
     adapter_required: [...ADAPTER_REQUIRED_OPERATIONS].sort(),
     successful_operations: [...successes.keys()].sort(),
     successful_count: successes.size,
-    missing_success: missingSuccess.map(({ operationId, verb, path, family }) => ({
-      operationId,
-      verb,
-      path,
-      family,
-    })),
+    missing_success: missingSuccess.map(
+      ({ operationId, verb, path, family }) => ({
+        operationId,
+        verb,
+        path,
+        family,
+      }),
+    ),
   };
 
   const artifactDir = join(workspaceRoot, "artifacts");

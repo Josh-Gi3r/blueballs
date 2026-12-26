@@ -36,7 +36,11 @@ import {
 } from "../../../packages/validation/src/index.js";
 import { convertMinor, rateString } from "./exact-rates.js";
 
-function positiveIntegerEnv(name, fallback, { max = Number.MAX_SAFE_INTEGER } = {}) {
+function positiveIntegerEnv(
+  name,
+  fallback,
+  { max = Number.MAX_SAFE_INTEGER } = {},
+) {
   const value = Number(process.env[name] ?? fallback);
   if (!Number.isSafeInteger(value) || value < 1 || value > max) {
     throw new Error(`${name} must be an integer between 1 and ${max}`);
@@ -47,7 +51,9 @@ function positiveIntegerEnv(name, fallback, { max = Number.MAX_SAFE_INTEGER } = 
 function positiveNumberEnv(name, fallback, { max = Number.MAX_VALUE } = {}) {
   const value = Number(process.env[name] ?? fallback);
   if (!Number.isFinite(value) || value <= 0 || value > max) {
-    throw new Error(`${name} must be greater than 0 and no greater than ${max}`);
+    throw new Error(
+      `${name} must be greater than 0 and no greater than ${max}`,
+    );
   }
   return value;
 }
@@ -195,7 +201,9 @@ for (const origin of CORS_ORIGINS) {
     parsed.username ||
     parsed.password
   ) {
-    throw new Error(`CORS_ORIGINS must contain exact http(s) origins: ${origin}`);
+    throw new Error(
+      `CORS_ORIGINS must contain exact http(s) origins: ${origin}`,
+    );
   }
 }
 
@@ -319,7 +327,9 @@ async function idempotent(
     );
   }
 
-  const idempotencyKeyHash = createHash("sha256").update(headerKey).digest("hex");
+  const idempotencyKeyHash = createHash("sha256")
+    .update(headerKey)
+    .digest("hex");
   setCommandContext({ idempotency_key_hash: idempotencyKeyHash });
 
   const operation = `${req.method} ${matchedRoute.pattern}`;
@@ -767,10 +777,7 @@ route(
           `Destination ${destination.id} uses ${destination.rail}, not ${rail.id}`,
         );
       }
-      if (
-        destination.currency &&
-        destination.currency !== account.currency
-      ) {
+      if (destination.currency && destination.currency !== account.currency) {
         throw new ApiError(
           "validation-error",
           400,

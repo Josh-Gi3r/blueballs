@@ -121,7 +121,9 @@ test("resting maker min_receive is a hard pro-rata crossing constraint", async (
   const makerIntents = await ok(api, "GET", "/v2/fx/intents?limit=10", {
     key: makerParty.tenant.key,
   });
-  const stillResting = makerIntents.data.find((intent) => intent.id === maker.id);
+  const stillResting = makerIntents.data.find(
+    (intent) => intent.id === maker.id,
+  );
   assert.ok(stillResting);
   assert.equal(stillResting.status, "open");
   assert.equal(stillResting.remaining, "10000");

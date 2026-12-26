@@ -62,10 +62,7 @@ function finishedAttemptLatency() {
     avg_ms: Math.round(sum / durations.length),
     p95_ms:
       durations[
-        Math.min(
-          durations.length - 1,
-          Math.ceil(durations.length * 0.95) - 1,
-        )
+        Math.min(durations.length - 1, Math.ceil(durations.length * 0.95) - 1)
       ],
     max_ms: durations.at(-1),
   };
@@ -189,9 +186,7 @@ route(
       },
       balances: {
         accounts: aggregateBalances([...db.accounts.values()]),
-        wallets: aggregateBalances(
-          db.wallets ? [...db.wallets.values()] : [],
-        ),
+        wallets: aggregateBalances(db.wallets ? [...db.wallets.values()] : []),
       },
       audit: auditMetrics(),
       provider: {

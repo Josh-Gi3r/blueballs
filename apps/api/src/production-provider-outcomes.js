@@ -429,14 +429,22 @@ registerProviderOutcomeHandler(
   async ({ job, result }) => {
     const evidence = custodySendEvent(job);
     if (!evidence) {
-      openProviderReconciliationCase(job, "custody_send_local_evidence_missing", result);
+      openProviderReconciliationCase(
+        job,
+        "custody_send_local_evidence_missing",
+        result,
+      );
       return;
     }
     const walletId = evidence.data?.wallet;
     const money = evidence.data?.amount;
     const wallet = db.wallets?.get(walletId);
     if (!wallet || !money?.amount || !money?.currency) {
-      openProviderReconciliationCase(job, "custody_send_local_evidence_invalid", result);
+      openProviderReconciliationCase(
+        job,
+        "custody_send_local_evidence_invalid",
+        result,
+      );
       return;
     }
     const amount = toMinor(money.amount);
@@ -449,7 +457,8 @@ registerProviderOutcomeHandler(
           wallet: wallet.id,
           amount: money,
           provider_operation_id: job.id,
-          provider_reference: result.provider_reference ?? job.provider_reference ?? null,
+          provider_reference:
+            result.provider_reference ?? job.provider_reference ?? null,
         },
         { tenantId: wallet.owner },
       );
@@ -457,7 +466,11 @@ registerProviderOutcomeHandler(
     }
 
     if (result.outcome === "ambiguous") {
-      openProviderReconciliationCase(job, "custody_transfer_outcome_ambiguous", result);
+      openProviderReconciliationCase(
+        job,
+        "custody_transfer_outcome_ambiguous",
+        result,
+      );
       emit(
         "wallet.send_confirming",
         {
@@ -474,7 +487,11 @@ registerProviderOutcomeHandler(
     if (result.outcome === "succeeded") {
       post(
         [
-          { account: "clearing:custody", currency: money.currency, amount: -amount },
+          {
+            account: "clearing:custody",
+            currency: money.currency,
+            amount: -amount,
+          },
           {
             account: "external:settled:custody",
             currency: money.currency,
@@ -490,7 +507,8 @@ registerProviderOutcomeHandler(
           wallet: wallet.id,
           amount: money,
           provider_operation_id: job.id,
-          provider_reference: result.provider_reference ?? job.provider_reference ?? null,
+          provider_reference:
+            result.provider_reference ?? job.provider_reference ?? null,
           settled_at: now(),
         },
         { tenantId: wallet.owner },
@@ -498,10 +516,17 @@ registerProviderOutcomeHandler(
       return;
     }
 
-    if (result.outcome === "failed" && SAFE_REFUND_STATES.has(result.funds_state)) {
+    if (
+      result.outcome === "failed" &&
+      SAFE_REFUND_STATES.has(result.funds_state)
+    ) {
       post(
         [
-          { account: "clearing:custody", currency: money.currency, amount: -amount },
+          {
+            account: "clearing:custody",
+            currency: money.currency,
+            amount: -amount,
+          },
           { account: wallet.id, currency: money.currency, amount },
         ],
         `custody failure refund ${job.resource_id}`,
@@ -536,7 +561,8 @@ registerProviderOutcomeHandler(
           wallet: wallet.id,
           amount: money,
           provider_operation_id: job.id,
-          error_code: result.error_code ?? "provider_failure_funds_state_unknown",
+          error_code:
+            result.error_code ?? "provider_failure_funds_state_unknown",
         },
         { tenantId: wallet.owner },
       );

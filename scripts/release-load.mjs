@@ -14,11 +14,21 @@ const reportPath = resolve(
   process.env.RELEASE_LOAD_REPORT || "artifacts/load-report.json",
 );
 
-if (!Number.isFinite(durationSeconds) || durationSeconds < 1 || durationSeconds > 600) {
+if (
+  !Number.isFinite(durationSeconds) ||
+  durationSeconds < 1 ||
+  durationSeconds > 600
+) {
   throw new Error("RELEASE_LOAD_DURATION_SECONDS must be between 1 and 600");
 }
-if (!Number.isSafeInteger(concurrency) || concurrency < 1 || concurrency > 100) {
-  throw new Error("RELEASE_LOAD_CONCURRENCY must be an integer between 1 and 100");
+if (
+  !Number.isSafeInteger(concurrency) ||
+  concurrency < 1 ||
+  concurrency > 100
+) {
+  throw new Error(
+    "RELEASE_LOAD_CONCURRENCY must be an integer between 1 and 100",
+  );
 }
 
 function freePort() {
@@ -70,7 +80,9 @@ async function request(url, options = {}) {
   const response = await fetch(url, options);
   const body = await response.json();
   if (!response.ok) {
-    throw new Error(`${options.method || "GET"} ${url} -> ${response.status}: ${JSON.stringify(body)}`);
+    throw new Error(
+      `${options.method || "GET"} ${url} -> ${response.status}: ${JSON.stringify(body)}`,
+    );
   }
   return body;
 }
@@ -176,7 +188,8 @@ try {
   mkdirSync(dirname(reportPath), { recursive: true });
   writeFileSync(reportPath, JSON.stringify(evidence, null, 2) + "\n");
   console.log(`Release load evidence: ${reportPath}`);
-  if (load.code !== 0) throw new Error("Release load acceptance criteria failed");
+  if (load.code !== 0)
+    throw new Error("Release load acceptance criteria failed");
 } finally {
   bank.kill("SIGTERM");
   fx.kill("SIGTERM");

@@ -112,7 +112,11 @@ test("a settled card authorisation stays settled across a restart", async (t) =>
     `/v2/cards/${card.body.id}/authorisations`,
     {
       key: tenant.key,
-      body: { amount: "100.00", currency: "USD", merchant: { name: "Example Store" } },
+      body: {
+        amount: "100.00",
+        currency: "USD",
+        merchant: { name: "Example Store" },
+      },
     },
   );
   assert.equal(auth.status, 201);
@@ -189,7 +193,11 @@ test("a frozen card is still frozen after a restart, and still declines", async 
     `/v2/cards/${card.body.id}/authorisations`,
     {
       key: tenant.key,
-      body: { amount: "10.00", currency: "USD", merchant: { name: "Example Store" } },
+      body: {
+        amount: "10.00",
+        currency: "USD",
+        merchant: { name: "Example Store" },
+      },
     },
   );
   assert.equal(

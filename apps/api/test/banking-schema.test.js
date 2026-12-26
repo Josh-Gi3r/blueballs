@@ -53,16 +53,30 @@ test("banking startup applies the complete versioned schema and restart is idemp
     { component: "banking", version: 1, name: "initial-banking-schema" },
     { component: "banking", version: 2, name: "durable-webhook-outbox" },
     { component: "banking", version: 3, name: "command-audit-correlation" },
-    { component: "banking", version: 4, name: "complete-legacy-fx-durable-schema" },
+    {
+      component: "banking",
+      version: 4,
+      name: "complete-legacy-fx-durable-schema",
+    },
     { component: "banking", version: 5, name: "durable-provider-operations" },
-    { component: "banking", version: 6, name: "durable-provider-inbound-evidence" },
+    {
+      component: "banking",
+      version: 6,
+      name: "durable-provider-inbound-evidence",
+    },
   ]);
 
   for (const name of BANKING_COLLECTION_TABLES) {
-    assert.ok(first.tables.has(name), `missing versioned collection table ${name}`);
+    assert.ok(
+      first.tables.has(name),
+      `missing versioned collection table ${name}`,
+    );
   }
   for (const name of ["ledger", "events", "blueballs_schema_migrations"]) {
-    assert.ok(first.tables.has(name), `missing versioned banking table ${name}`);
+    assert.ok(
+      first.tables.has(name),
+      `missing versioned banking table ${name}`,
+    );
   }
   for (const name of [
     "idx_ledger_account_currency_seq",

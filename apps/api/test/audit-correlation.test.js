@@ -20,10 +20,14 @@ function correlatedRows(databasePath, commandId) {
   try {
     return {
       ledger: database
-        .prepare("SELECT txn, account, currency, amount, command_id FROM ledger WHERE command_id = ? ORDER BY seq")
+        .prepare(
+          "SELECT txn, account, currency, amount, command_id FROM ledger WHERE command_id = ? ORDER BY seq",
+        )
         .all(commandId),
       events: database
-        .prepare("SELECT id, type, tenant_id, command_id FROM events WHERE command_id = ? ORDER BY seq")
+        .prepare(
+          "SELECT id, type, tenant_id, command_id FROM events WHERE command_id = ? ORDER BY seq",
+        )
         .all(commandId),
     };
   } finally {
@@ -48,10 +52,14 @@ test("money, events and actor audit share one command id", async (t) => {
   });
   assert.equal(account.status, 201);
 
-  const credit = await api.request("POST", `/v2/accounts/${account.body.id}/credit`, {
-    key: principal.key,
-    body: { amount: "100.00" },
-  });
+  const credit = await api.request(
+    "POST",
+    `/v2/accounts/${account.body.id}/credit`,
+    {
+      key: principal.key,
+      body: { amount: "100.00" },
+    },
+  );
   assert.equal(credit.status, 200);
 
   const audits = readAudit(api.databasePath);
@@ -75,12 +83,16 @@ test("money, events and actor audit share one command id", async (t) => {
 
   const correlated = correlatedRows(api.databasePath, record.command_id);
   assert.equal(correlated.ledger.length, 2);
-  assert.ok(correlated.ledger.every((row) => row.command_id === record.command_id));
+  assert.ok(
+    correlated.ledger.every((row) => row.command_id === record.command_id),
+  );
   assert.ok(
     correlated.events.some((event) => event.type === "account.credited"),
     "the domain event must carry the same command id",
   );
-  assert.ok(correlated.events.every((row) => row.command_id === record.command_id));
+  assert.ok(
+    correlated.events.every((row) => row.command_id === record.command_id),
+  );
 });
 
 test("a rejected financial command leaves failure audit evidence but no money movement", async (t) => {
@@ -109,7 +121,10 @@ test("a rejected financial command leaves failure audit evidence but no money mo
 
   const record = [...readAudit(api.databasePath)]
     .reverse()
-    .find((row) => row.operation === "POST /v2/transfers" && row.outcome === "failed");
+    .find(
+      (row) =>
+        row.operation === "POST /v2/transfers" && row.outcome === "failed",
+    );
   assert.ok(record, "failed transfer must create audit evidence");
   assert.equal(record.error_type, "insufficient-balance");
   assert.equal(record.error_status, 400);

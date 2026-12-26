@@ -62,16 +62,31 @@ describe("Neobank Builder Agent", () => {
   });
 
   it("falls back when a model is retired or answers badly, then gives up", async () => {
-    const good = { response: JSON.stringify({ reply: "Which market first?", draft: {} }) };
-    const retired = vi.fn().mockRejectedValueOnce(new Error("model retired")).mockResolvedValueOnce(good);
+    const good = {
+      response: JSON.stringify({ reply: "Which market first?", draft: {} }),
+    };
+    const retired = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("model retired"))
+      .mockResolvedValueOnce(good);
     const result = await runBuilderTurn({ run: retired }, [], "hello");
-    expect(result).toMatchObject({ reply: "Which market first?", model: BUILDER_MODELS[1] });
+    expect(result).toMatchObject({
+      reply: "Which market first?",
+      model: BUILDER_MODELS[1],
+    });
 
-    const garbled = vi.fn().mockResolvedValueOnce({ response: "not json" }).mockResolvedValueOnce(good);
-    await expect(runBuilderTurn({ run: garbled }, [], "hello")).resolves.toMatchObject({ model: BUILDER_MODELS[1] });
+    const garbled = vi
+      .fn()
+      .mockResolvedValueOnce({ response: "not json" })
+      .mockResolvedValueOnce(good);
+    await expect(
+      runBuilderTurn({ run: garbled }, [], "hello"),
+    ).resolves.toMatchObject({ model: BUILDER_MODELS[1] });
 
     const down = vi.fn().mockRejectedValue(new Error("down"));
-    await expect(runBuilderTurn({ run: down }, [], "hello")).rejects.toThrow("down");
+    await expect(runBuilderTurn({ run: down }, [], "hello")).rejects.toThrow(
+      "down",
+    );
     expect(down).toHaveBeenCalledTimes(BUILDER_MODELS.length);
   });
 

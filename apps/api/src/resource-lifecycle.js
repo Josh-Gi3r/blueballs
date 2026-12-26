@@ -45,10 +45,16 @@ function customerDependencies(db, customerId) {
   if ([...db.accounts.values()].some((row) => row.customer === customerId)) {
     linked.push("account records");
   }
-  if (db.wallets && [...db.wallets.values()].some((row) => row.customer === customerId)) {
+  if (
+    db.wallets &&
+    [...db.wallets.values()].some((row) => row.customer === customerId)
+  ) {
     linked.push("wallets");
   }
-  if (db.cards && [...db.cards.values()].some((row) => row.customer === customerId)) {
+  if (
+    db.cards &&
+    [...db.cards.values()].some((row) => row.customer === customerId)
+  ) {
     linked.push("cards");
   }
   if (
@@ -165,7 +171,12 @@ export function assertResourceLifecycle({ method, pattern, ctx, db }) {
   }
 
   if (method === "POST" && pattern === "/v2/applications/:id/submit") {
-    const application = owned(db.applications, ctx.params.id, key, "application");
+    const application = owned(
+      db.applications,
+      ctx.params.id,
+      key,
+      "application",
+    );
     if (application.customer) activeCustomer(db, application.customer, key);
   }
 }

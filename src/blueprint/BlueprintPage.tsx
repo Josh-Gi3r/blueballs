@@ -85,10 +85,11 @@ export default function BlueprintPage({ onNavigate }: BlueprintPageProps) {
           <span>SHAREABLE PRODUCT ARCHITECTURE</span>
           <h1>Start from a product. Fork the architecture.</h1>
           <p>
-            Blueballs Blueprints capture the public-safe structure of a financial
-            product: markets, currencies, capabilities and rails. Inspect an
-            example, see matching infrastructure, generate an implementation
-            brief, then fork the architecture into your own Builder workspace.
+            Blueballs Blueprints capture the public-safe structure of a
+            financial product: markets, currencies, capabilities and rails.
+            Inspect an example, see matching infrastructure, generate an
+            implementation brief, then fork the architecture into your own
+            Builder workspace.
           </p>
           <button type="button" onClick={() => onNavigate("/sandbox")}>
             Build a Blueprint →
@@ -134,8 +135,7 @@ export default function BlueprintPage({ onNavigate }: BlueprintPageProps) {
           </p>
         </div>
         <button type="button" onClick={forkBlueprint}>
-          Fork this Blueprint →
-          <small>Open the structure in Builder</small>
+          Fork this Blueprint →<small>Open the structure in Builder</small>
         </button>
       </section>
 
@@ -167,7 +167,9 @@ export default function BlueprintPage({ onNavigate }: BlueprintPageProps) {
       <section className="shared-blueprint-privacy">
         <div>
           <span>PUBLIC-SAFE BY DESIGN</span>
-          <strong>The shared link contains architecture, not sandbox data.</strong>
+          <strong>
+            The shared link contains architecture, not sandbox data.
+          </strong>
         </div>
         <p>
           Blueballs excludes sandbox IDs, API keys, customers, balances,

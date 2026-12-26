@@ -47,10 +47,7 @@ import { prepareProductionProviderIntent } from "./production-provider-intents.j
 import { applyProviderInboundEvent } from "./provider-inbound.js";
 import { trustedActorFromRequest } from "./trusted-actor.js";
 import { assertResourceLifecycle } from "./resource-lifecycle.js";
-import {
-  bankingFlag,
-  bankingRuntimeEnvironment,
-} from "./runtime-env.js";
+import { bankingFlag, bankingRuntimeEnvironment } from "./runtime-env.js";
 import "./production-provider-outcomes.js";
 
 const RUNTIME_ENV = bankingRuntimeEnvironment();
@@ -239,7 +236,11 @@ function assertRouteAuthority(method, pattern, ctx) {
  * mutation responses therefore never bypass the controls that apply today. */
 export const route = (method, pattern, handler, opts = {}) => {
   const key = `${method} ${pattern}`;
-  if (routes.some((candidate) => `${candidate.method} ${candidate.pattern}` === key)) {
+  if (
+    routes.some(
+      (candidate) => `${candidate.method} ${candidate.pattern}` === key,
+    )
+  ) {
     throw new Error(
       `Duplicate route ${key} — two families are claiming the same path`,
     );

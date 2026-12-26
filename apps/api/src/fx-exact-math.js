@@ -31,8 +31,7 @@ export function convertWithSpread(amountMinor, from, to, spreadBps) {
   const keep = BPS_DENOMINATOR - spreadUnits;
   if (keep < 0n) throw new RangeError("spread cannot exceed 10000 bps");
   return (
-    (BigInt(amountMinor) * numerator * keep) /
-    (denominator * BPS_DENOMINATOR)
+    (BigInt(amountMinor) * numerator * keep) / (denominator * BPS_DENOMINATOR)
   );
 }
 

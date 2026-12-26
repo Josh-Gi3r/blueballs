@@ -16,12 +16,18 @@ const preview = readFileSync(
   new URL("./dev-cloudflare.mjs", import.meta.url),
   "utf8",
 );
-const router = readFileSync(new URL("../src/router.ts", import.meta.url), "utf8");
+const router = readFileSync(
+  new URL("../src/router.ts", import.meta.url),
+  "utf8",
+);
 const routerCore = readFileSync(
   new URL("../src/router-core.ts", import.meta.url),
   "utf8",
 );
-const brand = readFileSync(new URL("../src/Brand.tsx", import.meta.url), "utf8");
+const brand = readFileSync(
+  new URL("../src/Brand.tsx", import.meta.url),
+  "utf8",
+);
 const canonicalHeader = readFileSync(
   new URL("../src/CanonicalHeader.tsx", import.meta.url),
   "utf8",
@@ -217,7 +223,10 @@ assert.equal(
   pageMetadata("/proof").title,
   "Technical proof and deployment parity — Blueballs",
 );
-assert.match(crawlerDocument("/proof"), /Financial infrastructure should show its work/i);
+assert.match(
+  crawlerDocument("/proof"),
+  /Financial infrastructure should show its work/i,
+);
 assert.match(crawlerDocument("/proof"), /181-operation/i);
 assert.match(crawlerDocument("/proof"), /BLUEBALLS_GIT_SHA/);
 assert.match(sitemapXml(), /<loc>https:\/\/blueballs\.tech\/proof<\/loc>/);

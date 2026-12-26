@@ -63,9 +63,7 @@ export function priceCorridor(resting, from, to, sizeMinor = 0n) {
 
   // Positive means our requested side is scarcer / flow is already going this way.
   const imbalanceScaled =
-    totalMinor === 0n
-      ? 0n
-      : scaledRatio(hereMinor - thereMinor, totalMinor);
+    totalMinor === 0n ? 0n : scaledRatio(hereMinor - thereMinor, totalMinor);
 
   // Original model treated an empty opposing side as one major unit of depth.
   // Preserve that behavior exactly without floating-point conversion.
@@ -77,15 +75,9 @@ export function priceCorridor(resting, from, to, sizeMinor = 0n) {
 
   let bpsCenti = BASE_CENTIBPS;
   if (imbalanceScaled > 0n) {
-    bpsCenti += roundedDiv(
-      MAX_SKEW_CENTIBPS * imbalanceScaled,
-      RATIO_SCALE,
-    );
+    bpsCenti += roundedDiv(MAX_SKEW_CENTIBPS * imbalanceScaled, RATIO_SCALE);
   }
-  bpsCenti += roundedDiv(
-    SIZE_IMPACT_CENTIBPS * impactScaled,
-    RATIO_SCALE,
-  );
+  bpsCenti += roundedDiv(SIZE_IMPACT_CENTIBPS * impactScaled, RATIO_SCALE);
 
   let rebateCenti = 0n;
   if (imbalanceScaled < -REBATE_THRESHOLD_SCALED) {
@@ -96,13 +88,8 @@ export function priceCorridor(resting, from, to, sizeMinor = 0n) {
         REBATE_RANGE_SCALED,
       ),
     );
-    rebateCenti = roundedDiv(
-      MAX_REBATE_CENTIBPS * strengthScaled,
-      RATIO_SCALE,
-    );
-    bpsCenti = BASE_CENTIBPS > rebateCenti
-      ? BASE_CENTIBPS - rebateCenti
-      : 0n;
+    rebateCenti = roundedDiv(MAX_REBATE_CENTIBPS * strengthScaled, RATIO_SCALE);
+    bpsCenti = BASE_CENTIBPS > rebateCenti ? BASE_CENTIBPS - rebateCenti : 0n;
   }
 
   const liquidity =
@@ -117,7 +104,9 @@ export function priceCorridor(resting, from, to, sizeMinor = 0n) {
   const rebateBps = centiBpsNumber(rebateCenti);
   const imbalance = ratioNumber(imbalanceScaled, 3);
   const impact = ratioNumber(impactScaled, 3);
-  const imbalancePercent = Math.round(ratioNumber(abs(imbalanceScaled), 4) * 100);
+  const imbalancePercent = Math.round(
+    ratioNumber(abs(imbalanceScaled), 4) * 100,
+  );
 
   return {
     spread_bps: spreadBps,

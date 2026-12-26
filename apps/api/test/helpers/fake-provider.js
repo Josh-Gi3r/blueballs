@@ -91,5 +91,6 @@ export function deterministicProviderResult(envelope) {
 }
 
 export function createDeterministicProviderTransport() {
-  return async (envelope) => structuredClone(deterministicProviderResult(envelope));
+  return async (envelope) =>
+    structuredClone(deterministicProviderResult(envelope));
 }

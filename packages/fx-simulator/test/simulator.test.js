@@ -141,7 +141,8 @@ test("recovery scenario resumes filling after liquidity and reference service re
 test("simulator rejects ambiguous sources and out-of-range event controls", () => {
   const base = baselineScenarios().balanced;
   assert.throws(
-    () => runSimulation({ ...base, sources: [base.sources[0], base.sources[0]] }),
+    () =>
+      runSimulation({ ...base, sources: [base.sources[0], base.sources[0]] }),
     /sourceId values must be unique/,
   );
   assert.throws(

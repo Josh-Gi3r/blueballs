@@ -21,7 +21,11 @@ async function ok(api, method, path, options = {}) {
 async function createCustomer(api, key, name, type = "individual") {
   return ok(api, "POST", "/v2/customers", {
     key,
-    body: { type, name, email: `${name.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@example.test` },
+    body: {
+      type,
+      name,
+      email: `${name.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@example.test`,
+    },
   });
 }
 
@@ -84,7 +88,10 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
   await ok(api, "GET", "/v2/customers?limit=10", { key: tenant.key });
   await ok(api, "PATCH", `/v2/customers/${customer.id}`, {
     key: tenant.key,
-    body: { name: "Core Customer Updated", client_reference_id: "core-customer" },
+    body: {
+      name: "Core Customer Updated",
+      client_reference_id: "core-customer",
+    },
   });
   await ok(api, "GET", `/v2/customers/${customer.id}/capabilities`, {
     key: tenant.key,
@@ -209,12 +216,7 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
     key: tenant.key,
     body: { label: "Operating USD", client_reference_id: "usd-operating" },
   });
-  const closingAccount = await createAccount(
-    api,
-    tenant.key,
-    customer,
-    "GBP",
-  );
+  const closingAccount = await createAccount(api, tenant.key, customer, "GBP");
   await ok(api, "DELETE", `/v2/accounts/${closingAccount.id}`, {
     key: tenant.key,
   });
@@ -407,7 +409,11 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
   const pin = await api.request("POST", `/v2/cards/${card.id}/pin`, {
     key: tenant.key,
   });
-  assert.equal(pin.status, 503, "PIN adapter must fail closed when unconfigured");
+  assert.equal(
+    pin.status,
+    503,
+    "PIN adapter must fail closed when unconfigured",
+  );
   const reveal = await api.request("POST", `/v2/cards/${card.id}/reveal`, {
     key: tenant.key,
   });
@@ -455,7 +461,11 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
   });
   const dispute = await ok(api, "POST", "/v2/disputes", {
     key: tenant.key,
-    body: { authorisation: auth.id, reason_code: "R10", description: "Duplicate charge" },
+    body: {
+      authorisation: auth.id,
+      reason_code: "R10",
+      description: "Duplicate charge",
+    },
   });
   await ok(api, "GET", `/v2/disputes/${dispute.id}`, { key: tenant.key });
   await ok(api, "GET", `/v2/disputes?card=${card.id}&status=open`, {
@@ -657,7 +667,10 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
   await ok(api, "GET", "/v2/webhooks", { key: tenant.key });
   await ok(api, "PATCH", `/v2/webhooks/${webhook.id}`, {
     key: tenant.key,
-    body: { events: ["customer.created", "customer.updated"], status: "enabled" },
+    body: {
+      events: ["customer.created", "customer.updated"],
+      status: "enabled",
+    },
   });
   await createCustomer(api, tenant.key, "Webhook Trigger");
   const delivery = await waitFor(async () => {
@@ -694,7 +707,9 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
     },
   });
   await ok(api, "GET", "/v2/builder/projects", { key: tenant.key });
-  await ok(api, "GET", `/v2/builder/projects/${project.id}`, { key: tenant.key });
+  await ok(api, "GET", `/v2/builder/projects/${project.id}`, {
+    key: tenant.key,
+  });
   await ok(api, "PATCH", `/v2/builder/projects/${project.id}`, {
     key: tenant.key,
     body: { audience: "Singapore SMEs" },

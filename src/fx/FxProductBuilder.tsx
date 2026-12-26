@@ -322,8 +322,8 @@ export default function FxProductBuilder({ ctx }: { ctx: FinalFxContext }) {
                       Review quote
                     </button>
                     <div className="fx-device-foot">
-                      Interactive architecture lab · one configuration across the
-                      stack
+                      Interactive architecture lab · one configuration across
+                      the stack
                     </div>
                   </div>
                 </DeviceShell>

@@ -22,7 +22,12 @@ for (const { name: family, endpoints } of FAMILIES) {
   for (const { verb, path } of endpoints) {
     const operationId = opId(verb, path);
     if (ADAPTER_REQUIRED_OPERATIONS.has(operationId)) {
-      operations.set(operationId, { verb, path, family, adapterRequired: true });
+      operations.set(operationId, {
+        verb,
+        path,
+        family,
+        adapterRequired: true,
+      });
       continue;
     }
     const contract = responseContractFor({ operationId, verb, family });
@@ -35,27 +40,46 @@ for (const { name: family, endpoints } of FAMILIES) {
       RESPONSE_LIST_OPERATIONS.has(operationId) &&
       contract.schema?.properties?.data?.type !== "array"
     ) {
-      failures.push(`${operationId}: classified as a collection without an array data envelope`);
+      failures.push(
+        `${operationId}: classified as a collection without an array data envelope`,
+      );
     }
     if (contract?.schema && contract.example !== undefined) {
-      const exampleErrors = validateSchemaExample(contract.schema, contract.example);
+      const exampleErrors = validateSchemaExample(
+        contract.schema,
+        contract.example,
+      );
       if (exampleErrors.length)
-        failures.push(`${operationId}: example violates contract: ${exampleErrors.slice(0, 3).join("; ")}`);
+        failures.push(
+          `${operationId}: example violates contract: ${exampleErrors.slice(0, 3).join("; ")}`,
+        );
     }
   }
 }
 
 for (const operationId of RESPONSE_LIST_OPERATIONS) {
-  if (!operations.has(operationId)) failures.push(`${operationId}: list contract exists for no catalogue operation`);
+  if (!operations.has(operationId))
+    failures.push(
+      `${operationId}: list contract exists for no catalogue operation`,
+    );
 }
 for (const operationId of PAGINATED_RESPONSE_OPERATIONS) {
-  if (!RESPONSE_LIST_OPERATIONS.has(operationId)) failures.push(`${operationId}: paginated response is not classified as a list`);
+  if (!RESPONSE_LIST_OPERATIONS.has(operationId))
+    failures.push(
+      `${operationId}: paginated response is not classified as a list`,
+    );
 }
 for (const operationId of Object.keys(RESPONSE_SCHEMA_OVERRIDES)) {
-  if (!operations.has(operationId)) failures.push(`${operationId}: response override exists for no catalogue operation`);
+  if (!operations.has(operationId))
+    failures.push(
+      `${operationId}: response override exists for no catalogue operation`,
+    );
 }
 for (const operationId of ADAPTER_REQUIRED_OPERATIONS) {
-  if (!operations.has(operationId)) failures.push(`${operationId}: adapter-required contract exists for no catalogue operation`);
+  if (!operations.has(operationId))
+    failures.push(
+      `${operationId}: adapter-required contract exists for no catalogue operation`,
+    );
 }
 
 const expectedTransitions = {
@@ -75,9 +99,14 @@ const expectedTransitions = {
   deleteVaultsId: "Vault",
 };
 for (const [operationId, schema] of Object.entries(expectedTransitions)) {
-  const actual = operations.get(operationId)?.contract.schema?.$ref?.split("/").at(-1);
+  const actual = operations
+    .get(operationId)
+    ?.contract.schema?.$ref?.split("/")
+    .at(-1);
   if (actual !== schema)
-    failures.push(`${operationId}: expected ${schema}, got ${actual ?? "inline/none"}`);
+    failures.push(
+      `${operationId}: expected ${schema}, got ${actual ?? "inline/none"}`,
+    );
 }
 
 if (failures.length) {

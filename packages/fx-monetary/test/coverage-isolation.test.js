@@ -96,13 +96,14 @@ test("redemption cannot invade reserve locked for another liability or receipt",
     engine.mint({ instrumentCode: "USDB", amount: "100", beneficiaryRef: "b" });
 
     assert.throws(
-      () => engine.createReceipt({
-        reserveCurrency: "USD",
-        amount: "1",
-        beneficiaryRef: "payout",
-        purpose: "no free reserve",
-        expiresAt: 2_000,
-      }),
+      () =>
+        engine.createReceipt({
+          reserveCurrency: "USD",
+          amount: "1",
+          beneficiaryRef: "payout",
+          purpose: "no free reserve",
+          expiresAt: 2_000,
+        }),
       { code: "INSUFFICIENT_SETTLED_RESERVE" },
     );
   } finally {

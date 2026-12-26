@@ -453,7 +453,7 @@ export function nextWebhookOutboxAt() {
     const candidate =
       job.status === "in_flight"
         ? job.lease_expires_at
-        : job.next_attempt_at ?? job.created_at;
+        : (job.next_attempt_at ?? job.created_at);
     const time = Date.parse(candidate);
     if (!Number.isFinite(time)) continue;
     next = next === null ? time : Math.min(next, time);

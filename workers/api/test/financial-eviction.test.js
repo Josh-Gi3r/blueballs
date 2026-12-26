@@ -76,9 +76,13 @@ describe("banking financial state across Durable Object eviction", () => {
     );
     expect(afterVaultEviction.status).toBe(200);
     expect(afterVaultEviction.body.balance.amount).toBe("30.00");
-    const afterVaultAccount = await request("GET", `/v2/accounts/${eur.body.id}`, {
-      key: tenant.key,
-    });
+    const afterVaultAccount = await request(
+      "GET",
+      `/v2/accounts/${eur.body.id}`,
+      {
+        key: tenant.key,
+      },
+    );
     expect(afterVaultAccount.body.balance.amount).toBe("70.00");
 
     const transfer = await request("POST", "/v2/transfers", {
@@ -112,7 +116,11 @@ describe("banking financial state across Durable Object eviction", () => {
     });
     const card = await request("POST", "/v2/cards", {
       key: tenant.key,
-      body: { customer: customer.body.id, account: usd.body.id, type: "virtual" },
+      body: {
+        customer: customer.body.id,
+        account: usd.body.id,
+        type: "virtual",
+      },
     });
     expect(card.status).toBe(201);
     const authorisation = await request(
@@ -157,9 +165,13 @@ describe("banking financial state across Durable Object eviction", () => {
 
     await evictBank();
 
-    const persistedWallet = await request("GET", `/v2/wallets/${wallet.body.id}`, {
-      key: tenant.key,
-    });
+    const persistedWallet = await request(
+      "GET",
+      `/v2/wallets/${wallet.body.id}`,
+      {
+        key: tenant.key,
+      },
+    );
     expect(persistedWallet.status).toBe(200);
     expect(persistedWallet.body.balance.amount).toBe("40.00");
   });

@@ -17,7 +17,11 @@ function label(operation) {
 }
 
 test("all 181 catalogued banking operations are reachable and respect their runtime access boundary", async (t) => {
-  assert.equal(operations.length, 181, "the production catalogue must stay at the declared count until intentionally versioned");
+  assert.equal(
+    operations.length,
+    181,
+    "the production catalogue must stay at the declared count until intentionally versioned",
+  );
 
   const api = await createApiFixture();
   t.after(() => api.close());
@@ -31,22 +35,49 @@ test("all 181 catalogued banking operations are reachable and respect their runt
 
     if (operation.access === "PUBLIC") {
       const response = await api.request(operation.verb, path, request);
-      assert.notEqual(response.status, 401, `${label(operation)} unexpectedly requires authentication`);
-      assert.notEqual(response.status, 403, `${label(operation)} unexpectedly forbids an anonymous caller`);
-      assert.notEqual(response.status, 500, `${label(operation)} crashed the runtime: ${JSON.stringify(response.body)}`);
-      assert.notEqual(response.status, 501, `${label(operation)} is documented but only stubbed`);
+      assert.notEqual(
+        response.status,
+        401,
+        `${label(operation)} unexpectedly requires authentication`,
+      );
+      assert.notEqual(
+        response.status,
+        403,
+        `${label(operation)} unexpectedly forbids an anonymous caller`,
+      );
+      assert.notEqual(
+        response.status,
+        500,
+        `${label(operation)} crashed the runtime: ${JSON.stringify(response.body)}`,
+      );
+      assert.notEqual(
+        response.status,
+        501,
+        `${label(operation)} is documented but only stubbed`,
+      );
       continue;
     }
 
     const anonymous = await api.request(operation.verb, path, request);
-    assert.equal(anonymous.status, 401, `${label(operation)} did not reject an anonymous caller`);
+    assert.equal(
+      anonymous.status,
+      401,
+      `${label(operation)} did not reject an anonymous caller`,
+    );
     assert.match(
       anonymous.headers.get("content-type") ?? "",
       /^application\/problem\+json/,
       `${label(operation)} authentication failures must use RFC 9457 problem details`,
     );
-    assert.equal(anonymous.body?.status, 401, `${label(operation)} problem body disagrees with HTTP status`);
-    assert.ok(anonymous.body?.request_id, `${label(operation)} authentication failure has no request_id`);
+    assert.equal(
+      anonymous.body?.status,
+      401,
+      `${label(operation)} problem body disagrees with HTTP status`,
+    );
+    assert.ok(
+      anonymous.body?.request_id,
+      `${label(operation)} authentication failure has no request_id`,
+    );
 
     if (operation.access === "OPERATOR") continue;
 
@@ -58,10 +89,26 @@ test("all 181 catalogued banking operations are reachable and respect their runt
       ...request,
       key: tenant.key,
     });
-    assert.notEqual(authenticated.status, 401, `${label(operation)} rejected a valid tenant key`);
-    assert.notEqual(authenticated.status, 403, `${label(operation)} rejected its declared tenant/global-read caller`);
-    assert.notEqual(authenticated.status, 500, `${label(operation)} crashed the runtime: ${JSON.stringify(authenticated.body)}`);
-    assert.notEqual(authenticated.status, 501, `${label(operation)} is documented but only stubbed`);
+    assert.notEqual(
+      authenticated.status,
+      401,
+      `${label(operation)} rejected a valid tenant key`,
+    );
+    assert.notEqual(
+      authenticated.status,
+      403,
+      `${label(operation)} rejected its declared tenant/global-read caller`,
+    );
+    assert.notEqual(
+      authenticated.status,
+      500,
+      `${label(operation)} crashed the runtime: ${JSON.stringify(authenticated.body)}`,
+    );
+    assert.notEqual(
+      authenticated.status,
+      501,
+      `${label(operation)} is documented but only stubbed`,
+    );
 
     if (authenticated.status >= 400) {
       assert.match(
@@ -74,7 +121,10 @@ test("all 181 catalogued banking operations are reachable and respect their runt
         authenticated.status,
         `${label(operation)} problem body disagrees with HTTP status`,
       );
-      assert.ok(authenticated.body?.request_id, `${label(operation)} domain error has no request_id`);
+      assert.ok(
+        authenticated.body?.request_id,
+        `${label(operation)} domain error has no request_id`,
+      );
     }
   }
 });

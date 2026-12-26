@@ -3,7 +3,8 @@ import test from "node:test";
 import { signTrustedActorHeaders } from "../../../spec/trusted-actor-signing.mjs";
 import { createApiFixture } from "./helpers/api-process.js";
 
-const ACTOR_SECRET = "idempotency-preflight-actor-secret-0123456789abcdef012345";
+const ACTOR_SECRET =
+  "idempotency-preflight-actor-secret-0123456789abcdef012345";
 
 function actorHeaders(principal, body, actorId = "idp:approver@example.test") {
   return signTrustedActorHeaders({

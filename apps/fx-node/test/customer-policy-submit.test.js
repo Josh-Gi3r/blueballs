@@ -87,7 +87,10 @@ test("customer policy invalidation after reservation blocks submission before so
     assert.equal(submitCalls, 0);
 
     authorizationValid = true;
-    const submitted = coordinator.markSubmitted(quote.id, "submission-approved");
+    const submitted = coordinator.markSubmitted(
+      quote.id,
+      "submission-approved",
+    );
     assert.equal(submitted.state, "SUBMITTED");
     assert.equal(validateCalls, 1);
     assert.equal(submitCalls, 1);

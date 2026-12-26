@@ -152,7 +152,10 @@ function isOperatorOperation(method, path) {
 }
 
 function validatedOrigins(origins) {
-  if (!Array.isArray(origins) || origins.some((origin) => typeof origin !== "string")) {
+  if (
+    !Array.isArray(origins) ||
+    origins.some((origin) => typeof origin !== "string")
+  ) {
     throw new TypeError("corsOrigins must be an array of strings");
   }
   return origins.map((origin) => {
@@ -168,7 +171,9 @@ function validatedOrigins(origins) {
       parsed.username ||
       parsed.password
     ) {
-      throw new TypeError(`CORS origin must be an exact HTTP(S) origin: ${origin}`);
+      throw new TypeError(
+        `CORS origin must be an exact HTTP(S) origin: ${origin}`,
+      );
     }
     return origin;
   });
@@ -404,7 +409,8 @@ export function createFxNodeServer({
         "POST /v2/fx/reference/monetary/remittance/preview",
       ]);
       if (isOperatorOperation(method, path)) authenticateOperator(req);
-      else if (!publicReferenceOperations.has(`${method} ${path}`)) authenticate(req);
+      else if (!publicReferenceOperations.has(`${method} ${path}`))
+        authenticate(req);
 
       if (inspector && method === "GET" && path === "/v2/fx/reference/status") {
         return send(res, 200, inspector.status());

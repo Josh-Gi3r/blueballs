@@ -40,7 +40,9 @@ const PROCESS_ENV_COMPAT = Object.freeze([
 
 export function configureBankingRuntimeEnvironment(env) {
   if (env !== null && (typeof env !== "object" || Array.isArray(env))) {
-    throw new TypeError("banking runtime environment must be an object or null");
+    throw new TypeError(
+      "banking runtime environment must be an object or null",
+    );
   }
   configuredEnvironment = env;
 
@@ -60,7 +62,9 @@ export function bankingRuntimeEnvironment() {
 
 export function bankingEnv(name, fallback = undefined) {
   const value = bankingRuntimeEnvironment()?.[name];
-  return value === undefined || value === null || value === "" ? fallback : value;
+  return value === undefined || value === null || value === ""
+    ? fallback
+    : value;
 }
 
 export function bankingFlag(name, fallback = false) {

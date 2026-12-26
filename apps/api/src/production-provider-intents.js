@@ -67,7 +67,9 @@ function reserveCustodyTransfer({ db, commandId, queue, resource, wallet }) {
   const amount = resource.amount?.amount;
   const currency = resource.amount?.currency;
   if (!wallet || typeof amount !== "string" || !currency) {
-    throw new Error("Custody transfer requires a wallet and exact money object");
+    throw new Error(
+      "Custody transfer requires a wallet and exact money object",
+    );
   }
   const minor = toMinor(amount);
 
@@ -109,21 +111,15 @@ function reserveCustodyTransfer({ db, commandId, queue, resource, wallet }) {
     }),
   });
 
-  rewriteCurrentEvent(
-    db,
-    commandId,
-    "wallet.sent",
-    "wallet.send_requested",
-    {
-      id: resource.id,
-      wallet: wallet.id,
-      amount: { amount, currency },
-      to: resource.to,
-      approval: resource.approval ?? null,
-      status: "funds_reserved",
-      provider_operation_id: job.id,
-    },
-  );
+  rewriteCurrentEvent(db, commandId, "wallet.sent", "wallet.send_requested", {
+    id: resource.id,
+    wallet: wallet.id,
+    amount: { amount, currency },
+    to: resource.to,
+    approval: resource.approval ?? null,
+    status: "funds_reserved",
+    provider_operation_id: job.id,
+  });
   return job;
 }
 
@@ -194,7 +190,8 @@ export function prepareProductionProviderIntent({
 
   if (method === "POST" && pattern === "/v2/cards") {
     const card = db.cards?.get(result.id);
-    if (!card) throw new Error(`Card ${result.id} vanished before provider queue`);
+    if (!card)
+      throw new Error(`Card ${result.id} vanished before provider queue`);
 
     // The sandbox card generator creates plausible last4/BIN/expiry values.
     // They are never production issuer data and must not survive the command.
@@ -232,7 +229,8 @@ export function prepareProductionProviderIntent({
 
   if (method === "POST" && pattern === "/v2/wallets") {
     const wallet = db.wallets?.get(result.id);
-    if (!wallet) throw new Error(`Wallet ${result.id} vanished before provider queue`);
+    if (!wallet)
+      throw new Error(`Wallet ${result.id} vanished before provider queue`);
 
     // The generic product handler creates a plausible on-chain address for the
     // sandbox. Production must never expose or persist that address as though a
@@ -353,7 +351,9 @@ export function prepareProductionProviderIntent({
   if (method === "POST" && pattern === "/v2/applications/:id/submit") {
     const application = db.applications?.get(result.id);
     if (!application) {
-      throw new Error(`Application ${result.id} vanished before provider queue`);
+      throw new Error(
+        `Application ${result.id} vanished before provider queue`,
+      );
     }
     const job = queue({
       capability: "identity.verification",

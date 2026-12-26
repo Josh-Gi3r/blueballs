@@ -64,7 +64,8 @@ export function ensureProductionBootstrap({
   const digest = hashKey(secret);
   const existingSecret = db.keys.get(digest);
   if (existingSecret) {
-    if (requestedTenantId && existingSecret.tenant_id === requestedTenantId) return null;
+    if (requestedTenantId && existingSecret.tenant_id === requestedTenantId)
+      return null;
     throw new Error(
       "BANK_BOOTSTRAP_API_KEY is already assigned to a different production credential; use a new recovery secret",
     );

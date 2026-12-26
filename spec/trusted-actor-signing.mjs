@@ -70,7 +70,9 @@ export function signTrustedActorHeaders({
   timestamp = Math.floor(Date.now() / 1000),
 }) {
   if (typeof secret !== "string" || secret.length < 32) {
-    throw new TypeError("trusted actor signing secret must contain at least 32 characters");
+    throw new TypeError(
+      "trusted actor signing secret must contain at least 32 characters",
+    );
   }
   const stamp = String(timestamp);
   const requestHash = trustedActorRequestHash({ body, url: url ?? path });

@@ -55,7 +55,9 @@ export const PROVIDER_CAPABILITIES = Object.freeze([
 ]);
 
 export const PROVIDER_CAPABILITY_KEYS = Object.freeze(
-  PROVIDER_CAPABILITIES.map(({ capability, action }) => `${capability}:${action}`),
+  PROVIDER_CAPABILITIES.map(
+    ({ capability, action }) => `${capability}:${action}`,
+  ),
 );
 
 export const PROVIDER_INBOUND_EVENTS = Object.freeze([

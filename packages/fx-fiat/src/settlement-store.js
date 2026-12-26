@@ -325,7 +325,8 @@ export class FiatSettlementStore {
       if (prior) {
         let sameEvidence = false;
         try {
-          sameEvidence = canonical(parseJson(prior.payload_json)) === canonical(attestation);
+          sameEvidence =
+            canonical(parseJson(prior.payload_json)) === canonical(attestation);
         } catch {
           sameEvidence = false;
         }
@@ -445,7 +446,9 @@ export class FiatSettlementStore {
         .get(eventId);
       if (prior) {
         if (prior.intent_id === intentId) return { duplicate: true };
-        const error = new Error("settlement event id already belongs to another intent");
+        const error = new Error(
+          "settlement event id already belongs to another intent",
+        );
         error.code = "PAYMENT_REPLAY";
         throw error;
       }

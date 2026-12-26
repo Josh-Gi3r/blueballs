@@ -80,7 +80,11 @@ test("provider-dependent production commands fail closed and leave no partial lo
   assert.equal(card.body.type, "service-unavailable");
   const cards = await api.request("GET", "/v2/cards", { key: BOOTSTRAP_KEY });
   assert.equal(cards.status, 200);
-  assert.equal(cards.body.data.length, 0, "failed issuance must roll back card creation");
+  assert.equal(
+    cards.body.data.length,
+    0,
+    "failed issuance must roll back card creation",
+  );
 
   const detail = await api.request(
     "POST",

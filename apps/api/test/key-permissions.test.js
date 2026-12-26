@@ -17,13 +17,21 @@ test("secondary keys can be least-privilege and cannot escalate", async (t) => {
     },
   });
   assert.equal(restricted.status, 201);
-  assert.deepEqual(restricted.body.permissions, ["identity:read", "keys:write"]);
+  assert.deepEqual(restricted.body.permissions, [
+    "identity:read",
+    "keys:write",
+  ]);
 
-  const list = await api.request("GET", "/v2/keys", { key: restricted.body.key });
+  const list = await api.request("GET", "/v2/keys", {
+    key: restricted.body.key,
+  });
   assert.equal(list.status, 200);
   assert.equal(list.body.current.key_id, restricted.body.id);
   assert.equal(list.body.current.tenant_id, primary.tenant_id);
-  assert.deepEqual(list.body.current.permissions, ["identity:read", "keys:write"]);
+  assert.deepEqual(list.body.current.permissions, [
+    "identity:read",
+    "keys:write",
+  ]);
 
   const customers = await api.request("GET", "/v2/customers", {
     key: restricted.body.key,

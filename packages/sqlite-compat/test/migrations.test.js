@@ -23,28 +23,45 @@ test("migrations apply once, in order, and are durably recorded", (t) => {
       version: 1,
       name: "create_probe",
       up(db) {
-        db.exec("CREATE TABLE migration_probe (id TEXT PRIMARY KEY, value TEXT NOT NULL)");
+        db.exec(
+          "CREATE TABLE migration_probe (id TEXT PRIMARY KEY, value TEXT NOT NULL)",
+        );
       },
     },
     {
       version: 2,
       name: "seed_probe",
       up(db) {
-        db.prepare("INSERT INTO migration_probe (id, value) VALUES (?, ?)").run("one", "ready");
+        db.prepare("INSERT INTO migration_probe (id, value) VALUES (?, ?)").run(
+          "one",
+          "ready",
+        );
       },
     },
   ];
 
   const first = migrate(database, "banking-test", migrations);
-  assert.deepEqual(first.map((row) => [Number(row.version), row.name]), [
-    [1, "create_probe"],
-    [2, "seed_probe"],
-  ]);
-  assert.equal(database.prepare("SELECT value FROM migration_probe WHERE id = ?").get("one").value, "ready");
+  assert.deepEqual(
+    first.map((row) => [Number(row.version), row.name]),
+    [
+      [1, "create_probe"],
+      [2, "seed_probe"],
+    ],
+  );
+  assert.equal(
+    database
+      .prepare("SELECT value FROM migration_probe WHERE id = ?")
+      .get("one").value,
+    "ready",
+  );
 
   const second = migrate(database, "banking-test", migrations);
   assert.equal(second.length, 2);
-  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM migration_probe").get().count, 1);
+  assert.equal(
+    database.prepare("SELECT COUNT(*) AS count FROM migration_probe").get()
+      .count,
+    1,
+  );
 });
 
 test("released kebab-case migration names remain valid and immutable", (t) => {
@@ -111,16 +128,24 @@ test("an interrupted data-transforming migration can restart safely without doub
     version: 1,
     name: "create_accounts",
     up(db) {
-      db.exec("CREATE TABLE migration_accounts (id TEXT PRIMARY KEY, cents INTEGER NOT NULL)");
-      db.prepare("INSERT INTO migration_accounts (id, cents) VALUES (?, ?)").run("acc_one", 100);
+      db.exec(
+        "CREATE TABLE migration_accounts (id TEXT PRIMARY KEY, cents INTEGER NOT NULL)",
+      );
+      db.prepare(
+        "INSERT INTO migration_accounts (id, cents) VALUES (?, ?)",
+      ).run("acc_one", 100);
     },
   };
   const interruptedV2 = {
     version: 2,
     name: "normalize_account_values",
     up(db) {
-      db.prepare("UPDATE migration_accounts SET cents = cents + 25 WHERE id = ?").run("acc_one");
-      db.prepare("INSERT INTO migration_accounts (id, cents) VALUES (?, ?)").run("acc_two", 50);
+      db.prepare(
+        "UPDATE migration_accounts SET cents = cents + 25 WHERE id = ?",
+      ).run("acc_one");
+      db.prepare(
+        "INSERT INTO migration_accounts (id, cents) VALUES (?, ?)",
+      ).run("acc_two", 50);
       throw new Error("simulated process interruption");
     },
   };
@@ -131,10 +156,21 @@ test("an interrupted data-transforming migration can restart safely without doub
     () => migrate(database, "banking-test", [v1, interruptedV2]),
     /simulated process interruption/,
   );
-  assert.equal(database.prepare("SELECT cents FROM migration_accounts WHERE id = ?").get("acc_one").cents, 100);
-  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM migration_accounts").get().count, 1);
+  assert.equal(
+    database
+      .prepare("SELECT cents FROM migration_accounts WHERE id = ?")
+      .get("acc_one").cents,
+    100,
+  );
+  assert.equal(
+    database.prepare("SELECT COUNT(*) AS count FROM migration_accounts").get()
+      .count,
+    1,
+  );
   assert.deepEqual(
-    appliedMigrations(database, "banking-test").map((row) => Number(row.version)),
+    appliedMigrations(database, "banking-test").map((row) =>
+      Number(row.version),
+    ),
     [1],
   );
   database.close();
@@ -145,21 +181,51 @@ test("an interrupted data-transforming migration can restart safely without doub
     version: 2,
     name: "normalize_account_values",
     up(db) {
-      db.prepare("UPDATE migration_accounts SET cents = cents + 25 WHERE id = ?").run("acc_one");
-      db.prepare("INSERT INTO migration_accounts (id, cents) VALUES (?, ?)").run("acc_two", 50);
+      db.prepare(
+        "UPDATE migration_accounts SET cents = cents + 25 WHERE id = ?",
+      ).run("acc_one");
+      db.prepare(
+        "INSERT INTO migration_accounts (id, cents) VALUES (?, ?)",
+      ).run("acc_two", 50);
     },
   };
   database = new DatabaseSync(path);
   t.after(() => database.close());
   const applied = migrate(database, "banking-test", [v1, repairedV2]);
-  assert.deepEqual(applied.map((row) => Number(row.version)), [1, 2]);
-  assert.equal(database.prepare("SELECT cents FROM migration_accounts WHERE id = ?").get("acc_one").cents, 125);
-  assert.equal(database.prepare("SELECT cents FROM migration_accounts WHERE id = ?").get("acc_two").cents, 50);
-  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM migration_accounts").get().count, 2);
+  assert.deepEqual(
+    applied.map((row) => Number(row.version)),
+    [1, 2],
+  );
+  assert.equal(
+    database
+      .prepare("SELECT cents FROM migration_accounts WHERE id = ?")
+      .get("acc_one").cents,
+    125,
+  );
+  assert.equal(
+    database
+      .prepare("SELECT cents FROM migration_accounts WHERE id = ?")
+      .get("acc_two").cents,
+    50,
+  );
+  assert.equal(
+    database.prepare("SELECT COUNT(*) AS count FROM migration_accounts").get()
+      .count,
+    2,
+  );
 
   migrate(database, "banking-test", [v1, repairedV2]);
-  assert.equal(database.prepare("SELECT cents FROM migration_accounts WHERE id = ?").get("acc_one").cents, 125);
-  assert.equal(database.prepare("SELECT COUNT(*) AS count FROM migration_accounts").get().count, 2);
+  assert.equal(
+    database
+      .prepare("SELECT cents FROM migration_accounts WHERE id = ?")
+      .get("acc_one").cents,
+    125,
+  );
+  assert.equal(
+    database.prepare("SELECT COUNT(*) AS count FROM migration_accounts").get()
+      .count,
+    2,
+  );
 });
 
 test("older code fails closed against a newer applied schema", (t) => {

@@ -24,12 +24,15 @@ for (const family of FAMILIES) {
     });
     const errors = validateSchemaExample(contract.schema, contract.example);
     checked += 1;
-    if (errors.length) failures.push(`${operationId}: ${errors.slice(0, 5).join("; ")}`);
+    if (errors.length)
+      failures.push(`${operationId}: ${errors.slice(0, 5).join("; ")}`);
   }
 }
 
 if (failures.length) {
-  console.error(`response examples violate their schemas (${failures.length}):`);
+  console.error(
+    `response examples violate their schemas (${failures.length}):`,
+  );
   for (const failure of failures) console.error(`  ${failure}`);
   process.exit(1);
 }

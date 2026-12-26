@@ -154,7 +154,11 @@ function settlementAccounts(body, key, from, to) {
     );
   }
   if (receive.status === "closed") {
-    throw new ApiError("conflict", 409, `Receive account ${receive.id} is closed`);
+    throw new ApiError(
+      "conflict",
+      409,
+      `Receive account ${receive.id} is closed`,
+    );
   }
   return { source, receive };
 }
@@ -193,8 +197,7 @@ route(
     return {
       object: "list",
       disclosure: "aggregate",
-      note:
-        "Aggregate depth only. Maker identity and per-order detail remain private.",
+      note: "Aggregate depth only. Maker identity and per-order detail remain private.",
       data: Object.values(byPair).map((depth) => {
         const price = priceNow(depth.from, depth.to);
         return {
@@ -370,7 +373,8 @@ function matchIntent(intent) {
           leg: {
             source: "lp",
             declined: true,
-            reason: "corridor output pool cannot cover the gross settlement amount",
+            reason:
+              "corridor output pool cannot cover the gross settlement amount",
           },
         });
         continue;
@@ -572,11 +576,7 @@ route("POST", "/v2/fx/intents/:id/cancel", ({ params, key }) => {
     throw new ApiError("conflict", 409, "Already cancelled");
   intent.status = "cancelled";
   intent.cancelled_at = now();
-  emit(
-    "fx.intent.cancelled",
-    { id: intent.id },
-    { tenantId: intent.owner },
-  );
+  emit("fx.intent.cancelled", { id: intent.id }, { tenantId: intent.owner });
   return intent;
 });
 
@@ -591,8 +591,7 @@ route(
     const page = paginate(rows, url);
     return {
       ...page,
-      note:
-        "Counterparties appear as pseudonyms. The operator retains private attribution for compliance.",
+      note: "Counterparties appear as pseudonyms. The operator retains private attribution for compliance.",
     };
   },
   { access: "GLOBAL_READ" },
@@ -668,8 +667,7 @@ route(
     const { participant_tenants: _participants, ...publicBatch } = batch;
     return {
       ...publicBatch,
-      note:
-        "Gross and residual are normalized to USD reference value solely for the netting-efficiency ratio; settlement remains per asset in rows.",
+      note: "Gross and residual are normalized to USD reference value solely for the netting-efficiency ratio; settlement remains per asset in rows.",
     };
   },
   { access: "OPERATOR" },
@@ -704,8 +702,7 @@ route(
         spread_bps: reverse.spread_bps,
         rebate_bps: reverse.rebate_bps,
       },
-      note:
-        "Derived from live book state using fixed-point monetary arithmetic.",
+      note: "Derived from live book state using fixed-point monetary arithmetic.",
     };
   },
   { public: true },
@@ -774,8 +771,7 @@ route(
       "spread = base + max_skew * max(0, imbalance) + max_skew * 0.4 * impact",
       "correcting flow beyond the threshold receives a bounded rebate",
     ],
-    note:
-      "All monetary depth and size arithmetic is integer/fixed-point; bounded bps and ratios are serialized as numbers.",
+    note: "All monetary depth and size arithmetic is integer/fixed-point; bounded bps and ratios are serialized as numbers.",
   }),
   { public: true },
 );
@@ -860,8 +856,7 @@ route(
         indicative_bps: priced.spread_bps,
         firmness_bps: RFQ_FIRMNESS_BPS,
       },
-      note:
-        "Binding for the quote window. Other participants' identities/orders remain private.",
+      note: "Binding for the quote window. Other participants' identities/orders remain private.",
     };
   },
   { created: true },
@@ -874,7 +869,11 @@ route("GET", "/v2/fx/rfq", ({ key, url }) =>
 route("POST", "/v2/fx/rfq/:id/accept", ({ params, key }) => {
   const rfq = must(rfqs, params.id, "quote", key);
   if (rfq.status !== "open")
-    throw new ApiError("conflict", 409, `Quote ${rfq.id} is already ${rfq.status}`);
+    throw new ApiError(
+      "conflict",
+      409,
+      `Quote ${rfq.id} is already ${rfq.status}`,
+    );
   if (Date.parse(rfq.expires_at) <= Date.now()) {
     rfq.status = "expired";
     rfqs.set(rfq.id, rfq);
@@ -944,9 +943,7 @@ route("POST", "/v2/fx/rfq/:id/accept", ({ params, key }) => {
     received: rfq.receives,
     honoured_at_bps: rfq.locked_bps,
     corridor_now_bps: live.spread_bps,
-    drift_bps:
-      Math.round((live.spread_bps - rfq.locked_bps) * 100) / 100,
-    note:
-      "Filled at the locked rate; movement inside the quote window remained with the operator.",
+    drift_bps: Math.round((live.spread_bps - rfq.locked_bps) * 100) / 100,
+    note: "Filled at the locked rate; movement inside the quote window remained with the operator.",
   };
 });

@@ -18,9 +18,7 @@ export const FX_NODE_PATH_PREFIXES = Object.freeze([
   "/v2/fx/fiat",
 ]);
 
-export const FX_NODE_PRIVATE_PATH_PREFIXES = Object.freeze([
-  "/v2/fx/ops",
-]);
+export const FX_NODE_PRIVATE_PATH_PREFIXES = Object.freeze(["/v2/fx/ops"]);
 
 export const FX_NODE_ALL_PATH_PREFIXES = Object.freeze([
   ...FX_NODE_PATH_PREFIXES,

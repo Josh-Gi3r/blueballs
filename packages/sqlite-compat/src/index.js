@@ -47,11 +47,15 @@ class WorkerStatement {
   }
 
   all(...bindings) {
-    return currentWorkerStorage().sql.exec(this.sql, ...bindings).toArray();
+    return currentWorkerStorage()
+      .sql.exec(this.sql, ...bindings)
+      .toArray();
   }
 
   get(...bindings) {
-    return currentWorkerStorage().sql.exec(this.sql, ...bindings).toArray()[0];
+    return currentWorkerStorage()
+      .sql.exec(this.sql, ...bindings)
+      .toArray()[0];
   }
 
   iterate(...bindings) {
@@ -120,7 +124,9 @@ export class DatabaseSync {
         throw error;
       }
     }
-    return currentWorkerStorage().transactionSync(() => assertSynchronous(callback()));
+    return currentWorkerStorage().transactionSync(() =>
+      assertSynchronous(callback()),
+    );
   }
 
   close() {

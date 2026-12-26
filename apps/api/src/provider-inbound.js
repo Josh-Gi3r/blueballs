@@ -7,13 +7,7 @@
  * provider-inbound secret.
  */
 import { createHash } from "node:crypto";
-import {
-  ApiError,
-  emit,
-  post,
-  setCommandContext,
-  toMinor,
-} from "./lib.js";
+import { ApiError, emit, post, setCommandContext, toMinor } from "./lib.js";
 import {
   canonicalProviderInboundBody,
   verifyProviderInboundBody,
@@ -70,7 +64,11 @@ function exactPositiveMoney(body) {
   const currency = String(required(money, "currency")).toUpperCase();
   const minor = toMinor(amount);
   if (minor <= 0n) {
-    throw new ApiError("validation-error", 400, "amount must be greater than zero");
+    throw new ApiError(
+      "validation-error",
+      400,
+      "amount must be greater than zero",
+    );
   }
   return { amount: String(amount), currency, minor };
 }

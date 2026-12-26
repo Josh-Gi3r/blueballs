@@ -104,8 +104,7 @@ route("POST", "/v2/fx/quote", ({ body }) => {
     from,
     to,
     amount: { amount: body.amount, currency: from },
-    receives:
-      out == null ? null : { amount: fromMinor(out), currency: to },
+    receives: out == null ? null : { amount: fromMinor(out), currency: to },
     ...priced,
     expires_at: new Date(Date.now() + 30000).toISOString(),
     created_at: now(),
@@ -136,12 +135,7 @@ route("POST", "/v2/fx/route", ({ body }) => {
   let running = toMinor(body.amount);
   const priced = legs.map((leg) => {
     const before = running;
-    running = convertMinor(
-      running,
-      leg.from,
-      leg.to,
-      leg.spread_bps ?? 0,
-    );
+    running = convertMinor(running, leg.from, leg.to, leg.spread_bps ?? 0);
     return {
       ...leg,
       in: { amount: fromMinor(before), currency: leg.from },
@@ -164,10 +158,9 @@ route("POST", "/v2/fx/route", ({ body }) => {
       const outbound = rampSettlement(to);
       const worst = [inbound, outbound]
         .filter((item) => item.window_seconds != null)
-        .reduce(
-          (a, b) => (a.window_seconds >= b.window_seconds ? a : b),
-          { window_seconds: 0 },
-        );
+        .reduce((a, b) => (a.window_seconds >= b.window_seconds ? a : b), {
+          window_seconds: 0,
+        });
       const blocked = [
         inbound.rail ? null : from,
         outbound.rail ? null : to,

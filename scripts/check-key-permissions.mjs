@@ -27,13 +27,16 @@ for (const family of FAMILIES) {
     const permission = permissionForRoute(endpoint.verb, endpoint.path);
     seenDomains.add(domain);
     if (!KEY_PERMISSIONS.includes(permission)) {
-      failures.push(`${endpoint.verb} ${endpoint.path}: unknown permission ${permission}`);
+      failures.push(
+        `${endpoint.verb} ${endpoint.path}: unknown permission ${permission}`,
+      );
     }
   }
 }
 
 for (const domain of KEY_PERMISSION_DOMAINS) {
-  if (!seenDomains.has(domain)) failures.push(`permission domain ${domain} is unused`);
+  if (!seenDomains.has(domain))
+    failures.push(`permission domain ${domain} is unused`);
 }
 
 if (failures.length) {

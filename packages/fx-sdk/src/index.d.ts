@@ -9,12 +9,7 @@ export type FxSourceType =
   | "BANK_PRINCIPAL";
 
 export type FxQuoteState =
-  | "RESERVED"
-  | "SUBMITTED"
-  | "CONFIRMED"
-  | "RELEASED"
-  | "FAILED"
-  | "EXPIRED";
+  "RESERVED" | "SUBMITTED" | "CONFIRMED" | "RELEASED" | "FAILED" | "EXPIRED";
 
 export interface SourceAllocation {
   type: FxSourceType;

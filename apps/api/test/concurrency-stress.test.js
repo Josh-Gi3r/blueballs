@@ -32,7 +32,11 @@ test("concurrent transfer storm cannot overspend or lose exact cents", async (t)
 
   const succeeded = responses.filter((response) => response.status === 201);
   const rejected = responses.filter((response) => response.status === 400);
-  assert.equal(succeeded.length, 33, "100.00 can reserve exactly thirty-three 3.00 transfers");
+  assert.equal(
+    succeeded.length,
+    33,
+    "100.00 can reserve exactly thirty-three 3.00 transfers",
+  );
   assert.equal(rejected.length, 17);
   for (const response of rejected) {
     assert.equal(response.body.type, "insufficient-balance");
@@ -45,9 +49,13 @@ test("concurrent transfer storm cannot overspend or lose exact cents", async (t)
   assert.equal(balance.body.balance.amount, "1.00");
 
   await api.restart();
-  const afterRestart = await api.request("GET", `/v2/accounts/${account.body.id}`, {
-    key: tenant.key,
-  });
+  const afterRestart = await api.request(
+    "GET",
+    `/v2/accounts/${account.body.id}`,
+    {
+      key: tenant.key,
+    },
+  );
   assert.equal(afterRestart.body.balance.amount, "1.00");
 
   const transfers = await api.request("GET", "/v2/transfers?limit=100", {

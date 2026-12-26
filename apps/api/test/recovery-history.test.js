@@ -34,15 +34,14 @@ test("recovery validation accepts the complete immutable banking migration chain
   const path = databaseWithHistory(t, BANKING_SCHEMA_MIGRATIONS);
   const result = validateBankingDatabase(path);
   assert.equal(result.integrity, "ok");
-  assert.equal(
-    result.schema_version,
-    BANKING_SCHEMA_MIGRATIONS.at(-1).version,
-  );
+  assert.equal(result.schema_version, BANKING_SCHEMA_MIGRATIONS.at(-1).version);
   assert.equal(result.schema_name, BANKING_SCHEMA_MIGRATIONS.at(-1).name);
 });
 
 test("recovery validation rejects a migration-history hole even when latest version is current", (t) => {
-  const rows = BANKING_SCHEMA_MIGRATIONS.filter((migration) => migration.version !== 3);
+  const rows = BANKING_SCHEMA_MIGRATIONS.filter(
+    (migration) => migration.version !== 3,
+  );
   const path = databaseWithHistory(t, rows);
   assert.throws(
     () => validateBankingDatabase(path),

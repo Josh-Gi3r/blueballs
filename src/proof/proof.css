@@ -79,7 +79,9 @@
 .proof-live-grid article > span,
 .proof-close span {
   color: #8fa5dc;
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.14em;
 }
 
@@ -206,7 +208,9 @@
 }
 
 .proof-live-grid article b {
-  font: 700 18px "IBM Plex Mono", monospace;
+  font:
+    700 18px "IBM Plex Mono",
+    monospace;
   color: #07144f;
 }
 

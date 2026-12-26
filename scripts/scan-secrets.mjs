@@ -31,12 +31,7 @@ const textExtensions = new Set([
   ".env",
   ".sh",
 ]);
-const specialText = new Set([
-  "Dockerfile",
-  "Makefile",
-  ".npmrc",
-  ".gitignore",
-]);
+const specialText = new Set(["Dockerfile", "Makefile", ".npmrc", ".gitignore"]);
 const allowedEnvNames = new Set([
   ".env.example",
   ".env.sample",
@@ -56,7 +51,9 @@ for (const path of tracked) {
   if (path === "scripts/scan-secrets.mjs") continue;
   const name = basename(path);
   if (/^\.env(?:\.|$)/.test(name) && !allowedEnvNames.has(name)) {
-    problems.push(`${path}: tracked environment file is not an approved template`);
+    problems.push(
+      `${path}: tracked environment file is not an approved template`,
+    );
   }
   if (!textExtensions.has(extname(path)) && !specialText.has(name)) {
     continue;

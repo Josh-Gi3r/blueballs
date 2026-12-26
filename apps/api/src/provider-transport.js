@@ -18,7 +18,9 @@ let configuredEnvironment = null;
 function positiveInteger(value, fallback, { min = 1, max = 60_000 } = {}) {
   const parsed = Number(value ?? fallback);
   if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max) {
-    throw new Error(`Provider timeout must be an integer between ${min} and ${max}ms`);
+    throw new Error(
+      `Provider timeout must be an integer between ${min} and ${max}ms`,
+    );
   }
   return parsed;
 }
@@ -59,7 +61,9 @@ function environmentConfig(env = process.env) {
     );
   }
   if (String(token).length < 16) {
-    throw new Error("BANK_PROVIDER_GATEWAY_TOKEN must contain at least 16 characters");
+    throw new Error(
+      "BANK_PROVIDER_GATEWAY_TOKEN must contain at least 16 characters",
+    );
   }
   return {
     url: validateGatewayUrl(
@@ -67,10 +71,14 @@ function environmentConfig(env = process.env) {
       String(env.BANK_PROVIDER_ALLOW_INSECURE_LOCALHOST || "false") === "true",
     ),
     token: String(token),
-    timeoutMs: positiveInteger(env.BANK_PROVIDER_TIMEOUT_MS, DEFAULT_TIMEOUT_MS, {
-      min: 100,
-      max: 60_000,
-    }),
+    timeoutMs: positiveInteger(
+      env.BANK_PROVIDER_TIMEOUT_MS,
+      DEFAULT_TIMEOUT_MS,
+      {
+        min: 100,
+        max: 60_000,
+      },
+    ),
   };
 }
 
@@ -151,7 +159,9 @@ function normalizeResult(value, fallback = {}) {
   if (
     retryAfter !== undefined &&
     retryAfter !== null &&
-    (!Number.isSafeInteger(retryAfter) || retryAfter < 0 || retryAfter > 86_400_000)
+    (!Number.isSafeInteger(retryAfter) ||
+      retryAfter < 0 ||
+      retryAfter > 86_400_000)
   ) {
     throw new Error(
       "Provider retry_after_ms must be an integer between 0 and 86400000",
@@ -160,7 +170,8 @@ function normalizeResult(value, fallback = {}) {
   return {
     outcome,
     provider_reference:
-      value.provider_reference === undefined || value.provider_reference === null
+      value.provider_reference === undefined ||
+      value.provider_reference === null
         ? null
         : String(value.provider_reference),
     provider_state:
@@ -177,7 +188,9 @@ function normalizeResult(value, fallback = {}) {
         ? null
         : String(value.error_code),
     result:
-      value.result && typeof value.result === "object" && !Array.isArray(value.result)
+      value.result &&
+      typeof value.result === "object" &&
+      !Array.isArray(value.result)
         ? value.result
         : null,
     ...fallback,
@@ -204,7 +217,8 @@ function checked(envelope, result) {
 function responseEvidence(envelope, parsed, response, outcome, errorCode) {
   return checked(envelope, {
     outcome,
-    provider_reference: parsed.provider_reference ?? envelope.provider_reference ?? null,
+    provider_reference:
+      parsed.provider_reference ?? envelope.provider_reference ?? null,
     provider_state: parsed.provider_state ?? null,
     funds_state: parsed.funds_state ?? null,
     retry_after_ms: retryAfterMs(response),

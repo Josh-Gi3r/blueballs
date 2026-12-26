@@ -9,7 +9,11 @@
 import { SCHEMAS as LEGACY_SCHEMAS } from "./contracts.mjs";
 
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
-const string = (description, extra = {}) => ({ type: "string", description, ...extra });
+const string = (description, extra = {}) => ({
+  type: "string",
+  description,
+  ...extra,
+});
 const open = (properties = {}, required = []) => ({
   type: "object",
   additionalProperties: true,
@@ -74,9 +78,18 @@ export const EFFECTIVE_SCHEMAS = {
       decision: { type: ["string", "null"] },
       business: { type: ["object", "null"], additionalProperties: true },
       individual: { type: ["object", "null"], additionalProperties: true },
-      individuals: { type: "array", items: { type: "object", additionalProperties: true } },
-      documents: { type: "array", items: { type: "object", additionalProperties: true } },
-      attestations: { type: "array", items: { type: "object", additionalProperties: true } },
+      individuals: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
+      documents: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
+      attestations: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
     },
     ["type", "status"],
   ),
@@ -117,7 +130,10 @@ export const EFFECTIVE_SCHEMAS = {
   Recipient: resource(
     {
       name: string("Recipient name"),
-      destinations: { type: "array", items: { type: "object", additionalProperties: true } },
+      destinations: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
     },
     ["name", "destinations"],
   ),
@@ -238,8 +254,14 @@ export const EFFECTIVE_SCHEMAS = {
   Policy: resource(
     {
       name: string("Policy name"),
-      rules: { type: "array", items: { type: "object", additionalProperties: true } },
-      attached: { type: "array", items: { type: "object", additionalProperties: true } },
+      rules: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
+      attached: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
     },
     ["name", "rules", "attached"],
   ),
@@ -251,7 +273,10 @@ export const EFFECTIVE_SCHEMAS = {
       amount: money,
       to: string("Destination"),
       status: string("Approval state"),
-      decisions: { type: "array", items: { type: "object", additionalProperties: true } },
+      decisions: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
       required: { type: "integer", minimum: 1 },
     },
     ["status"],
@@ -350,7 +375,10 @@ export const EFFECTIVE_SCHEMAS = {
       object: string("Sandbox run kind"),
       scenario: string("Scenario identifier"),
       status: string("Simulation state"),
-      history: { type: "array", items: { type: "object", additionalProperties: true } },
+      history: {
+        type: "array",
+        items: { type: "object", additionalProperties: true },
+      },
     },
     ["scenario", "status", "history"],
   ),
@@ -373,7 +401,10 @@ export const EFFECTIVE_SCHEMAS = {
       webhook: ref("Identifier"),
       event_id: ref("Identifier"),
       event_type: string("Event type"),
-      status: { type: "string", enum: ["pending", "attempting", "retrying", "succeeded", "failed"] },
+      status: {
+        type: "string",
+        enum: ["pending", "attempting", "retrying", "succeeded", "failed"],
+      },
       attempt_count: { type: "integer", minimum: 0 },
       response_code: { type: ["integer", "null"] },
       attempted_at: { anyOf: [ref("Timestamp"), { type: "null" }] },

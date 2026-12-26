@@ -160,7 +160,9 @@ test("forged, partial and stale actor assertions fail closed before the domain h
   });
   assert.equal(stale.status, 401);
 
-  const listed = await api.request("GET", "/v2/customers", { key: principal.key });
+  const listed = await api.request("GET", "/v2/customers", {
+    key: principal.key,
+  });
   assert.equal(listed.status, 200);
   assert.equal(listed.body.data.length, 0);
 });

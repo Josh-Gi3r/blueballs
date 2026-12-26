@@ -37,10 +37,7 @@ if (
     "FX_NODE_OPERATOR_API_KEY must contain at least 32 characters in production mode",
   );
 }
-if (
-  production &&
-  configuredOperatorApiKey === configuredApiKey
-) {
+if (production && configuredOperatorApiKey === configuredApiKey) {
   throw new Error(
     "FX_NODE_OPERATOR_API_KEY must be distinct from FX_NODE_API_KEY in production mode",
   );

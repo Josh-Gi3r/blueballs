@@ -79,10 +79,7 @@ test("production mode bootstraps explicitly and disables sandbox/reference contr
       `/v2/applications/${application.body.id}/documents`,
       { type: "identity_document", content: "cmVmZXJlbmNl" },
     ],
-    [
-      "GET",
-      `/v2/applications/${application.body.id}/documents/doc_reference`,
-    ],
+    ["GET", `/v2/applications/${application.body.id}/documents/doc_reference`],
     ["POST", "/v2/destinations/dst_reference/verify", { name: "Reference" }],
     ["POST", "/v2/cards/crd_reference/freeze", { reason: "reference" }],
     ["POST", "/v2/cards/crd_reference/unfreeze", {}],

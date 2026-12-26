@@ -22,7 +22,9 @@
 .blueprint-library-head span,
 .blueprint-template-top span {
   color: #727b90;
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.14em;
 }
 
@@ -91,7 +93,8 @@
   height: 10px;
   border-radius: 50%;
   background: var(--template-accent);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--template-accent) 12%, transparent);
+  box-shadow: 0 0 0 5px
+    color-mix(in srgb, var(--template-accent) 12%, transparent);
 }
 
 .blueprint-library-grid h3 {
@@ -122,7 +125,9 @@
   border: 1px solid #dfe3eb;
   padding: 5px 7px;
   color: #5d6577;
-  font: 8px "IBM Plex Mono", monospace;
+  font:
+    8px "IBM Plex Mono",
+    monospace;
 }
 
 .blueprint-template-capabilities {

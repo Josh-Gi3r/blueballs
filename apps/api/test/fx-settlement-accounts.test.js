@@ -41,9 +41,8 @@ async function credit(api, key, account, amount) {
 }
 
 async function balance(api, key, account) {
-  return (
-    await api.request("GET", `/v2/accounts/${account.id}`, { key })
-  ).body.balance.amount;
+  return (await api.request("GET", `/v2/accounts/${account.id}`, { key })).body
+    .balance.amount;
 }
 
 test("firm FX quote debits source currency and credits explicit receive account", async (t) => {

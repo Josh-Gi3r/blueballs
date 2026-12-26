@@ -41,9 +41,9 @@ describe("Blueprint template library", () => {
       expect(template.markets.length).toBeGreaterThan(0);
       expect(template.currencies.length).toBeGreaterThan(0);
       expect(template.capabilities.length).toBeGreaterThan(0);
-      expect(template.capabilities.every((item) => CAPABILITIES.has(item))).toBe(
-        true,
-      );
+      expect(
+        template.capabilities.every((item) => CAPABILITIES.has(item)),
+      ).toBe(true);
       expect(template.rails.every((item) => RAILS.has(item))).toBe(true);
     }
   });

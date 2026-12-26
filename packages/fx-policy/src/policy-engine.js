@@ -64,7 +64,9 @@ function validatePolicyShape(policy) {
   ) {
     throw new TypeError("requiredCredentials must be an object");
   }
-  for (const [type, credentials] of Object.entries(policy.requiredCredentials)) {
+  for (const [type, credentials] of Object.entries(
+    policy.requiredCredentials,
+  )) {
     if (!PARTICIPANT_TYPES.has(type))
       throw new RangeError(`unsupported credential participant type: ${type}`);
     assertStringList(credentials, `requiredCredentials.${type}`);
@@ -86,12 +88,7 @@ function validatePolicyShape(policy) {
   const assets = new Set(policy.allowedAssets);
   for (const corridor of policy.allowedCorridors) {
     const parts = corridor.split("/");
-    if (
-      parts.length !== 2 ||
-      !parts[0] ||
-      !parts[1] ||
-      parts[0] === parts[1]
-    ) {
+    if (parts.length !== 2 || !parts[0] || !parts[1] || parts[0] === parts[1]) {
       throw new RangeError(`invalid allowed corridor: ${corridor}`);
     }
     if (!assets.has(parts[0]) || !assets.has(parts[1])) {

@@ -29,7 +29,9 @@
 .implementation-brief-grid article > span,
 .implementation-brief-foot > span {
   color: #8fa5dc;
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   letter-spacing: 0.14em;
 }
 
@@ -127,7 +129,9 @@
 .implementation-brief-grid li::before {
   content: counter(implementation-step, decimal-leading-zero);
   color: #74a9ff;
-  font: 9px "IBM Plex Mono", monospace;
+  font:
+    9px "IBM Plex Mono",
+    monospace;
   padding-top: 2px;
 }
 
@@ -184,7 +188,9 @@
   background: transparent;
   color: #72a8ff;
   padding: 13px 0 0;
-  font: 700 9px "IBM Plex Mono", monospace;
+  font:
+    700 9px "IBM Plex Mono",
+    monospace;
   cursor: pointer;
 }
 

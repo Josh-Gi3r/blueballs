@@ -29,7 +29,8 @@ export const publicResponse = publicShape;
 export function validateSuccessfulResponse(method, pattern, value) {
   const endpoint = catalogue.get(`${method} ${pattern}`);
   const clean = publicShape(value);
-  if (!endpoint || ADAPTER_REQUIRED_OPERATIONS.has(endpoint.operationId)) return clean;
+  if (!endpoint || ADAPTER_REQUIRED_OPERATIONS.has(endpoint.operationId))
+    return clean;
   const contract = responseContractFor({
     operationId: endpoint.operationId,
     verb: endpoint.verb,

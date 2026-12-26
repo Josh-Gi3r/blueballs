@@ -17,7 +17,9 @@ function accountBalance(path, account, currency) {
   try {
     let balance = 0n;
     for (const row of database
-      .prepare("SELECT amount FROM ledger WHERE account = ? AND currency = ? ORDER BY seq")
+      .prepare(
+        "SELECT amount FROM ledger WHERE account = ? AND currency = ? ORDER BY seq",
+      )
       .all(account, currency)) {
       balance += BigInt(row.amount);
     }

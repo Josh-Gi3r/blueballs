@@ -4,12 +4,15 @@ import test from "node:test";
 import { createApiFixture } from "./helpers/api-process.js";
 
 const BOOTSTRAP_KEY = "bb_provider_encryption_bootstrap_1234567890abcdef";
-const PAYLOAD_KEY = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
+const PAYLOAD_KEY =
+  "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
 
 function providerRows(path) {
   const db = new DatabaseSync(path);
   try {
-    return db.prepare('SELECT id, data FROM "providerOutbox" ORDER BY id').all();
+    return db
+      .prepare('SELECT id, data FROM "providerOutbox" ORDER BY id')
+      .all();
   } finally {
     db.close();
   }
@@ -43,7 +46,11 @@ async function createCard(api, name) {
   assert.equal(account.status, 201);
   return api.request("POST", "/v2/cards", {
     key: BOOTSTRAP_KEY,
-    body: { customer: customer.body.id, account: account.body.id, type: "virtual" },
+    body: {
+      customer: customer.body.id,
+      account: account.body.id,
+      type: "virtual",
+    },
   });
 }
 

@@ -65,8 +65,12 @@ export function childPermissions(parentKey, requested) {
       "permissions must be a non-empty array when provided",
     );
   }
-  const normalized = [...new Set(requested.map((value) => String(value).trim()))].sort();
-  if (normalized.some((permission) => !permission || !validPermission(permission))) {
+  const normalized = [
+    ...new Set(requested.map((value) => String(value).trim())),
+  ].sort();
+  if (
+    normalized.some((permission) => !permission || !validPermission(permission))
+  ) {
     throw new ApiError(
       "validation-error",
       400,

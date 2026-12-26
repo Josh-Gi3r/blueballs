@@ -410,9 +410,9 @@ export function MarketSection({ ctx }: { ctx: FinalFxContext }) {
           title="Let customers and institutions provide FX liquidity."
         >
           Blueballs combines private customer and business orders with issuer
-          inventory, professional quotes, treasury and principal capacity. Orders
-          can fill partially, and deployment signature-verifier adapters connect
-          institution-approved maker identity directly to the market.
+          inventory, professional quotes, treasury and principal capacity.
+          Orders can fill partially, and deployment signature-verifier adapters
+          connect institution-approved maker identity directly to the market.
         </SectionHead>
         <div className="market-stage fade-up">
           <svg
