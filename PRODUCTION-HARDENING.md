@@ -39,7 +39,7 @@ Blueballs implements and tests the following controls:
 
 The banking surface is generated and tested as one contract system:
 
-- 181 catalogued operations;
+- 182 catalogued operations;
 - route/access ownership reconciliation;
 - request-body and query validation;
 - successful response validation against the same source contracts used for OpenAPI;
@@ -196,7 +196,7 @@ The full profile executes the complete repository gate and additional security, 
 The release profile is designed to prove the following invariants for the exact candidate checkout:
 
 ```text
-181 banking operations classified and contract-tested
+182 banking operations classified and contract-tested
 success-capable operations exercised with schema-valid responses
 adapter-backed operations retain explicit provider/finality contracts
 zero observed cross-tenant data exposure in the isolation suite

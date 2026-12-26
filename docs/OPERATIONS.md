@@ -6,7 +6,7 @@ Blueballs exposes explicit runtime health, readiness, reconciliation, recovery, 
 
 ## Runtime endpoints
 
-The banking runtime exposes infrastructure endpoints outside the 181-operation product catalogue:
+The banking runtime exposes infrastructure endpoints outside the 182-operation product catalogue:
 
 - `GET /v2/_health` — liveness, runtime mode, source commit and schema identity;
 - `GET /v2/_ready` — dependency readiness;
@@ -188,7 +188,7 @@ pnpm verify:release
 The release profile covers:
 
 - build/types/contracts;
-- 181-operation banking lifecycle proof;
+- 182-operation banking lifecycle proof;
 - tenant isolation and exact-money invariants;
 - provider/webhook finality and reconciliation;
 - Cloudflare runtime/eviction;

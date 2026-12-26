@@ -185,6 +185,98 @@ export const PRODUCTION_SCHEMAS = {
     ["id", "statement", "agreed", "agreed_at"],
   ),
 
+  FxNettingPlan: open(
+    {
+      object: { type: "string", const: "fx.netting_plan" },
+      reporting_currency: ref("CurrencyCode"),
+      total: ref("DecimalAmount"),
+      dealer_volume: ref("DecimalAmount"),
+      dealer_volume_pair_netting: ref("DecimalAmount"),
+      dealer_cost: ref("DecimalAmount"),
+      dealer_cost_alone: ref("DecimalAmount"),
+      positions: {
+        type: "array",
+        items: open(
+          { currency: ref("CurrencyCode"), net: ref("DecimalAmount") },
+          ["currency", "net"],
+        ),
+      },
+      trades: {
+        type: "array",
+        items: open(
+          {
+            sell: ref("CurrencyCode"),
+            buy: ref("CurrencyCode"),
+            value: ref("DecimalAmount"),
+          },
+          ["sell", "buy", "value"],
+        ),
+      },
+      loops: {
+        type: "array",
+        items: open(
+          {
+            currencies: { type: "array", items: ref("CurrencyCode") },
+            value: ref("DecimalAmount"),
+          },
+          ["currencies", "value"],
+        ),
+      },
+      payments: {
+        type: "array",
+        items: open(
+          {
+            id: { type: "string" },
+            from: ref("CurrencyCode"),
+            to: ref("CurrencyCode"),
+            amount: ref("DecimalAmount"),
+            value: ref("DecimalAmount"),
+            receives: ref("DecimalAmount"),
+            fee: ref("DecimalAmount"),
+            fee_alone: ref("DecimalAmount"),
+          },
+          [
+            "id",
+            "from",
+            "to",
+            "amount",
+            "value",
+            "receives",
+            "fee",
+            "fee_alone",
+          ],
+        ),
+      },
+      currencies: {
+        type: "array",
+        items: open(
+          {
+            currency: ref("CurrencyCode"),
+            usd_per_unit: ref("DecimalAmount"),
+            rate_source: { type: "string", enum: ["request", "reference"] },
+            dealer_cost_bps: { type: "number", minimum: 0 },
+          },
+          ["currency", "usd_per_unit", "rate_source", "dealer_cost_bps"],
+        ),
+      },
+      note: { type: "string" },
+    },
+    [
+      "object",
+      "reporting_currency",
+      "total",
+      "dealer_volume",
+      "dealer_volume_pair_netting",
+      "dealer_cost",
+      "dealer_cost_alone",
+      "positions",
+      "trades",
+      "loops",
+      "payments",
+      "currencies",
+    ],
+  ),
+
   ApprovalChain: open(
     {
       id: ref("Identifier"),

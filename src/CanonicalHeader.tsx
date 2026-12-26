@@ -19,6 +19,7 @@ export const FULL_PUBLIC_HEADER_PATHS = new Set([
   "/home",
   "/products",
   "/fx",
+  "/fx/check",
   "/developers",
   "/cards",
   "/ecosystem",

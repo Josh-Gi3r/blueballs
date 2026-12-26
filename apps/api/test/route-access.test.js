@@ -4,9 +4,9 @@ import test from "node:test";
 import { FAMILIES } from "../../../src/endpoints.ts";
 import { createApiFixture } from "./helpers/api-process.js";
 
-test("all 181 catalogue operations have an explicit access class", async () => {
+test("all 182 catalogue operations have an explicit access class", async () => {
   const rows = FAMILIES.flatMap((family) => family.endpoints);
-  assert.equal(rows.length, 181);
+  assert.equal(rows.length, 182);
   const allowed = new Set(["PUBLIC", "TENANT", "OPERATOR", "GLOBAL_READ"]);
   for (const { verb: method, path, access } of rows) {
     assert.ok(

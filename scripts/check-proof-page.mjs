@@ -13,12 +13,12 @@ const packageManifest = read("../package.json");
 
 assert.match(
   verify,
-  /ops === 181/,
-  "the banking verification gate must still require 181 OpenAPI operations",
+  /ops === 182/,
+  "the banking verification gate must still require 182 OpenAPI operations",
 );
 assert.match(
   proof,
-  /all 181 operations/i,
+  /all 182 operations/i,
   "the public Proof copy must stay aligned with the banking operation gate",
 );
 assert.match(

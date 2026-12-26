@@ -140,6 +140,49 @@ export const REQUEST_BODIES = {
     ),
   },
 
+  postFxNetting: {
+    required: true,
+    schema: obj(
+      {
+        payments: {
+          ...array(
+            obj(
+              {
+                id: string(
+                  "Your reference; the position in the list if omitted",
+                  {
+                    minLength: 1,
+                    maxLength: 200,
+                  },
+                ),
+                from: ref("CurrencyCode"),
+                to: ref("CurrencyCode"),
+                amount: ref("DecimalAmount"),
+              },
+              ["from", "to", "amount"],
+            ),
+            "Up to 1,000 payments to settle together",
+          ),
+          minItems: 1,
+          maxItems: 1000,
+        },
+        rates: {
+          type: "object",
+          additionalProperties: { type: "string" },
+          description:
+            "Value of one unit in USD, by currency code. Sandbox reference rates cover USD, EUR, GBP, SGD and MYR.",
+        },
+        dealer_cost_bps: {
+          type: "object",
+          additionalProperties: { type: "number", minimum: 0, maximum: 1000 },
+          description:
+            "What a dealer charges to trade each currency against USD, in basis points. 10 if omitted, 0 for USD.",
+        },
+      },
+      ["payments"],
+    ),
+  },
+
   putFxAppetite: {
     required: true,
     schema: obj(

@@ -127,7 +127,20 @@ network, and the network is everyone.
 Liquidity covers the **net** imbalance, not the gross. This is the difference between needing
 a balance sheet and needing a clearing house.
 
-**Implemented:** `POST /v2/fx/net`. Note it only shows a saving when flow genuinely offsets —
+**Netting across every currency at once:** `POST /v2/fx/netting` and `planNetting` in
+`packages/fx-liquidity`. Payments are pooled, each currency is reduced to one position, and only
+the positions are traded: at most one trade fewer than the number of currencies. EUR → SGD,
+SGD → PHP and PHP → EUR of equal value need no dealer, although no two of them match.
+
+Each payment pays `value × (side(from) − side(to))`, where `side(c)` is the dealer cost of `c`,
+positive when the pool holds too much of it, negative when it holds too little and zero when it is
+level. Fees therefore add up to the dealer cost exactly, no payment pays more than it would alone,
+and order or splitting changes nothing. The suite checks all of this on 3,000 random pools.
+
+Payments in a pool settle together, so an operator decides how long a pool stays open, only admits
+funded payments, and carries rate movement until the leftover is traded.
+
+**Netting settled fills by pair:** `POST /v2/fx/net`. Note it only shows a saving when flow genuinely offsets —
 a same-direction batch nets to zero saving, and the number should be read that way.
 
 ---

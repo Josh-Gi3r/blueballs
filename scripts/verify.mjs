@@ -248,7 +248,7 @@ step("Machine-readable contracts");
   const requestBodies = (bank.match(/^      requestBody:/gm) || []).length;
   record(
     "banking OpenAPI describes the catalogue",
-    ops === 181,
+    ops === 182,
     `${ops} operations, ${requestBodies} typed request bodies`,
   );
 

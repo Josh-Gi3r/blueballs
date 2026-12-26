@@ -1,0 +1,413 @@
+.fxc-page {
+  min-height: 100vh;
+  background: #e8eaef;
+  color: #07144f;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  font-family: Archivo, system-ui, sans-serif;
+}
+.fxc-page > section {
+  width: min(1200px, 100%);
+  min-width: 0;
+}
+.fxc-page h1,
+.fxc-page h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.fxc-page h2 {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.fxc-page p {
+  margin: 0;
+  max-width: 68ch;
+  color: #4a5470;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.fxc-page small {
+  display: block;
+  margin-top: 3px;
+  color: #5b6376;
+  font-size: 13px;
+  font-weight: 400;
+}
+.fxc-page :is(button, a, input, textarea):focus-visible {
+  outline: 3px solid #0868ff;
+  outline-offset: 2px;
+}
+
+.fxc-hero {
+  border-radius: 20px;
+  background: #07144f;
+  padding: clamp(28px, 5vw, 56px);
+}
+.fxc-page .fxc-hero h1 {
+  color: #fff;
+  max-width: 16ch;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1;
+}
+.fxc-page .fxc-hero p {
+  margin-top: 18px;
+  color: #c3cbdf;
+  font-size: 17px;
+}
+
+.fxc-work {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.fxc-input,
+.fxc-result,
+.fxc-panel,
+.fxc-numbers {
+  border: 1px solid #d7dbe4;
+  border-radius: 18px;
+  background: #fff;
+  padding: clamp(20px, 3vw, 30px);
+  min-width: 0;
+}
+.fxc-input {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.fxc-input label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fxc-input textarea,
+.fxc-input input {
+  border: 1px solid #aab2c4;
+  border-radius: 10px;
+  background: #fafbfd;
+  color: #07144f;
+  font:
+    16px/1.6 "IBM Plex Mono",
+    monospace;
+}
+.fxc-input textarea {
+  width: 100%;
+  min-height: 292px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  resize: vertical;
+  font-size: 14px;
+  white-space: pre;
+}
+.fxc-cost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fxc-input input {
+  width: 84px;
+  padding: 9px 12px;
+  text-align: right;
+}
+.fxc-input input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+.fxc-page .fxc-problem {
+  color: #9a2d1f;
+}
+.fxc-page .fxc-private {
+  font-size: 14px;
+}
+.fxc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fxc-actions :is(button, a),
+.fxc-more,
+.fxc-toggle button {
+  border: 1px solid #aab2c4;
+  border-radius: 10px;
+  background: #fff;
+  color: #07144f;
+  padding: 11px 16px;
+  font: 600 14px/1.2 inherit;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fxc-actions :is(button, a):hover,
+.fxc-more:hover {
+  background: #f0f2f7;
+}
+
+.fxc-result {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+}
+.fxc-toggle {
+  display: flex;
+}
+.fxc-toggle button:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.fxc-toggle button:last-child {
+  border-radius: 0 10px 10px 0;
+  border-left: 0;
+}
+.fxc-toggle button[aria-pressed="true"] {
+  background: #07144f;
+  border-color: #07144f;
+  color: #fff;
+}
+.fxc-page .fxc-empty {
+  align-self: center;
+  padding: 90px 0;
+}
+.fxc-ring {
+  margin: 0;
+  width: 100%;
+  max-width: 540px;
+}
+.fxc-ring svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fxc-ring figcaption {
+  min-height: 44px;
+  color: #4a5470;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.fxc-flow {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+.fxc-flow.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fxc-line,
+.fxc-hit {
+  fill: none;
+}
+.fxc-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1.1s ease;
+}
+.fxc-flow.is-shown .fxc-line {
+  stroke-dashoffset: 0;
+}
+.fxc-flow-payment .fxc-line {
+  stroke: #0868ff;
+  stroke-opacity: 0.55;
+}
+.fxc-flow-payment:hover .fxc-line {
+  stroke-opacity: 1;
+}
+.fxc-flow-trade .fxc-line {
+  stroke: #07144f;
+}
+.fxc-head-payment path {
+  fill: #0868ff;
+}
+.fxc-head-trade path {
+  fill: #07144f;
+}
+.fxc-hit {
+  stroke: transparent;
+  stroke-width: 26;
+}
+.fxc-node circle {
+  fill: #fff;
+  stroke: #aab2c4;
+  stroke-width: 2;
+  transition:
+    fill 0.6s ease,
+    stroke 0.6s ease;
+}
+.fxc-node text {
+  fill: #07144f;
+  font:
+    600 17px Archivo,
+    system-ui,
+    sans-serif;
+  text-anchor: middle;
+  transition: fill 0.6s ease;
+}
+.fxc-node.is-open circle {
+  fill: #07144f;
+  stroke: #07144f;
+}
+.fxc-node.is-open text {
+  fill: #fff;
+}
+
+.fxc-numbers {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 28px;
+  box-sizing: border-box;
+}
+.fxc-numbers b {
+  display: block;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.fxc-numbers .fxc-lead b {
+  font-size: 68px;
+}
+.fxc-numbers span {
+  display: block;
+  margin-top: 8px;
+  max-width: 34ch;
+  color: #4a5470;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.fxc-numbers > div {
+  align-self: end;
+}
+
+.fxc-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  box-sizing: border-box;
+}
+.fxc-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fxc-table {
+  overflow-x: auto;
+}
+.fxc-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.fxc-table :is(th, td) {
+  border-bottom: 1px solid #e3e6ee;
+  padding: 11px 12px;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.fxc-table :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.fxc-table :is(th, td):last-child {
+  padding-right: 0;
+}
+.fxc-table thead th {
+  color: #5b6376;
+  font-size: 13px;
+}
+.fxc-table tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 700;
+}
+.fxc-more {
+  justify-self: start;
+}
+.fxc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fxc-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e3e6ee;
+  padding: 11px 0;
+  font-size: 15px;
+  line-height: 18px;
+}
+.fxc-list li:last-child {
+  border-bottom: 0;
+}
+.fxc-guarantees {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #4a5470;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.fxc-guarantees b {
+  display: block;
+  color: #07144f;
+}
+
+.fxc-api {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  border-radius: 18px;
+  background: #07144f;
+  padding: clamp(22px, 4vw, 40px);
+  box-sizing: border-box;
+}
+.fxc-page .fxc-api h2 {
+  color: #fff;
+  font-size: 32px;
+}
+.fxc-page .fxc-api p {
+  margin: 12px 0 20px;
+  color: #c3cbdf;
+}
+.fxc-api pre {
+  margin: 0;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #0d1d5b;
+  color: #dfe5f5;
+  padding: 18px;
+  font:
+    13px/1.65 "IBM Plex Mono",
+    monospace;
+}
+
+@media (max-width: 860px) {
+  .fxc-work,
+  .fxc-split,
+  .fxc-numbers,
+  .fxc-guarantees,
+  .fxc-api {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fxc-result {
+    order: -1;
+  }
+}
+@media (max-width: 620px) {
+  .fxc-table :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fxc-page *,
+  .fxc-line {
+    transition: none;
+  }
+}

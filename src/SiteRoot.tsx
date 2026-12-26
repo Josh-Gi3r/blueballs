@@ -8,6 +8,7 @@ import BlueprintPage from "./blueprint/BlueprintPage";
 import ProofPage from "./proof/ProofPage";
 import { usePath } from "./router";
 import SandboxPage from "./sandbox/SandboxPage";
+import FxCheckPage from "./fx-check/FxCheckPage";
 
 const CityLanding = lazy(() => import("./city/CityLanding"));
 
@@ -399,6 +400,7 @@ export default function SiteRoot() {
     return <DirectoryShell page="cards" navigate={navigate} />;
   if (path === "/blueprint") return <BlueprintPage onNavigate={navigate} />;
   if (path === "/proof") return <ProofPage onNavigate={navigate} />;
+  if (path === "/fx/check") return <FxCheckPage onNavigate={navigate} />;
   if (path === "/sandbox") return <SandboxPage />;
   if (path === "/contact") return <ContactPage onNavigate={navigate} />;
   return <App />;

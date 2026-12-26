@@ -9,7 +9,7 @@ Blueballs is a monorepo for building and operating modern financial institutions
 | Layer | Source | Responsibility |
 | --- | --- | --- |
 | Product operating layer | `src/`, `workers/site/` | Product interfaces, Sandbox Builder, architecture labs, API catalogue and provider directory |
-| Banking core | `apps/api/`, `workers/api/` | Tenant resources, exact ledger, provider orchestration, events, webhooks, audit and 181-operation contract |
+| Banking core | `apps/api/`, `workers/api/` | Tenant resources, exact ledger, provider orchestration, events, webhooks, audit and 182-operation contract |
 | Canonical FX runtime | `apps/fx-node/`, `workers/fx/` | Policy, pricing, routing, reservation, execution and settlement lifecycle |
 | FX domain packages | `packages/fx-*` | Policy, pricing, liquidity, market, fiat, monetary, SDK, simulator and contracts |
 | Public contracts | `spec/`, generated OpenAPI | Behaviour, invariants, ownership and extension rules |

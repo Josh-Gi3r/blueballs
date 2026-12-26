@@ -218,6 +218,14 @@ export function sampleBody(method: string, path: string): unknown | undefined {
       url: "https://example.com/hook",
       events: ["transfer.status_changed"],
     };
+  if (path === "/v2/fx/netting")
+    return {
+      payments: [
+        { from: "EUR", to: "SGD", amount: "1000.00" },
+        { from: "SGD", to: "GBP", amount: "1400.00" },
+        { from: "GBP", to: "EUR", amount: "800.00" },
+      ],
+    };
   if (path === "/v2/qr/generate")
     return {
       merchant: { name: "Coffee Corner", city: "Singapore", country: "SG" },

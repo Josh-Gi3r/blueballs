@@ -37,6 +37,7 @@ const KNOWN_PAGES = new Set([
   "/home",
   "/products",
   "/fx",
+  "/fx/check",
   "/cards",
   "/ecosystem",
   "/blueprint",

@@ -1,6 +1,6 @@
 /** Internal production operations surface.
  *
- * Liveness/readiness are intentionally outside the 181-operation product
+ * Liveness/readiness are intentionally outside the 182-operation product
  * catalogue. Detailed metrics require the operator credential and expose only
  * aggregate operational state, never customer names, secrets or provider
  * payloads.

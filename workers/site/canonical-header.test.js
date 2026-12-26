@@ -43,6 +43,7 @@ test("full product shells use the canonical header while contextual products kee
     "/home",
     "/products",
     "/fx",
+    "/fx/check",
     "/developers",
     "/cards",
     "/ecosystem",

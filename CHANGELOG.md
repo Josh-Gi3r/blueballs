@@ -6,7 +6,12 @@ Tagged releases follow semantic versioning.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Institution-owned FX
+
+- **Multi-currency netting** settles payments against one another across any number of currencies and leaves only each currency's remainder for a dealer.
+- **Balance pricing** pays the payments that shrink the remainder. Fees equal the dealer cost exactly and no payment pays more than it would alone.
+- **`POST /v2/fx/netting`** returns the full plan with no key and no stored state.
+- **The netting calculator at `/fx/check`** runs the same engine in the browser on pasted payments.
 
 ## [0.2.0] - 2026-09-13
 

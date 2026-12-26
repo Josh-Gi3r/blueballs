@@ -67,7 +67,7 @@ const unknownCreated = [...CREATED_OPERATIONS]
   .sort();
 
 // Infrastructure/operations endpoints are deliberately separate from the
-// 181-operation product API contract. They have their own security and runbook
+// 182-operation product API contract. They have their own security and runbook
 // contract and must never be mistaken for customer-facing banking resources.
 const INTERNAL = new Set([
   "GET /v2",
@@ -118,9 +118,9 @@ if (
       `  OpenAPI declares an unknown created operation: ${operation}`,
     );
 }
-if (catalogueRows.length !== 181)
+if (catalogueRows.length !== 182)
   console.log(
-    `\nEXPECTED 181 ACCESS-CLASSIFIED OPERATIONS, FOUND ${catalogueRows.length}`,
+    `\nEXPECTED 182 ACCESS-CLASSIFIED OPERATIONS, FOUND ${catalogueRows.length}`,
   );
 if (
   !undocumented.length &&
@@ -129,7 +129,7 @@ if (
   !undocumentedCreated.length &&
   !missingCreated.length &&
   !unknownCreated.length &&
-  catalogueRows.length === 181
+  catalogueRows.length === 182
 ) {
   console.log(
     "\ncatalogue matches the router, including access classes and success statuses",
@@ -142,7 +142,7 @@ process.exit(
     undocumentedCreated.length ||
     missingCreated.length ||
     unknownCreated.length ||
-    catalogueRows.length !== 181
+    catalogueRows.length !== 182
     ? 1
     : 0,
 );

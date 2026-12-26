@@ -34,7 +34,7 @@ Most financial products are assembled around black boxes: a banking platform own
 
 **Blueballs flips that model.**
 
-Blueballs is an MIT-licensed, self-hostable financial operating system that puts the core architecture back in the hands of the institution building the product. One repository combines a **181-operation banking API**, exact double-entry accounting, provider orchestration, card and payment primitives, institution-owned stablecoin FX, programmable settlement, product-building interfaces and deterministic release tooling.
+Blueballs is an MIT-licensed, self-hostable financial operating system that puts the core architecture back in the hands of the institution building the product. One repository combines a **182-operation banking API**, exact double-entry accounting, provider orchestration, card and payment primitives, institution-owned stablecoin FX, programmable settlement, product-building interfaces and deterministic release tooling.
 
 Clone it. Inspect it. Fork it. Connect the providers you want. Shape the products your market needs. Keep the financial logic, infrastructure choices and customer experience under your control.
 
@@ -44,7 +44,7 @@ Clone it. Inspect it. Fork it. Connect the providers you want. Shape the product
 
 | Surface | What Blueballs gives you |
 | --- | --- |
-| **Banking** | 181 operations across customers, onboarding, accounts, receiving details, transfers, cards, wallets, business banking, approvals, custody, webhooks and platform controls |
+| **Banking** | 182 operations across customers, onboarding, accounts, receiving details, transfers, cards, wallets, business banking, approvals, custody, webhooks and platform controls |
 | **Ledger** | Exact double-entry accounting with balances derived from postings, atomic command boundaries and overdraft protection at the posting layer |
 | **Providers** | A provider-neutral orchestration layer with durable jobs, idempotency, retries, encrypted payloads, explicit finality and reconciliation |
 | **FX** | Policy-aware pricing, private and institutional liquidity, route construction, reservations, treasury/principal capacity, fiat evidence and execution adapters |
@@ -93,6 +93,12 @@ It can combine:
 - optional atomic token settlement.
 
 Liquidity becomes eligible **after policy**. Routes compete on exact economics. A quote becomes firm **after capacity is reserved**. Submission, provider acceptance and settlement finality stay distinct until evidence closes the trade.
+
+### Settle payments against each other first
+
+A euro to Singapore dollar payment, a Singapore dollar to peso payment and a peso to euro payment can settle one another with no dealer. Blueballs finds these loops across every currency at once and trades only the leftover. Payments that shrink the leftover are paid for it, fees add up to the dealer's cost exactly, and no payment pays more than it would alone.
+
+[Try it with your own payments](https://blueballs.tech/fx/check) · [Read the engine](packages/fx-liquidity/src/netting.js) · [Read the proof](packages/fx-liquidity/test/netting.test.js)
 
 Production deployments plug in their own market, liquidity, banking and execution relationships through the adapter-driven production FX runtime while Blueballs retains the canonical policy, routing and lifecycle contract.
 

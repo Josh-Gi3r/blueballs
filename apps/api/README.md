@@ -2,7 +2,7 @@
 
 `apps/api` is the Blueballs banking runtime for customers, accounts, transfers, identity, cards, custody, approvals, provider orchestration, ledger, events, audit and institution operations. The same domain contracts run on Node/SQLite and Cloudflare Durable Object storage.
 
-The API exposes 181 catalogued banking operations with exact-money accounting, tenant isolation, durable provider state and executable OpenAPI contracts.
+The API exposes 182 catalogued banking operations with exact-money accounting, tenant isolation, durable provider state and executable OpenAPI contracts.
 
 ## Run it
 

@@ -16,7 +16,7 @@ export const STANDARD_PROOF: ProofItem[] = [
   {
     title: "Banking API catalogue and runtime",
     detail:
-      "The release gate runs the banking API suite, checks router/catalogue alignment and requires the banking OpenAPI contract to describe all 181 operations.",
+      "The release gate runs the banking API suite, checks router/catalogue alignment and requires the banking OpenAPI contract to describe all 182 operations.",
     source: `${REPO}/scripts/verify.mjs`,
   },
   {

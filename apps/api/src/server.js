@@ -979,6 +979,7 @@ const FAMILY_MODULES = [
   ["cards.js", () => import("./routes/cards.js")],
   ["fx-lp.js", () => import("./routes/fx-lp.js")],
   ["fx-swap.js", () => import("./routes/fx-swap.js")],
+  ["fx-netting.js", () => import("./routes/fx-netting.js")],
   ["fx.js", () => import("./routes/fx.js")],
   ["identity.js", () => import("./routes/identity.js")],
   ["payments.js", () => import("./routes/payments.js")],

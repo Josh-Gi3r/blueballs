@@ -15,11 +15,11 @@ function concretePath(path) {
 
 const edgeSource = readFileSync(new URL("./index.js", import.meta.url), "utf8");
 
-test("all 181 catalogued /v2 operations have one production edge runtime owner", () => {
+test("all 182 catalogued /v2 operations have one production edge runtime owner", () => {
   const endpoints = FAMILIES.flatMap((family) => family.endpoints);
   assert.equal(
     endpoints.length,
-    181,
+    182,
     "edge proof must track the complete catalogue",
   );
 
@@ -36,7 +36,7 @@ test("all 181 catalogued /v2 operations have one production edge runtime owner",
     seen.add(`${endpoint.verb} ${endpoint.path}`);
   }
 
-  assert.equal(seen.size, 181);
+  assert.equal(seen.size, 182);
   assert.ok(runtimeCounts.banking > 0);
   assert.ok(runtimeCounts.fx > 0);
 });

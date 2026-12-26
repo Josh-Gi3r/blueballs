@@ -86,7 +86,7 @@ post balanced ledger legs.
 
 The Builder Agent runs Google Gemma 4 26B through the Cloudflare Workers AI
 binding, with GLM 4.7 Flash as its fallback. Its system context is generated from both repository OpenAPI contracts:
-all 181 banking operations and the canonical FX node surface. Each sandbox key
+all 182 banking operations and the canonical FX node surface. Each sandbox key
 gets a persistent Agents SDK conversation backed by its own Durable Object.
 Model output is normalized to the builder's supported markets, currencies,
 capabilities and rails before it can update the form. The browser receives no

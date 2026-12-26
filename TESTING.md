@@ -27,7 +27,7 @@ This gate covers:
 - build and TypeScript compilation;
 - syntax, ESLint and formatting;
 - complete banking API test suite;
-- all 181 public banking operations for route/access/lifecycle coverage;
+- all 182 public banking operations for route/access/lifecycle coverage;
 - schema-valid success evidence for success-capable operations;
 - exact-money, idempotency, double-entry rollback and concurrent-spend invariants;
 - tenant isolation and resource lifecycle boundaries;

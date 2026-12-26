@@ -13,6 +13,7 @@ export const SOCIAL_CARD_PATHS = Object.freeze({
   "/home": "/social/home.png",
   "/products": "/social/home.png",
   "/fx": "/social/fx.png",
+  "/fx/check": "/social/fx.png",
   "/cards": "/social/cards.png",
   "/ecosystem": "/social/providers.png",
   "/blueprint": "/social/blueprints.png",

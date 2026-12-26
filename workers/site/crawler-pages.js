@@ -85,7 +85,7 @@ const BLUEPRINTS = [
 ];
 const STANDARD_PROOF = [
   "Build, TypeScript, syntax, lint and formatting",
-  "Banking API runtime and the 181-operation OpenAPI contract",
+  "Banking API runtime and the 182-operation OpenAPI contract",
   "Machine-readable request, response and generated-client contract sync",
   "Nine FX package suites and SDK package-boundary checks",
   "Foundry format, build, fuzz and invariant tests",
@@ -127,7 +127,13 @@ const PAGES = {
     title: "Build and operate your own FX market — Blueballs",
     description:
       "Open-source FX control plane for policy, pricing, liquidity, treasury, routing, reservations, execution and settlement.",
-    body: `<h1>Build and operate your own FX market.</h1><p>Blueballs treats stablecoin FX as an institution-owned market and control plane. Combine private orders, issuer inventory, professional makers, treasury or principal capacity and external venues behind one policy and lifecycle model.</p><h2>Included components</h2>${list(["Canonical FX node and JavaScript SDK", "Participant and corridor policy", "Exact market and principal pricing", "Multi-source liquidity routing", "Capacity reservation", "Fiat settlement evidence", "Atomic token settlement contracts", "Failure and reconciliation simulation"])}<p>The interactive architecture lab uses deterministic reference data so its behaviour is reproducible from source. Production deployments connect market, liquidity, fiat and execution infrastructure through the FX runtime adapter.</p><p><a href="/proof">Inspect the release and deployment proof</a>, <a href="/contact">build an FX implementation</a> or <a href="https://github.com/Josh-Gi3r/blueballs">inspect the source</a>.</p>`,
+    body: `<h1>Build and operate your own FX market.</h1><p>Blueballs treats stablecoin FX as an institution-owned market and control plane. Combine private orders, issuer inventory, professional makers, treasury or principal capacity and external venues behind one policy and lifecycle model.</p><h2>Included components</h2>${list(["Canonical FX node and JavaScript SDK", "Participant and corridor policy", "Exact market and principal pricing", "Multi-source liquidity routing", "Capacity reservation", "Fiat settlement evidence", "Atomic token settlement contracts", "Failure and reconciliation simulation"])}<p>The interactive architecture lab uses deterministic reference data so its behaviour is reproducible from source. Production deployments connect market, liquidity, fiat and execution infrastructure through the FX runtime adapter.</p><p><a href="/fx/check">Check which of your payments cancel out</a>, <a href="/proof">inspect the release and deployment proof</a>, <a href="/contact">build an FX implementation</a> or <a href="https://github.com/Josh-Gi3r/blueballs">inspect the source</a>.</p>`,
+  },
+  "/fx/check": {
+    title: "FX netting calculator: see which payments cancel out — Blueballs",
+    description:
+      "Paste payments in up to 30 currencies and see which settle one another, what is left for a dealer and what each payment pays. Free, open source, runs in your browser.",
+    body: `<h1>See which FX payments cancel out.</h1><p>Payments in different currencies can settle one another, even when no two of them match. A euro to Singapore dollar payment, a Singapore dollar to peso payment and a peso to euro payment of equal value need no dealer at all. Only the leftover does.</p><h2>What the calculator shows</h2>${list(["The share of value that still needs a dealer, compared with cancelling matching pairs only", "The loops of payments that settle one another", "The trades left for a dealer, always fewer than the number of currencies", "What each payment pays in the pool and alone"])}<h2>How each payment is priced</h2><p>A payment that adds to the leftover pays for it. A payment that shrinks the leftover is paid. Fees add up to the dealer's cost exactly, no payment is charged more than it would pay alone, and order or splitting makes no difference. The test suite checks this on 3,000 random sets of payments.</p><h2>Use it from code</h2><p>Send payments to <code>POST /v2/fx/netting</code>. No key is needed, nothing is stored and no money moves. <a href="/openapi.yaml">Read the API contract</a>, <a href="https://github.com/Josh-Gi3r/blueballs/blob/main/packages/fx-liquidity/src/netting.js">read the engine</a> or <a href="/fx">see the full FX stack</a>.</p>`,
   },
   "/cards": {
     title: "The stablecoin card market, mapped — Blueballs",

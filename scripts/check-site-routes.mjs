@@ -228,10 +228,12 @@ assert.match(
   crawlerDocument("/proof"),
   /Financial infrastructure should show its work/i,
 );
-assert.match(crawlerDocument("/proof"), /181-operation/i);
+assert.match(crawlerDocument("/proof"), /182-operation/i);
 assert.match(crawlerDocument("/proof"), /BLUEBALLS_GIT_SHA/);
 assert.match(sitemapXml(), /<loc>https:\/\/blueballs\.tech\/proof<\/loc>/);
 assert.match(sitemapXml(), /<loc>https:\/\/blueballs\.tech\/contact<\/loc>/);
+assert.match(crawlerDocument("/fx/check"), /POST \/v2\/fx\/netting/);
+assert.match(sitemapXml(), /<loc>https:\/\/blueballs\.tech\/fx\/check<\/loc>/);
 assert.equal(
   canonicalRedirectUrl("http://blueballs.tech/sandbox", "blueballs.tech", true),
   null,

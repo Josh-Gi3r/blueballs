@@ -522,6 +522,12 @@ export const FAMILIES: Family[] = [
         access: "OPERATOR",
       },
       {
+        verb: "POST",
+        path: "/v2/fx/netting",
+        does: "Plan what a set of payments settles between themselves, and what each one pays",
+        access: "PUBLIC",
+      },
+      {
         verb: "GET",
         path: "/v2/fx/batches",
         does: "Netting runs",

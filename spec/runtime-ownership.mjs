@@ -6,7 +6,7 @@
  * banking runtime unless explicitly handled by the Site Worker.
  *
  * Keep the public/private distinction machine-readable: public FX prefixes must
- * be represented in the 181-operation catalogue, while private prefixes are
+ * be represented in the 182-operation catalogue, while private prefixes are
  * routed to the FX node without being advertised as builder-facing operations.
  */
 export const FX_NODE_PATH_PREFIXES = Object.freeze([

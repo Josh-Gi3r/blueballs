@@ -16,10 +16,10 @@ function label(operation) {
   return `${operation.verb} ${operation.path} [${operation.access}]`;
 }
 
-test("all 181 catalogued banking operations are reachable and respect their runtime access boundary", async (t) => {
+test("all 182 catalogued banking operations are reachable and respect their runtime access boundary", async (t) => {
   assert.equal(
     operations.length,
-    181,
+    182,
     "the production catalogue must stay at the declared count until intentionally versioned",
   );
 

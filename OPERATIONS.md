@@ -174,7 +174,7 @@ pnpm install --frozen-lockfile
 pnpm verify:release
 ```
 
-The full profile covers build/contracts, 181-operation banking lifecycle proof, Cloudflare runtime/eviction, FX packages and production adapter contract, Foundry fuzz/invariants, tracked-secret/dependency checks, CycloneDX inventory, restart/chaos, disposable load proof, Compose and reference-container vulnerability scanning.
+The full profile covers build/contracts, 182-operation banking lifecycle proof, Cloudflare runtime/eviction, FX packages and production adapter contract, Foundry fuzz/invariants, tracked-secret/dependency checks, CycloneDX inventory, restart/chaos, disposable load proof, Compose and reference-container vulnerability scanning.
 
 Release evidence includes:
 

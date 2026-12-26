@@ -15,7 +15,7 @@ that works in sandbox/reference mode and is rejected **before its domain handler
 when `BANK_API_MODE=production`.
 
 `node scripts/check-operation-modes.mjs` fails if that list contains an operation
-that is not in the 181-operation catalogue. `apps/api/test/production-mode.test.js`
+that is not in the 182-operation catalogue. `apps/api/test/production-mode.test.js`
 proves representative reference families fail closed at runtime.
 
 ## Why operations are sandbox-only

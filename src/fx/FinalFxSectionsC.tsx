@@ -364,7 +364,10 @@ export function ClosingSection({ ctx }: { ctx: FinalFxContext }) {
             onClick={() => scrollTo("inspect")}
           >
             Inspect the engine
-          </button>
+          </button>{" "}
+          <a className="btn" href="/fx/check">
+            Check your own payments
+          </a>
           <div className="closing-note">
             OPEN SOURCE · PROVIDER NEUTRAL · EXACT MONEY · POLICY-AWARE ROUTING
             · EXPLICIT FINALITY
