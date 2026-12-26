@@ -269,7 +269,7 @@ export async function createPublicReferenceRuntime({
         amount: definition.maxOutput.toString(),
         accountRef: definition.accountRef,
       });
-      base.referenceBook.upsertSlice({
+      base.referenceBook.relistSlice({
         ...definition,
         inputAsset: REFERENCE_ASSETS.BRL_DEPOSIT.id,
         outputAsset: REFERENCE_ASSETS.EURC.id,
@@ -469,14 +469,17 @@ export async function createPublicReferenceRuntime({
       } else if (id === "treasury_near_limit") {
         restoreStaticSources({ "bank-treasury": { maxOutput: 200n * UNIT } });
       } else if (id === "principal_limit") {
-        base.riskBook.setSettledPosition(
-          REFERENCE_ASSETS.BRL_DEPOSIT.id,
-          (995_000n * UNIT).toString(),
-        );
-        base.riskBook.setSettledPosition(
-          REFERENCE_ASSETS.EURC.id,
-          (-995_000n * UNIT).toString(),
-        );
+        // Submitted trades already hold exposure, so count it in the total.
+        for (const [asset, total] of [
+          [REFERENCE_ASSETS.BRL_DEPOSIT.id, 995_000n * UNIT],
+          [REFERENCE_ASSETS.EURC.id, -995_000n * UNIT],
+        ]) {
+          const { reserved } = base.riskBook.getPosition(asset);
+          base.riskBook.setSettledPosition(
+            asset,
+            (total - BigInt(reserved)).toString(),
+          );
+        }
       } else if (id === "reference_outage") {
         brlDepositReferenceFeed.setAvailable(false);
       }

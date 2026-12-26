@@ -452,7 +452,7 @@ function seedReferenceSources({ book, policy }) {
       accountRef: definition.accountRef,
     });
     const existing = book.getSlice(definition.sliceId);
-    book.upsertSlice({
+    book.relistSlice({
       ...definition,
       inputAsset,
       outputAsset,

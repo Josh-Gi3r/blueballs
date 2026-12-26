@@ -127,6 +127,13 @@ export class IntegratedQuoteCoordinator {
       CREATE INDEX IF NOT EXISTS idx_integrated_fx_events_quote
         ON integrated_fx_events(quote_id, kind);
     `);
+    // Quotes settled before outcomes were recorded separately still own theirs.
+    this.db.exec(`
+      INSERT OR IGNORE INTO integrated_fx_events(event_id, quote_id, kind, created_at)
+      SELECT event_id, quote_id, state, created_at FROM integrated_fx_quotes
+      WHERE event_id IS NOT NULL AND state IN ('CONFIRMED', 'FAILED')
+      ORDER BY created_at, quote_id;
+    `);
   }
 
   #transaction(fn) {
@@ -580,6 +587,16 @@ export class IntegratedQuoteCoordinator {
           },
           409,
         );
+      }
+      if (eventId && !quote.row.event_id) {
+        // The failure was known before its evidence. Record it now, so the same
+        // event cannot settle another quote.
+        this.#bindFinalityEvent(quoteId, eventId, "FAILED");
+        this.db
+          .prepare(
+            "UPDATE integrated_fx_quotes SET event_id = ? WHERE quote_id = ?",
+          )
+          .run(eventId, quoteId);
       }
       return { duplicate: true, quote: this.getQuote(quoteId) };
     }

@@ -127,13 +127,22 @@ Return only JSON with this shape:
   }
 }`;
 
+const isObject = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+const words = (value, fallback = "") =>
+  (typeof value === "string" ? value : fallback).trim();
+
 function textFrom(result) {
   if (typeof result === "string") return result;
-  if (typeof result?.response === "string") return result.response;
-  if (typeof result?.result?.response === "string")
-    return result.result.response;
-  const content = result?.choices?.[0]?.message?.content;
-  if (typeof content === "string") return content;
+  // In JSON mode some models return the parsed object instead of its text.
+  for (const answer of [
+    result?.response,
+    result?.result?.response,
+    result?.choices?.[0]?.message?.content,
+  ]) {
+    if (typeof answer === "string") return answer;
+    if (isObject(answer)) return JSON.stringify(answer);
+  }
   throw new Error("The Builder model returned an unsupported response");
 }
 
@@ -181,26 +190,19 @@ function normalizedDraft(draft = {}) {
     ? draft.brand.accent
     : "#0868FF";
   return {
-    name: String(draft.name ?? "")
-      .trim()
-      .slice(0, 80),
-    brief: String(draft.brief ?? "")
-      .trim()
-      .slice(0, 2000),
-    audience: String(draft.audience ?? "")
-      .trim()
-      .slice(0, 240),
+    name: words(draft.name).slice(0, 80),
+    brief: words(draft.brief).slice(0, 2000),
+    audience: words(draft.audience).slice(0, 240),
     markets: list("markets"),
     currencies: list("currencies"),
     capabilities: list("capabilities", ["accounts", "onboarding", "transfers"]),
     rails: list("rails"),
     brand: {
       accent,
-      personality: String(
-        draft.brand?.personality ?? "clear, credible and human",
-      )
-        .trim()
-        .slice(0, 120),
+      personality: words(
+        draft.brand?.personality,
+        "clear, credible and human",
+      ).slice(0, 120),
     },
   };
 }
@@ -335,11 +337,18 @@ async function firstUsableAnswer(ai, input) {
   for (const model of BUILDER_MODELS) {
     try {
       const parsed = cleanJson(textFrom(await ai.run(model, input)));
-      const reply = String(parsed.reply ?? "")
-        .trim()
-        .slice(0, 2000);
-      if (!reply) throw new Error("The Builder model returned an empty reply");
-      return { model, parsed, reply };
+      const reply = words(parsed?.reply).slice(0, 2000);
+      if (!reply) throw new Error("The Builder model returned no usable reply");
+      // Early in a conversation there may be nothing to draft yet.
+      const draft = parsed.draft ?? {};
+      if (!isObject(draft))
+        throw new Error("The Builder model returned an unusable draft");
+      return {
+        model,
+        reply,
+        ready: parsed.ready === true,
+        draft: normalizedDraft(draft),
+      };
     } catch (error) {
       console.error(`Builder model ${model} failed`, error);
       lastError = error;
@@ -369,10 +378,9 @@ export async function runBuilderTurn(
     response_format: { type: "json_object" },
     chat_template_kwargs: { enable_thinking: false },
   };
-  const { model, parsed, reply } = await firstUsableAnswer(ai, input);
-  const draft = normalizedDraft(parsed.draft);
+  const { model, reply, ready, draft } = await firstUsableAnswer(ai, input);
   const messages = [...history, { role: "assistant", content: reply }].slice(
     -20,
   );
-  return { reply, ready: Boolean(parsed.ready), draft, messages, model };
+  return { reply, ready, draft, messages, model };
 }

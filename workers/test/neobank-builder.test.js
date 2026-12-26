@@ -61,6 +61,35 @@ describe("Neobank Builder Agent", () => {
     });
   });
 
+  it("accepts a parsed answer and never trusts the wrong types", async () => {
+    const parsed = { reply: "Which market?", ready: "false", draft: null };
+    const first = await runBuilderTurn(
+      { run: async () => ({ response: parsed }) },
+      [],
+      "hello",
+    );
+    expect(first).toMatchObject({
+      reply: "Which market?",
+      ready: false,
+      model: BUILDER_MODELS[0],
+      draft: { name: "" },
+    });
+
+    const run = vi
+      .fn()
+      .mockResolvedValueOnce({ response: { reply: { text: "x" }, draft: {} } })
+      .mockResolvedValueOnce({
+        response: { reply: "Done", ready: true, draft: { name: { a: 1 } } },
+      });
+    const second = await runBuilderTurn({ run }, [], "hello");
+    expect(second).toMatchObject({
+      reply: "Done",
+      ready: true,
+      model: BUILDER_MODELS[1],
+      draft: { name: "" },
+    });
+  });
+
   it("falls back when a model is retired or answers badly, then gives up", async () => {
     const good = {
       response: JSON.stringify({ reply: "Which market first?", draft: {} }),

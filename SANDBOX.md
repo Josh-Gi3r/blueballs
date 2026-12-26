@@ -84,8 +84,8 @@ write a ledger row, alter idempotency state, change transaction state or reserve
 FX liquidity. Provisioning and test payments cross trusted server routes and
 post balanced ledger legs.
 
-The Builder Agent runs Moonshot AI Kimi K2.6 through the Cloudflare Workers AI
-binding. Its system context is generated from both repository OpenAPI contracts:
+The Builder Agent runs Google Gemma 4 26B through the Cloudflare Workers AI
+binding, with GLM 4.7 Flash as its fallback. Its system context is generated from both repository OpenAPI contracts:
 all 181 banking operations and the canonical FX node surface. Each sandbox key
 gets a persistent Agents SDK conversation backed by its own Durable Object.
 Model output is normalized to the builder's supported markets, currencies,

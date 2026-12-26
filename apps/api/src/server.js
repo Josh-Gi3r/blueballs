@@ -349,7 +349,9 @@ async function idempotent(
     if (Date.parse(seen.expires_at) <= Date.now()) {
       db.idempotency.delete(storageKey);
     } else {
-      if (seen.fingerprint !== fingerprint) {
+      // Records stored before paths were kept have no path to compare.
+      const samePath = seen.path === undefined || seen.path === url.pathname;
+      if (seen.fingerprint !== fingerprint || !samePath) {
         throw new ApiError(
           "conflict",
           409,
@@ -365,6 +367,7 @@ async function idempotent(
   db.idempotency.set(storageKey, {
     tenant_id: principalId(principal),
     operation,
+    path: url.pathname,
     fingerprint,
     result,
     expires_at: new Date(Date.now() + IDEMPOTENCY_TTL_MS).toISOString(),

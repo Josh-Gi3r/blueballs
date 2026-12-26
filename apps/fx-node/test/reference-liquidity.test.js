@@ -72,6 +72,29 @@ test("reserved source economics cannot mutate underneath a firm quote", () => {
   }
 });
 
+test("relisting a source renews its authorization without touching a firm quote", () => {
+  const book = new ReferenceLiquidityBook({ now: () => NOW });
+  try {
+    book.relistSlice(slice());
+    reserve(book);
+    const renewed = book.relistSlice(
+      slice({
+        policyAuthorizationId: "auth-2",
+        inputNumerator: "102",
+        maxOutput: "300",
+        online: false,
+      }),
+    );
+    assert.equal(renewed.policyAuthorizationId, "auth-2");
+    assert.equal(renewed.inputNumerator, "101");
+    assert.equal(renewed.maxOutput, "400");
+    assert.equal(renewed.reservedOutput, "400");
+    assert.equal(renewed.online, false);
+  } finally {
+    book.close();
+  }
+});
+
 test("operational availability can still fail a reserved source closed", () => {
   const book = new ReferenceLiquidityBook({ now: () => NOW });
   try {

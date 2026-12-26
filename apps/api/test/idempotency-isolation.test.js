@@ -45,3 +45,38 @@ test("idempotency keys are stable within a tenant and isolated between tenants",
   });
   assert.equal(conflict.status, 409);
 });
+
+test("a key reused on another resource is refused, never silently ignored", async (t) => {
+  const api = await createApiFixture();
+  t.after(() => api.close());
+  const { key } = await api.signup("idempotent-path@example.test");
+  const customer = await api.request("POST", "/v2/customers", {
+    key,
+    body: { type: "individual", name: "Two accounts" },
+  });
+  await api.request("POST", `/v2/customers/${customer.body.id}/verify`, {
+    key,
+    body: { decision: "approved" },
+  });
+  const open = async () =>
+    (
+      await api.request("POST", "/v2/accounts", {
+        key,
+        body: { customer: customer.body.id, currency: "USD" },
+      })
+    ).body.id;
+  const [first, second] = [await open(), await open()];
+  const credit = (id) =>
+    api.request("POST", `/v2/accounts/${id}/credit`, {
+      key,
+      headers: { "x-idempotency-key": "same-key" },
+      body: { amount: "5.00" },
+    });
+  assert.equal((await credit(first)).status, 200);
+  assert.equal((await credit(second)).status, 409);
+  assert.equal((await credit(first)).body.replayed, true);
+  assert.equal(
+    (await api.request("GET", "/v2/customers/%zz", { key })).status,
+    400,
+  );
+});

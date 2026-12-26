@@ -315,10 +315,15 @@ async function handleRequest(request, env) {
 
   const assetResponse = await env.ASSETS.fetch(request);
   const contentType = assetResponse.headers.get("content-type") ?? "";
-  if (!contentType.includes("text/html") || request.method === "HEAD")
-    return assetResponse;
+  if (!contentType.includes("text/html")) return assetResponse;
 
   const known = KNOWN_PAGES.has(url.pathname);
+  if (request.method === "HEAD") {
+    return new Response(null, {
+      status: known ? assetResponse.status : 404,
+      headers: assetResponse.headers,
+    });
+  }
   const metadata = pageMetadata(url.pathname);
   const canonical = `https://blueballs.tech${url.pathname === "/" ? "" : url.pathname}`;
   const title = escapeAttribute(metadata.title);

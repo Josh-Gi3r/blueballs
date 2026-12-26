@@ -263,6 +263,42 @@ export class ReferenceLiquidityBook {
     return this.getSlice(normalized.sliceId);
   }
 
+  /** List a known source again, after a restart or a scenario change. While
+   * quotes hold capacity, their price, account and amount stay exactly as
+   * quoted; only the renewed authorization and availability are applied. */
+  relistSlice(slice) {
+    const existing = this.getSlice(slice.sliceId);
+    if (!existing || BigInt(existing.reservedOutput) === 0n)
+      return this.upsertSlice(slice);
+    const wanted = positiveBigInt(slice.maxOutput, "maxOutput");
+    const reserved = BigInt(existing.reservedOutput);
+    return this.upsertSlice({
+      ...existing,
+      ...this.#renewAuthorization(slice),
+      maxOutput: (wanted > reserved ? wanted : reserved).toString(),
+      online: slice.online !== false,
+    });
+  }
+
+  #renewAuthorization({
+    sliceId,
+    policyAuthorizationId,
+    policySnapshotHash = null,
+    expiresAt,
+  }) {
+    requiredString(policyAuthorizationId, "policyAuthorizationId");
+    this.db
+      .prepare(
+        `
+      UPDATE reference_liquidity
+      SET policy_authorization_id = ?, policy_snapshot_hash = ?
+      WHERE slice_id = ?
+    `,
+      )
+      .run(policyAuthorizationId, policySnapshotHash, sliceId);
+    return { policyAuthorizationId, policySnapshotHash, expiresAt };
+  }
+
   getSlice(sliceId) {
     const row = this.db
       .prepare("SELECT * FROM reference_liquidity WHERE slice_id = ?")

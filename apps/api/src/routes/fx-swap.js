@@ -163,6 +163,25 @@ function settlementAccounts(body, key, from, to) {
   return { source, receive };
 }
 
+/** Where an order's proceeds can be paid now, or null. The account may have been
+ * closed since the order was made, and orders from before receive accounts were
+ * recorded name none, so they follow the same single-account rule as above. */
+function payableAccount(order) {
+  const open = (account) =>
+    account && account.status !== "closed" && account.currency === order.to;
+  if (order.receive_account) {
+    const named = db.accounts.get(order.receive_account);
+    return open(named) ? named : null;
+  }
+  const candidates = [...db.accounts.values()].filter(
+    (account) =>
+      open(account) &&
+      account.customer === order.customer &&
+      account.owner === order.owner,
+  );
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
 function scaledBps(base, multiplier) {
   return Math.round(base * multiplier * 10_000) / 10_000;
 }
@@ -295,6 +314,8 @@ route(
 function matchIntent(intent) {
   const plan = [];
   let remaining = BigInt(intent.remaining);
+  // Several resting orders can draw on one account, so count what is planned.
+  const plannedOut = new Map();
 
   const opposing = [...intents.values()]
     .filter(
@@ -327,16 +348,20 @@ function matchIntent(intent) {
     const bps = scaledBps(priced.spread_bps, LADDER.p2p);
     const grossOut = convertAtMid(take, intent.from, intent.to);
     const out = convertWithSpread(take, intent.from, intent.to, bps);
-    if (balanceOf(maker.account, intent.to) < grossOut) continue;
+    const planned = plannedOut.get(maker.account) ?? 0n;
+    if (balanceOf(maker.account, intent.to) - planned < grossOut) continue;
+    const makerReceives = payableAccount(maker);
+    if (!makerReceives) continue;
 
     // Never cross a resting maker below its own signed minimum economics. The
     // maker sells `grossOut` of intent.to and receives `take` of intent.from.
     // Compare against a rounded-up pro-rata portion of its whole-intent floor.
     if (take < makerMinimumForFill(maker, grossOut)) continue;
 
+    plannedOut.set(maker.account, planned + grossOut);
     plan.push({
       source: "p2p",
-      counterInAccount: maker.receive_account,
+      counterInAccount: makerReceives.id,
       counterOutAccount: maker.account,
       take,
       grossOut,
@@ -889,10 +914,19 @@ route("POST", "/v2/fx/rfq/:id/accept", ({ params, key }) => {
     );
   }
 
+  const receive = payableAccount(rfq);
+  if (!receive) {
+    throw new ApiError(
+      "conflict",
+      409,
+      `Quote ${rfq.id} has no open ${rfq.to} account to pay; request a new quote with receive_account`,
+    );
+  }
+
   const intent = {
     id: ksuid("int"),
     account: rfq.account,
-    receive_account: rfq.receive_account,
+    receive_account: receive.id,
     customer: rfq.customer,
     counterparty: rfq.counterparty,
     from: rfq.from,

@@ -120,3 +120,43 @@ test("records never share an object borrowed from another record", async () => {
   );
   assert.equal(db.transfers.get("borrower").status, undefined);
 });
+
+test("copying or moving a whole record leaves the original independent", async () => {
+  await inRequestScope(async () => {
+    db.quotes.set("original", { id: "original", lines: [{ n: 1 }, { n: 2 }] });
+  });
+  await inRequestScope(async () => {
+    db.quotes.set("copy", db.quotes.get("original"));
+    db.transfers.set("holder", { id: "holder", list: [] });
+    db.transfers.get("holder").list.push(db.quotes.get("original"));
+    db.transfers.get("holder").first = db.quotes.get("original").lines[0];
+  });
+  await inRequestScope(async () => {
+    db.quotes.get("copy").lines[0].n = 10;
+    db.transfers.get("holder").list[0].lines[1].n = 20;
+    db.transfers.get("holder").first.n = 30;
+  });
+  assert.deepEqual(
+    db.quotes.get("original").lines.map((line) => line.n),
+    [1, 2],
+  );
+
+  // Replacing a record from its own parts must still roll back cleanly.
+  await inRequestScope(async () => {
+    db.quotes.set("original", { ...db.quotes.get("original"), state: "new" });
+  });
+  await assert.rejects(
+    inRequestScope(async () => {
+      const row = db.quotes.get("original");
+      row.lines.reverse();
+      row.lines[0].n = 99;
+      throw new Error("forced failure");
+    }),
+    /forced failure/,
+  );
+  assert.deepEqual(JSON.parse(JSON.stringify(db.quotes.get("original"))), {
+    id: "original",
+    lines: [{ n: 1 }, { n: 2 }],
+    state: "new",
+  });
+});

@@ -39,7 +39,13 @@ export class BlueballsFxApi extends DurableObject {
         });
         await node.listen({ port: FX_PORT });
       })();
-      await runtimeReady;
+      try {
+        await runtimeReady;
+      } catch (error) {
+        // Let the next request try again instead of repeating this failure.
+        runtimeReady = undefined;
+        throw error;
+      }
     });
   }
 

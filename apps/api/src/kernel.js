@@ -411,6 +411,14 @@ export const isRegistered = (method, pattern) =>
       routeRecord.method === method && routeRecord.pattern === pattern,
   );
 
+function decodePathPart(part) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    throw new ApiError("validation-error", 400, "The path is not valid");
+  }
+}
+
 export const match = (method, path) => {
   const segments = path.split("/").filter(Boolean);
   for (const routeRecord of routes) {
@@ -424,7 +432,7 @@ export const match = (method, path) => {
     for (let index = 0; index < routeRecord.parts.length; index++) {
       const part = routeRecord.parts[index];
       if (part.startsWith(":")) {
-        params[part.slice(1)] = decodeURIComponent(segments[index]);
+        params[part.slice(1)] = decodePathPart(segments[index]);
       } else if (part !== segments[index]) {
         ok = false;
         break;

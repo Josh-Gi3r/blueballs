@@ -186,19 +186,24 @@ function unwrap(value) {
     : value;
 }
 
+/** The record each tracked object belongs to. */
+const owners = new WeakMap();
+
 /** Give a record its own copy of anything it borrowed from another record.
  * Without this, two records share one object: a change to one alters the other,
- * and the pre-change snapshot cannot be taken. */
-function detached(value) {
+ * and the pre-change snapshot cannot be taken. `root` is the record being
+ * written; its own parts are kept as they are. */
+function detached(value, root) {
   const raw = unwrap(value);
   if (raw === null || typeof raw !== "object" || raw instanceof Date)
     return raw;
+  const owner = owners.get(raw);
+  if (owner !== undefined) return owner === root ? raw : structuredClone(raw);
   for (const key of Object.keys(raw)) {
     const nested = raw[key];
     if (nested === null || typeof nested !== "object") continue;
-    const own = unwrap(nested);
-    if (own !== nested) raw[key] = structuredClone(detached(own));
-    else detached(nested);
+    const own = detached(nested, root);
+    if (own !== nested) raw[key] = own;
   }
   return raw;
 }
@@ -227,7 +232,7 @@ function track(value, map, id, root) {
     set(target, prop, next, receiver) {
       const store = requestScope.getStore();
       if (store) snapshotOnce(store, map, id, root);
-      const ok = Reflect.set(target, prop, detached(next), receiver);
+      const ok = Reflect.set(target, prop, detached(next, root), receiver);
       if (!store) map._persist(id);
       return ok;
     },
@@ -240,6 +245,7 @@ function track(value, map, id, root) {
     },
   });
   proxies.set(value, proxy);
+  owners.set(value, root);
   return proxy;
 }
 
@@ -384,7 +390,9 @@ class PersistentMap {
     return this._cache.has(id);
   }
   set(id, value) {
-    const row = detached(value);
+    // Storing the same record again keeps it; anything else becomes a new record.
+    const current = this._cache.get(id);
+    const row = unwrap(value) === current ? current : detached(value);
     const store = requestScope.getStore();
     if (store) {
       snapshotOnce(

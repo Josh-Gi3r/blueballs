@@ -125,6 +125,14 @@ function sendText(
   res.end(body);
 }
 
+function decodePathPart(part) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    throw apiError("VALIDATION_ERROR", 400, "the path is not valid");
+  }
+}
+
 function match(pathname, pattern) {
   const names = [];
   const expression = pattern
@@ -140,7 +148,7 @@ function match(pathname, pattern) {
   const result = pathname.match(new RegExp(`^${expression}$`));
   if (!result) return null;
   return Object.fromEntries(
-    names.map((name, index) => [name, decodeURIComponent(result[index + 1])]),
+    names.map((name, index) => [name, decodePathPart(result[index + 1])]),
   );
 }
 

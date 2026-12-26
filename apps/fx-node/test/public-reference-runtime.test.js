@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 import { createPublicReferenceRuntime } from "../src/public-reference-runtime.js";
 import { createFxNodeServer } from "../src/server.js";
@@ -331,5 +334,59 @@ test("HTTP customer trade, market scenario and route state all use the same runt
     );
   } finally {
     await env.close();
+  }
+});
+
+test("the service restarts with quotes still holding liquidity", async () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "fx-restart-"));
+  let clock = NOW;
+  const open = () =>
+    createPublicReferenceRuntime({ dataDir, now: () => clock });
+  try {
+    let reference = await open();
+    const { BRL_DEPOSIT, USDC, EURC } = reference.assets;
+    const quote = (input, output) =>
+      reference.quotes.reserveExactOutput({
+        inputAsset: input.id,
+        outputAsset: EURC.id,
+        exactOutput: output,
+      });
+    await quote(BRL_DEPOSIT, "6000000000");
+    await quote(USDC, "50000000000");
+    const submitted = await quote(BRL_DEPOSIT, "6000000000");
+    reference.quotes.markSubmitted(submitted.id, "submission");
+    reference.close();
+
+    // Soon after, and again once every authorization has run out.
+    for (const later of [1_000, 400 * 24 * 60 * 60 * 1_000]) {
+      clock = NOW + later;
+      reference = await open();
+      assert.equal(reference.quotes.getQuote(submitted.id).state, "SUBMITTED");
+      reference.close();
+    }
+
+    reference = await open();
+    for (const { id } of reference.scenario.list())
+      reference.scenario.apply(id);
+    reference.scenario.apply("balanced");
+    const settled = reference.quotes.confirm(submitted.id, {
+      eventId: "event",
+    });
+    assert.equal(settled.quote.state, "CONFIRMED");
+    reference.close();
+  } finally {
+    rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
+test("a malformed path is refused as a bad request", async () => {
+  const setup = await serverSetup();
+  try {
+    assert.equal(
+      (await setup.request("/v2/fx/quotes/%zz")).response.status,
+      400,
+    );
+  } finally {
+    await setup.close();
   }
 });

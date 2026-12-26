@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 
 import { IntegratedQuoteCoordinator } from "../src/integrated-quote-coordinator.js";
@@ -7,7 +10,7 @@ const INPUT = "asset:input";
 const OUTPUT = "asset:output";
 const NOW = 1_000_000;
 
-function buildCoordinator({ failConfirmOnce = false } = {}) {
+function buildCoordinator({ failConfirmOnce = false, path } = {}) {
   let shouldFail = failConfirmOnce;
   const confirmCalls = [];
   const failCalls = [];
@@ -71,6 +74,7 @@ function buildCoordinator({ failConfirmOnce = false } = {}) {
     principalAdapter: { listSlices: () => [], reserve() {}, release() {} },
     assetFor: (asset) => ({ id: asset, symbol: asset }),
     now: () => NOW,
+    path,
   });
   return { coordinator, confirmCalls, failCalls };
 }
@@ -157,5 +161,60 @@ test("partial confirmation binds the event so only the same evidence can finish 
     );
   } finally {
     coordinator.close();
+  }
+});
+
+const collides = (error) =>
+  error.code === "FINALITY_EVENT_COLLISION" && error.status === 409;
+
+test("a failure recorded before its evidence still claims that evidence", async () => {
+  const { coordinator } = buildCoordinator();
+  try {
+    const failed = await submittedQuote(coordinator, "failed");
+    const other = await submittedQuote(coordinator, "other");
+    coordinator.fail(failed.id, { eventId: null, reason: "timeout" });
+    const late = coordinator.fail(failed.id, { eventId: "late-event" });
+    assert.equal(late.duplicate, true);
+    assert.equal(late.quote.eventId, "late-event");
+    assert.throws(
+      () => coordinator.confirm(other.id, { eventId: "late-event" }),
+      collides,
+    );
+    assert.throws(
+      () => coordinator.fail(failed.id, { eventId: "another-event" }),
+      collides,
+    );
+    assert.equal(
+      coordinator.confirm(other.id, { eventId: "own-event" }).quote.state,
+      "CONFIRMED",
+    );
+  } finally {
+    coordinator.close();
+  }
+});
+
+test("quotes settled before events were recorded keep their event", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "fx-events-"));
+  const path = join(directory, "quotes.db");
+  try {
+    let { coordinator } = buildCoordinator({ path });
+    const old = await submittedQuote(coordinator, "old");
+    coordinator.confirm(old.id, { eventId: "old-event" });
+    coordinator.db.exec("DROP TABLE integrated_fx_events");
+    coordinator.close();
+
+    ({ coordinator } = buildCoordinator({ path }));
+    const next = await submittedQuote(coordinator, "next");
+    assert.throws(
+      () => coordinator.confirm(next.id, { eventId: "old-event" }),
+      collides,
+    );
+    assert.equal(
+      coordinator.confirm(next.id, { eventId: "next-event" }).quote.state,
+      "CONFIRMED",
+    );
+    coordinator.close();
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
   }
 });

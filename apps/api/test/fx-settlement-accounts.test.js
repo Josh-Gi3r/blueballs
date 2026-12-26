@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { createApiFixture } from "./helpers/api-process.js";
 
@@ -122,4 +123,171 @@ test("P2P FX pays each side into its target-currency account", async (t) => {
   assert.notEqual(await balance(api, takerTenant.key, taker.eurc), "0.00");
   assert.notEqual(await balance(api, makerTenant.key, maker.usdc), "0.00");
   assert.ok(Number(await balance(api, makerTenant.key, maker.eurc)) < 500);
+});
+
+const order = (api, key, account, from, to, amount, extra = {}) =>
+  api.request("POST", "/v2/fx/intents", {
+    key,
+    body: {
+      account: account.id,
+      from,
+      to,
+      amount,
+      min_receive: "1.00",
+      ...extra,
+    },
+  });
+
+async function makerAndTaker(t, name) {
+  const api = await createApiFixture();
+  t.after(() => api.close());
+  const makerKey = (await api.signup(`${name}-maker@example.test`)).key;
+  const takerKey = (await api.signup(`${name}-taker@example.test`)).key;
+  const maker = await fxCustomer(api, makerKey, "Maker", "business");
+  const taker = await fxCustomer(api, takerKey, "Taker", "business");
+  await credit(api, makerKey, maker.eurc, "1000.00");
+  await credit(api, takerKey, taker.usdc, "5000.00");
+  return { api, makerKey, takerKey, maker, taker };
+}
+
+/** Rewrite stored rows the way versions before receive accounts wrote them. */
+async function forgetReceiveAccounts(api, table) {
+  await api.stop();
+  const store = new DatabaseSync(api.databasePath);
+  store.exec(
+    `UPDATE "${table}" SET data = json_remove(data, '$.receive_account')`,
+  );
+  store.close();
+  await api.start();
+}
+
+test("an order from before receive accounts still settles, or is skipped", async (t) => {
+  const { api, makerKey, takerKey, maker, taker } = await makerAndTaker(
+    t,
+    "old",
+  );
+  await order(api, makerKey, maker.eurc, "EURC", "USDC", "500.00", {
+    mode: "maker",
+    ttl_seconds: 3600,
+  });
+  await forgetReceiveAccounts(api, "fxIntents");
+
+  const filled = await order(
+    api,
+    takerKey,
+    taker.usdc,
+    "USDC",
+    "EURC",
+    "10.00",
+  );
+  assert.equal(filled.status, 201);
+  assert.equal(filled.body.fill_legs[0].source, "p2p");
+  assert.equal(await balance(api, makerKey, maker.usdc), "10.00");
+
+  // A second USDC account makes the destination ambiguous, so use other liquidity.
+  await api.request("POST", "/v2/accounts", {
+    key: makerKey,
+    body: { customer: maker.customer.id, currency: "USDC" },
+  });
+  const rerouted = await order(
+    api,
+    takerKey,
+    taker.usdc,
+    "USDC",
+    "EURC",
+    "10.00",
+  );
+  assert.equal(rerouted.status, 201);
+  assert.ok(rerouted.body.fill_legs.every((leg) => leg.source !== "p2p"));
+});
+
+test("a firm quote from before receive accounts can still be accepted", async (t) => {
+  const { api, takerKey, taker } = await makerAndTaker(t, "old-rfq");
+  const quoted = await api.request("POST", "/v2/fx/rfq", {
+    key: takerKey,
+    body: {
+      account: taker.usdc.id,
+      from: "USDC",
+      to: "EURC",
+      amount: "100.00",
+    },
+  });
+  await forgetReceiveAccounts(api, "fxRfqs");
+  const accepted = await api.request(
+    "POST",
+    `/v2/fx/rfq/${quoted.body.id}/accept`,
+    { key: takerKey, body: {} },
+  );
+  assert.equal(accepted.status, 200);
+  assert.equal(
+    await balance(api, takerKey, taker.eurc),
+    quoted.body.receives.amount,
+  );
+});
+
+test("a maker is never paid into an account closed after the order", async (t) => {
+  const { api, makerKey, takerKey, maker, taker } = await makerAndTaker(
+    t,
+    "shut",
+  );
+  await order(api, makerKey, maker.eurc, "EURC", "USDC", "500.00", {
+    mode: "maker",
+  });
+  const closed = await api.request("DELETE", `/v2/accounts/${maker.usdc.id}`, {
+    key: makerKey,
+  });
+  assert.equal(closed.status, 200);
+  const filled = await order(
+    api,
+    takerKey,
+    taker.usdc,
+    "USDC",
+    "EURC",
+    "100.00",
+  );
+  assert.equal(filled.status, 201);
+  assert.ok(filled.body.fill_legs.every((leg) => leg.source !== "p2p"));
+  assert.equal(await balance(api, makerKey, maker.usdc), "0.00");
+  assert.equal(await balance(api, makerKey, maker.eurc), "1000.00");
+});
+
+test("two resting orders on one balance fill only what it holds", async (t) => {
+  const { api, makerKey, takerKey, maker, taker } = await makerAndTaker(
+    t,
+    "twice",
+  );
+  for (let index = 0; index < 2; index += 1) {
+    const resting = await order(
+      api,
+      makerKey,
+      maker.eurc,
+      "EURC",
+      "USDC",
+      "1000.00",
+      {
+        mode: "maker",
+      },
+    );
+    assert.equal(resting.status, 201);
+  }
+  const filled = await order(
+    api,
+    takerKey,
+    taker.usdc,
+    "USDC",
+    "EURC",
+    "1500.00",
+  );
+  assert.equal(filled.status, 201, JSON.stringify(filled.body));
+  assert.deepEqual(
+    filled.body.fill_legs
+      .filter((leg) => !leg.declined)
+      .map((leg) => leg.source),
+    ["p2p", "principal"],
+  );
+  assert.equal(await balance(api, makerKey, maker.eurc), "0.00");
+  assert.equal(
+    await balance(api, takerKey, taker.eurc),
+    filled.body.received.amount,
+  );
 });
