@@ -11,6 +11,7 @@ import SandboxPage from "./sandbox/SandboxPage";
 import FxCheckPage from "./fx-check/FxCheckPage";
 
 const CityLanding = lazy(() => import("./city/CityLanding"));
+const NextHome = lazy(() => import("./next/NextHome"));
 
 const MONO = "'IBM Plex Mono', monospace";
 type Navigate = (path: string) => void;
@@ -394,6 +395,12 @@ export default function SiteRoot() {
       </Suspense>
     );
   }
+  if (path === "/next")
+    return (
+      <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+        <NextHome />
+      </Suspense>
+    );
   if (path === "/ecosystem")
     return <DirectoryShell page="ecosystem" navigate={navigate} />;
   if (path === "/cards")
