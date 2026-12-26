@@ -158,19 +158,19 @@ assert.doesNotMatch(
   "the brand must stay brand-only; product navigation belongs in the canonical header",
 );
 assert.match(
-  canonicalHeader,
-  /\["Home", "\/home"\],[\s\S]*?\["Products", "\/products"\],[\s\S]*?\["Stablecoin FX", "\/fx"\],[\s\S]*?\["Developers", "\/developers"\],[\s\S]*?\["Cards", "\/cards"\],[\s\S]*?\["Providers", "\/ecosystem"\],[\s\S]*?\["Blueprints", "\/blueprint"\],[\s\S]*?\["Proof", "\/proof"\],[\s\S]*?\["Build with us", "\/contact"\]/,
-  "the canonical public header must retain the agreed nine-route IA and order",
+  readFileSync(new URL("../src/site-links.js", import.meta.url), "utf8"),
+  /\["Home", "\/home"\],[\s\S]*?\["Products", "\/products"\],[\s\S]*?\["Stablecoin FX", "\/fx"\],[\s\S]*?\["Developers", "\/developers"\],[\s\S]*?\["Guides", "\/guides"\],[\s\S]*?\["Cards", "\/cards"\],[\s\S]*?\["Providers", "\/ecosystem"\],[\s\S]*?\["Blueprints", "\/blueprint"\],[\s\S]*?\["Proof", "\/proof"\],[\s\S]*?\["Build with us", "\/contact"\]/,
+  "the canonical public header must retain the agreed ten-link menu and order",
 );
 assert.match(
   canonicalHeader,
-  /FULL_PUBLIC_HEADER_PATHS[\s\S]*"\/home"[\s\S]*"\/products"[\s\S]*"\/fx"[\s\S]*"\/developers"[\s\S]*"\/cards"[\s\S]*"\/ecosystem"[\s\S]*"\/proof"[\s\S]*"\/contact"/,
+  /FULL_PUBLIC_HEADER_PATHS[\s\S]*"\/home"[\s\S]*"\/products"[\s\S]*"\/fx"[\s\S]*"\/developers"[\s\S]*"\/cards"[\s\S]*"\/ecosystem"[\s\S]*"\/blueprint"[\s\S]*"\/proof"[\s\S]*"\/contact"/,
   "full public product shells must use the canonical header",
 );
 assert.doesNotMatch(
   canonicalHeader,
-  /FULL_PUBLIC_HEADER_PATHS[\s\S]*"\/blueprint"[\s\S]*"\/sandbox"/,
-  "Blueprint and Sandbox keep their intentional contextual headers",
+  /FULL_PUBLIC_HEADER_PATHS = new Set\(\[[^\]]*"\/sandbox"/,
+  "the Sandbox keeps its own header",
 );
 
 // Keep one public Cards implementation and one loaded Cards stylesheet.
@@ -259,5 +259,5 @@ assert.match(preview, /wrangler\.api\.jsonc/);
 assert.match(preview, /wrangler\.fx\.jsonc/);
 assert.match(preview, /LOCAL_DEV:true/);
 console.log(
-  "site route contract: executable navigation is synchronized, the canonical nine-route public IA owns full product headers, contextual Blueprint/Sandbox headers remain intentional, Cards has one market-intelligence surface, and /contact remains first-class",
+  "site route contract: executable navigation is synchronized, one ten-link menu covers every public page, only the Sandbox keeps its own header, Cards has one market-intelligence surface, and /contact remains first-class",
 );
