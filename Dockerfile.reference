@@ -20,6 +20,7 @@ COPY scripts ./scripts
 COPY spec ./spec
 COPY src ./src
 COPY public ./public
+COPY workers ./workers
 COPY index.html tsconfig.json vite.config.ts ./
 
 RUN pnpm install --frozen-lockfile && pnpm build:openapi
@@ -27,7 +28,11 @@ RUN pnpm install --frozen-lockfile && pnpm build:openapi
 FROM runtime
 
 WORKDIR /app
-COPY --from=build /app ./
+COPY --from=build --chown=node:node /app ./
+
+# Run without root. The build tool cache, local state and FX volume stay writable.
+RUN mkdir -p /data && chown node:node /app /data
+USER node
 
 EXPOSE 5280 5290 8788
 

@@ -24,6 +24,10 @@ ENV FX_NODE_HOST=0.0.0.0
 ENV FX_NODE_PORT=8788
 ENV FX_NODE_DATA_DIR=/data
 
+# Run without root. Only the data volume is writable.
+RUN mkdir -p /data && chown node:node /data
+USER node
+
 VOLUME ["/data"]
 EXPOSE 8788
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build both reference images, prove the FX image starts and answers, then scan
+ * Build both reference images, prove the FX service and the site start and answer, then scan
  * both for known HIGH and CRITICAL vulnerabilities that have a fix.
  */
 import { spawnSync } from "node:child_process";
@@ -23,14 +23,14 @@ function docker(...args) {
 for (const [tag, file] of images)
   docker("build", "--pull=false", "-f", file, "-t", tag, ".");
 
-const startAndAnswer = `
-  await import("./src/cli.js");
-  for (let attempt = 0; attempt < 50; attempt += 1) {
-    const response = await fetch("http://127.0.0.1:8788/health").catch(() => null);
+const startAndAnswer = (start, url) => `
+  ${start}
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const response = await fetch("${url}").catch(() => null);
     if (response?.ok) process.exit(0);
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
-  console.error("The FX image did not answer /health.");
+  console.error("The image did not answer ${url}");
   process.exit(1);
 `;
 docker(
@@ -42,7 +42,22 @@ docker(
   "node",
   "--input-type=module",
   "-e",
-  startAndAnswer,
+  startAndAnswer(
+    'await import("./src/cli.js");',
+    "http://127.0.0.1:8788/health",
+  ),
+);
+docker(
+  "run",
+  "--rm",
+  "blueballs/reference:security",
+  "node",
+  "--input-type=module",
+  "-e",
+  startAndAnswer(
+    'const { createServer } = await import("vite"); await (await createServer({ server: { host: "127.0.0.1", port: 5280 } })).listen();',
+    "http://127.0.0.1:5280/",
+  ),
 );
 
 for (const [tag] of images)

@@ -13,6 +13,15 @@ Tagged releases follow semantic versioning.
 - **`POST /v2/fx/netting`** returns the full plan with no key and no stored state.
 - **The netting calculator at `/fx/check`** runs the same engine in the browser on pasted payments.
 
+### Security
+
+- **Account separation**: a payout destination, an approval chain and a simulation name now resolve only inside the customer that owns them, and statements show the other side of a trade as `counterparty`.
+- **Closing an account** is refused while any currency, vault, credit line, liquidity position or unfinished transfer still depends on it.
+- **Amounts**: quotes that would pay nothing are refused, open firm quotes count towards the position limit, ledger entries balance in every currency, and netting payouts are rounded once.
+- **Expired FX quotes** return their liquidity to the next customer.
+- **Settlement contracts**: a taker now signs the exact route, a revoked authorization or cancelled nonce stays invalid, and vault withdrawals cannot be delayed indefinitely.
+- **Reference containers** run without root and publish their ports to the local machine only.
+
 ### Documentation
 
 - **Get started** takes a new builder from clone to a settled payment and a netted currency pool.

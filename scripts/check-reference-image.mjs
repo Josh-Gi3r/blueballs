@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 
 const dockerfile = readFileSync("Dockerfile.reference", "utf8");
 const compose = readFileSync("compose.reference.yml", "utf8");
+const fxDockerfile = readFileSync("apps/fx-node/Dockerfile", "utf8");
 const failures = [];
 
 for (const directory of [
@@ -12,11 +13,23 @@ for (const directory of [
   "spec",
   "src",
   "public",
+  "workers",
 ]) {
   if (!dockerfile.includes(`COPY ${directory} ./${directory}`)) {
     failures.push(`Dockerfile.reference does not copy ${directory}/`);
   }
 }
+for (const [file, text] of [
+  ["Dockerfile.reference", dockerfile],
+  ["apps/fx-node/Dockerfile", fxDockerfile],
+]) {
+  if (text.match(/^USER .+$/gm)?.at(-1) !== "USER node")
+    failures.push(`${file} must not run as root`);
+}
+if (/^\s+- "\d+:\d+"$/m.test(compose))
+  failures.push(
+    "compose.reference.yml publishes a port, with its shared test key, beyond this computer",
+  );
 for (const command of [
   'command: ["node", "apps/fx-node/src/cli.js"]',
   'command: ["node", "apps/api/src/server.js"]',
