@@ -3,6 +3,9 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { createApiFixture } from "./helpers/api-process.js";
+import { createOutsider } from "./helpers/outsider.js";
+
+const outsider = createOutsider();
 
 const OPERATOR_KEY = "bb_operator_catalogue_success_test_key";
 const FIXED_CLOCK = fileURLToPath(
@@ -10,6 +13,7 @@ const FIXED_CLOCK = fileURLToPath(
 );
 
 async function ok(api, method, path, options = {}) {
+  await outsider.attempt(api, method, path, options);
   const response = await api.request(method, path, options);
   assert.ok(
     response.status >= 200 && response.status < 300,
@@ -70,6 +74,7 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
 
   /* Auth & keys --------------------------------------------------------- */
   const tenant = await api.signup("catalogue-core@example.test");
+  await outsider.arrive(api);
   const keyToDelete = await ok(api, "POST", "/v2/keys", {
     key: tenant.key,
     body: { permissions: ["identity:read"] },
@@ -772,4 +777,5 @@ test("all non-FX banking catalogue families have explicit successful lifecycle c
   // catalogue-success test; keeping the key here proves fixture configuration
   // does not weaken ordinary tenant authorization.
   assert.ok(OPERATOR_KEY.length > 0);
+  outsider.check(100);
 });

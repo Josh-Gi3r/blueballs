@@ -214,7 +214,7 @@ assert.equal(
   "Financial product Blueprint library — Blueballs",
 );
 assert.match(crawlerDocument("/blueprint"), /Blueprint Library/i);
-assert.match(crawlerDocument("/blueprint"), /Creator Bank Singapore/i);
+assert.match(crawlerDocument("/blueprint"), /Global Creator Bank/i);
 assert.match(crawlerDocument("/blueprint"), /Institution-Owned FX Desk/i);
 assert.match(crawlerDocument("/blueprint"), /public-safe/i);
 assert.match(crawlerDocument("/blueprint"), /URL fragment/i);

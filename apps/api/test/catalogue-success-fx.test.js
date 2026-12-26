@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { createApiFixture } from "./helpers/api-process.js";
+import { createOutsider } from "./helpers/outsider.js";
+
+const outsider = createOutsider();
 
 const OPERATOR_KEY = "bb_operator_fx_catalogue_success_key_123456";
 
 async function ok(api, method, path, options = {}) {
+  await outsider.attempt(api, method, path, options);
   const response = await api.request(method, path, options);
   assert.ok(
     response.status >= 200 && response.status < 300,
@@ -39,6 +43,7 @@ test("all 26 compatibility FX catalogue operations have explicit successful life
   t.after(() => api.close());
 
   const tenant = await api.signup("fx-catalogue@example.test");
+  await outsider.arrive(api);
   const business = await ok(api, "POST", "/v2/customers", {
     key: tenant.key,
     body: {
@@ -263,4 +268,5 @@ test("all 26 compatibility FX catalogue operations have explicit successful life
   });
   assert.equal(withdrawn.status, "withdrawn");
   assert.equal(withdrawn.returned.currency, "EURC");
+  outsider.check(11);
 });

@@ -13,13 +13,13 @@ export type BlueprintTemplate = {
 
 export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
   {
-    id: "creator-bank-sg",
+    id: "global-creator-bank",
     category: "CREATOR FINANCE",
-    name: "Creator Bank Singapore",
+    name: "Global Creator Bank",
     description:
-      "Accounts, cards, payment links and cross-border FX for independent creators and small studios.",
-    markets: ["SG"],
-    currencies: ["SGD", "USD", "USDC"],
+      "Accounts, cards, payment links and cross-border FX for creators and small studios, wherever their audience is.",
+    markets: ["GLOBAL"],
+    currencies: ["USD", "EUR", "GBP", "SGD", "USDC"],
     capabilities: [
       "accounts",
       "onboarding",
@@ -29,7 +29,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
       "payment_links",
       "webhooks",
     ],
-    rails: ["paynow", "wire"],
+    rails: ["wire", "sepa", "faster_payments", "paynow"],
     accent: "#0868FF",
     photo: "studio",
   },

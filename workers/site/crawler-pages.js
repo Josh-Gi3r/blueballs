@@ -74,7 +74,7 @@ const PROVIDER_CATEGORIES = [
   "Reconciliation, operations and security",
 ];
 const BLUEPRINTS = [
-  "Creator Bank Singapore",
+  "Global Creator Bank",
   "Freelancer Current Account",
   "Stablecoin Treasury",
   "SEA Remittance Network",
