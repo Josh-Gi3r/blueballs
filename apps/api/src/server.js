@@ -654,8 +654,8 @@ route(
     };
     if (body.destination) {
       recipient.destinations.push({
-        id: ksuid("dst"),
         ...body.destination,
+        id: ksuid("dst"),
         name_check: "unchecked",
       });
     }
@@ -684,6 +684,13 @@ route(
     const spreadBps = thin ? 85 : 4;
     const amount = positiveMinor(body.amount);
     const output = convertMinor(amount, from, to, spreadBps);
+    if (output <= 0n) {
+      throw new ApiError(
+        "below-minimum",
+        400,
+        `${body.amount} ${from} converts to less than 0.01 ${to}`,
+      );
+    }
     const quote = {
       id: ksuid("quo"),
       owner: principalId(key),

@@ -92,6 +92,21 @@ function principalPosition(currency) {
   return value < 0n ? -value : value;
 }
 
+/** Firm quotes still open are commitments, so they use up the position limit too. */
+function promisedToQuotes(currency) {
+  let total = 0n;
+  for (const rfq of rfqs.values())
+    if (rfq.from === currency && currentRfqStatus(rfq) === "open")
+      total += toMinor(rfq.amount.amount);
+  return total;
+}
+
+function currentRfqStatus(rfq) {
+  return rfq.status === "open" && Date.parse(rfq.expires_at) <= Date.now()
+    ? "expired"
+    : rfq.status;
+}
+
 function validatePair(from, to) {
   if (!isStable(from) || !isStable(to)) {
     throw new ApiError(
@@ -833,7 +848,7 @@ route(
     const priced = priceNow(from, to, size);
     const principal = principalQuote(
       appetiteFor(pair),
-      principalPosition(from),
+      principalPosition(from) + promisedToQuotes(from),
       size,
       priced.spread_bps,
     );
@@ -847,6 +862,13 @@ route(
 
     const bps = principal.spread_bps + RFQ_FIRMNESS_BPS;
     const receives = convertWithSpread(size, from, to, bps);
+    if (receives <= 0n) {
+      throw new ApiError(
+        "below-minimum",
+        400,
+        `${body.amount} ${from} converts to less than 0.01 ${to}`,
+      );
+    }
     const rfq = {
       id: ksuid("rfq"),
       account: source.id,
@@ -888,7 +910,13 @@ route(
 );
 
 route("GET", "/v2/fx/rfq", ({ key, url }) =>
-  paginate(visibleTo([...rfqs.values()], key), url),
+  paginate(
+    visibleTo([...rfqs.values()], key).map((rfq) => ({
+      ...rfq,
+      status: currentRfqStatus(rfq),
+    })),
+    url,
+  ),
 );
 
 route("POST", "/v2/fx/rfq/:id/accept", ({ params, key }) => {
@@ -899,11 +927,8 @@ route("POST", "/v2/fx/rfq/:id/accept", ({ params, key }) => {
       409,
       `Quote ${rfq.id} is already ${rfq.status}`,
     );
-  if (Date.parse(rfq.expires_at) <= Date.now()) {
-    rfq.status = "expired";
-    rfqs.set(rfq.id, rfq);
+  if (currentRfqStatus(rfq) === "expired")
     throw new ApiError("conflict", 409, "That firm quote has expired");
-  }
 
   const size = toMinor(rfq.amount.amount);
   if (balanceOf(rfq.account, rfq.from) < size) {

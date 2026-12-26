@@ -210,8 +210,9 @@ test("sandbox simulations stay tenant-scoped on the create-with-known-id path", 
     404,
   );
 
-  // the path that was not: re-posting a known simulation_id
-  const stolen = await api.request("POST", "/v2/sandbox/payments", {
+  // Names belong to each tenant: reusing one creates the caller's own
+  // simulation and shows nothing of the owner's.
+  const reused = await api.request("POST", "/v2/sandbox/payments", {
     key: attacker.key,
     body: {
       scenario: "payment.success",
@@ -220,17 +221,8 @@ test("sandbox simulations stay tenant-scoped on the create-with-known-id path", 
       simulation_id: simId,
     },
   });
-  assert.equal(
-    stolen.status,
-    404,
-    "another tenant's simulation_id must not resolve",
-  );
-  assert.equal(
-    stolen.body.amount,
-    undefined,
-    "no field of the owner's simulation may leak",
-  );
-  assert.equal(stolen.body.owner, undefined);
+  assert.equal(reused.status, 201);
+  assert.equal(reused.body.amount.amount, "1.00");
 
   // and the owner keeps the idempotency the shortcut existed to provide
   const replay = await api.request("POST", "/v2/sandbox/payments", {
@@ -251,16 +243,17 @@ test("sandbox simulations stay tenant-scoped on the create-with-known-id path", 
     body: { scenario: "onboarding.approved" },
   });
   assert.equal(onboarding.status, 201);
-  const stolenOnboarding = await api.request("POST", "/v2/sandbox/onboarding", {
+  const reusedOnboarding = await api.request("POST", "/v2/sandbox/onboarding", {
     key: attacker.key,
     body: {
-      scenario: "onboarding.approved",
+      scenario: "onboarding.declined",
       simulation_id: onboarding.body.id,
     },
   });
+  assert.equal(reusedOnboarding.status, 201);
   assert.equal(
-    stolenOnboarding.status,
-    404,
+    reusedOnboarding.body.scenario,
+    "onboarding.declined",
     "onboarding create path must be scoped too",
   );
 });

@@ -5,7 +5,7 @@
  * it prevents new financial/provider work from being created against logically
  * closed/deleted resources before the handler can mutate state.
  */
-import { ApiError } from "./lib.js";
+import { ApiError, balanceOf } from "./lib.js";
 import { bankingEnv } from "./runtime-env.js";
 
 function owned(collection, id, key, noun) {
@@ -38,6 +38,43 @@ function openAccount(db, id, key) {
     );
   }
   return account;
+}
+
+/** Money that would still come back to this account after it closed. */
+function accountDependencies(db, accountId) {
+  const linked = [];
+  const some = (collection, test) =>
+    [...(collection?.values() ?? [])].some(
+      (row) => row.account === accountId && test(row),
+    );
+  if (
+    [...db.transfers.values()].some(
+      (row) =>
+        row.from === accountId &&
+        !["settled", "failed", "canceled"].includes(row.status),
+    )
+  ) {
+    linked.push("transfers that have not finished");
+  }
+  if (
+    some(
+      db.vaults,
+      (row) =>
+        row.status === "active" && balanceOf(row.id, row.currency) !== 0n,
+    )
+  ) {
+    linked.push("vaults holding money");
+  }
+  if (some(db.creditLines, (row) => balanceOf(row.id, row.currency) !== 0n)) {
+    linked.push("credit still owed");
+  }
+  if (some(db.fxLpPositions, (row) => row.status === "active")) {
+    linked.push("active liquidity positions");
+  }
+  if (some(db.simulations, (row) => row.awaiting_advance === true)) {
+    linked.push("sandbox payments waiting to settle");
+  }
+  return linked;
 }
 
 function customerDependencies(db, customerId) {
@@ -115,6 +152,54 @@ export function assertResourceLifecycle({ method, pattern, ctx, db }) {
 
   if (method === "PATCH" && pattern === "/v2/accounts/:id") {
     openAccount(db, ctx.params.id, key);
+    return;
+  }
+
+  if (method === "DELETE" && pattern === "/v2/accounts/:id") {
+    const account = owned(db.accounts, ctx.params.id, key, "account");
+    const dependencies = accountDependencies(db, account.id);
+    if (dependencies.length) {
+      throw new ApiError(
+        "conflict",
+        409,
+        `Account ${account.id} cannot be closed while linked ${dependencies.join(", ")} remain`,
+      );
+    }
+    return;
+  }
+
+  if (method === "POST" && pattern === "/v2/accounts/:id/credit") {
+    openAccount(db, ctx.params.id, key);
+    return;
+  }
+
+  if (method === "POST" && pattern === "/v2/sandbox/payments") {
+    if (body.account) openAccount(db, body.account, key);
+    return;
+  }
+
+  if (method === "POST" && /^\/v2\/ramps\/(?:on|off)$/.test(pattern)) {
+    openAccount(db, body.account, key);
+    return;
+  }
+
+  if (method === "POST" && pattern === "/v2/quotes/:id/execute") {
+    openAccount(db, body.from_account, key);
+    openAccount(db, body.to_account, key);
+    return;
+  }
+
+  if (method === "POST" && pattern === "/v2/credit/:id/draw") {
+    const line = owned(db.creditLines, ctx.params.id, key, "credit line");
+    openAccount(db, line.account, key);
+    return;
+  }
+
+  if (
+    method === "POST" &&
+    (pattern === "/v2/mandates" || pattern === "/v2/subscriptions")
+  ) {
+    activeCustomer(db, body.customer, key);
     return;
   }
 

@@ -459,6 +459,9 @@ class PersistentLedger {
     this._selectAccount = sqlite.prepare(
       `SELECT amount FROM ledger WHERE account = ? AND currency = ?`,
     );
+    this._selectCurrencies = sqlite.prepare(
+      `SELECT DISTINCT currency FROM ledger WHERE account = ?`,
+    );
   }
   balance(account, currency) {
     let n = 0n;
@@ -471,6 +474,15 @@ class PersistentLedger {
       }
     }
     return n;
+  }
+  /** Every currency this account has ever moved. */
+  currencies(account) {
+    const seen = new Set(
+      this._selectCurrencies.all(account).map((r) => r.currency),
+    );
+    for (const r of requestScope.getStore()?.ledger ?? [])
+      if (r.account === account) seen.add(r.currency);
+    return [...seen];
   }
   push(row) {
     const store = requestScope.getStore();
@@ -700,8 +712,10 @@ function assertNoOverdraft(entries) {
 }
 
 export function post(entries, memo) {
-  const sum = entries.reduce((n, e) => n + e.amount, 0n);
-  if (sum !== 0n)
+  const sums = new Map();
+  for (const e of entries)
+    sums.set(e.currency, (sums.get(e.currency) ?? 0n) + e.amount);
+  if ([...sums.values()].some((sum) => sum !== 0n))
     throw new ApiError("internal-error", 500, "Ledger entries do not balance");
   assertNoOverdraft(entries);
   const store = requestScope.getStore();

@@ -265,7 +265,7 @@ route(
     const app = must(db.applications, params.id, "application", key);
     guardMutable(app);
     need(body, ["name"]);
-    const ind = { id: ksuid("ind"), ...body, created_at: now() };
+    const ind = { ...body, id: ksuid("ind"), created_at: now() };
     app.individuals.push(ind);
     app.updated_at = now();
     emit(
@@ -482,12 +482,13 @@ route("DELETE", "/v2/accounts/:id", ({ params, key }) => {
   const a = must(db.accounts, params.id, "account", key);
   if (a.status === "closed")
     throw new ApiError("conflict", 409, `Account ${a.id} is already closed`);
-  const bal = balanceOf(a.id, a.currency);
-  if (bal !== 0n) {
+  for (const currency of db.ledger.currencies(a.id)) {
+    const bal = balanceOf(a.id, currency);
+    if (bal === 0n) continue;
     throw new ApiError(
       "conflict",
       409,
-      `Account ${a.id} holds a non-zero balance of ${fromMinor(bal)} ${a.currency}; sweep it before closing`,
+      `Account ${a.id} holds a non-zero balance of ${fromMinor(bal)} ${currency}; sweep it before closing`,
     );
   }
   a.status = "closed";

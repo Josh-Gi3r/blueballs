@@ -397,6 +397,14 @@ route("PATCH", "/v2/credit/:id/collateral", ({ params, body, key }) => {
     );
   positiveMinor(body.amount);
   c.collateral = { amount: body.amount, currency: cur };
+  const drawn = balanceOf(c.id, c.currency);
+  if (drawn > 0n && maxDrawableMinor(c) < drawn) {
+    throw new ApiError(
+      "conflict",
+      409,
+      `Collateral of ${body.amount} ${cur} does not cover the ${fromMinor(drawn)} ${c.currency} drawn; repay first`,
+    );
+  }
   emit(
     "credit_line.collateral_adjusted",
     { id: c.id, collateral: c.collateral },
@@ -463,8 +471,7 @@ route("POST", "/v2/quotes/:id/execute", ({ params, body, key }) => {
 
   q.executed = true;
   q.executed_at = now();
-  q.settlement_status =
-    q.settlement === "when_matched" ? "pending_match" : "settled";
+  q.settlement_status = "settled"; // Both legs above are already posted.
   q.from_account = fromAcc.id;
   q.to_account = toAcc.id;
   emit(

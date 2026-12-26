@@ -424,8 +424,17 @@ function computeNextRun(startISO, interval, count) {
     );
   if (interval === "day") d.setUTCDate(d.getUTCDate() + count);
   else if (interval === "week") d.setUTCDate(d.getUTCDate() + count * 7);
-  else if (interval === "month") d.setUTCMonth(d.getUTCMonth() + count);
-  else d.setUTCFullYear(d.getUTCFullYear() + count);
+  else {
+    // The 31st runs on the last day of a shorter month, never in the next one.
+    const day = d.getUTCDate();
+    d.setUTCDate(1);
+    if (interval === "month") d.setUTCMonth(d.getUTCMonth() + count);
+    else d.setUTCFullYear(d.getUTCFullYear() + count);
+    const lastDay = new Date(
+      Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0),
+    ).getUTCDate();
+    d.setUTCDate(Math.min(day, lastDay));
+  }
   return d.toISOString();
 }
 

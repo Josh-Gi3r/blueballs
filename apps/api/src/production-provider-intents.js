@@ -52,9 +52,13 @@ function rewriteCurrentEvent(db, commandId, oldType, newType, data) {
   }
 }
 
-function destinationFor(db, id) {
+/** The payout destination, looked up only among the transfer owner's recipients. */
+function destinationFor(db, transfer) {
+  const id = transfer.destination;
   if (!id) return null;
   for (const recipient of db.recipients.values()) {
+    if (recipient.owner !== transfer.owner) continue;
+    if (transfer.recipient && recipient.id !== transfer.recipient) continue;
     const destination = recipient.destinations?.find(
       (candidate) => candidate.id === id,
     );
@@ -168,7 +172,7 @@ export function prepareProductionProviderIntent({
     const transfer = db.transfers.get(result.id);
     if (!transfer)
       throw new Error(`Transfer ${result.id} vanished before provider queue`);
-    const destination = destinationFor(db, transfer.destination);
+    const destination = destinationFor(db, transfer);
     const job = queue({
       capability: "payments.transfer",
       action: "submit",

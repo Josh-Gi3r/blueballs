@@ -195,7 +195,7 @@ function blueprintFrom(body) {
       wallets: capabilities.includes("wallets")
         ? "sandbox wallet records"
         : "disabled",
-      ai: "Cloudflare Workers AI · Kimi K2.6",
+      ai: "Cloudflare Workers AI",
     },
     trust_boundary: {
       configurable: [

@@ -7,6 +7,7 @@ import {
   ApiError,
   need,
   toMinor,
+  positiveMinor,
   fromMinor,
   ksuid,
   db,
@@ -206,7 +207,7 @@ route("POST", "/v2/ramps/on", ({ body, key }) => {
       `${to} redeems against ${STABLECOINS[to].peg}, not ${acc.currency}. On-ramp is 1:1 — convert first.`,
     );
   }
-  const minor = toMinor(body.amount);
+  const minor = positiveMinor(body.amount);
   if (balanceOf(acc.id, acc.currency) < minor) {
     throw new ApiError(
       "insufficient-balance",
@@ -281,7 +282,7 @@ route("POST", "/v2/ramps/off", ({ body, key }) => {
       `${from} redeems to ${STABLECOINS[from].peg}, not ${acc.currency}`,
     );
   }
-  const minor = toMinor(body.amount);
+  const minor = positiveMinor(body.amount);
   if (balanceOf(acc.id, from) < minor) {
     throw new ApiError(
       "insufficient-balance",

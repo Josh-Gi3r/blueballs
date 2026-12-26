@@ -113,9 +113,30 @@ function normalizePolicyRule(input) {
 }
 
 /** Execute a wallet send that cleared its approval chain — real double-entry. */
+function assertWalletPolicies(w, minor, currency) {
+  for (const p of policies.values()) {
+    if (!p.attached.some((a) => a.type === "wallet" && a.id === w.id)) continue;
+    for (const rule of p.rules) {
+      if (
+        rule.type === "max_amount" &&
+        String(rule.currency).toUpperCase() === currency &&
+        minor > toMinor(rule.amount)
+      ) {
+        throw new ApiError(
+          "limit-exceeded",
+          400,
+          `Policy ${p.id} caps sends at ${rule.amount} ${currency}`,
+        );
+      }
+    }
+  }
+}
+
 function executeWalletSend(a) {
   const w = wallets.get(a.wallet);
   const minor = toMinor(a.amount.amount);
+  // A cap added while the send was waiting for approval still applies.
+  assertWalletPolicies(w, minor, a.amount.currency);
   post(
     [
       { account: w.id, currency: a.amount.currency, amount: -minor },
@@ -315,8 +336,16 @@ route(
     };
     if (c.resource?.type === "wallet") {
       const w = must(wallets, c.resource.id, "wallet", key);
+      if (w.currency !== c.threshold.currency) {
+        throw new ApiError(
+          "validation-error",
+          400,
+          `Wallet ${w.id} holds ${w.currency}; a threshold in ${c.threshold.currency} would never apply`,
+        );
+      }
       w.approval_chain = c.id;
     }
+    if (c.resource?.type === "card") must(cards, c.resource.id, "card", key);
     chains.set(c.id, c);
     emit("approval_chain.created", c, { tenantId: c.owner });
     return c;
@@ -627,22 +656,7 @@ route("POST", "/v2/wallets/:id/send", ({ params, body, key }) => {
       `Wallet holds ${fromMinor(balanceOf(w.id, currency))} ${currency}`,
     );
   }
-  for (const p of policies.values()) {
-    if (!p.attached.some((a) => a.type === "wallet" && a.id === w.id)) continue;
-    for (const rule of p.rules) {
-      if (
-        rule.type === "max_amount" &&
-        String(rule.currency).toUpperCase() === currency &&
-        minor > toMinor(rule.amount)
-      ) {
-        throw new ApiError(
-          "limit-exceeded",
-          400,
-          `Policy ${p.id} caps sends at ${rule.amount} ${currency}`,
-        );
-      }
-    }
-  }
+  assertWalletPolicies(w, minor, currency);
   const chain = w.approval_chain ? chains.get(w.approval_chain) : null;
   if (
     chain &&
@@ -742,8 +756,8 @@ route(
       ? String(body.currency).toUpperCase()
       : (RAILS[body.rail]?.currency ?? null);
     const d = {
-      id: ksuid("dst"),
       ...body,
+      id: ksuid("dst"),
       currency,
       name_check: "unchecked",
       created_at: now(),
@@ -771,6 +785,9 @@ route("PATCH", "/v2/destinations/:id", ({ params, body, key }) => {
   Object.assign(destination, body, {
     id: destination.id,
     created_at: destination.created_at,
+    // Only the payee check may report a result.
+    name_check: destination.name_check,
+    name_checked_at: destination.name_checked_at,
     updated_at: now(),
   });
   if (nameChanged) destination.name_check = "unchecked";

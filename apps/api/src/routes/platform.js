@@ -9,12 +9,12 @@ import {
   ksuid,
   need,
   must,
-  ownedBy,
   paginate,
   now,
   ApiError,
   fromMinor,
   toMinor,
+  positiveMinor,
   post,
   balanceOf,
   RAILS,
@@ -166,6 +166,12 @@ route("POST", "/v2/webhooks/deliveries/:did/replay", ({ params, key }) => {
 
 const simulations = collection("simulations");
 
+/** Callers may choose a simulation_id, so each tenant gets its own set of names. */
+const simulationKey = (key, id) => `${principalId(key)}/${id}`;
+/** Falls back to the bare id for simulations saved before names were separated. */
+const storedSimulationKey = (key, id) =>
+  simulations.has(simulationKey(key, id)) ? simulationKey(key, id) : id;
+
 const PAYMENT_SCENARIOS = {
   "payment.success": {
     awaiting_advance: false,
@@ -248,6 +254,7 @@ route(
   "/v2/sandbox/payments",
   ({ body, key }) => {
     need(body, ["scenario", "amount", "currency"]);
+    positiveMinor(body.amount);
     const scenario = PAYMENT_SCENARIOS[body.scenario];
     if (!scenario) {
       throw new ApiError(
@@ -264,8 +271,8 @@ route(
       );
     }
     const simId = body.simulation_id || ksuid("sim");
-    const existing = simulations.get(simId);
-    if (existing) return ownedBy(existing, key, "simulation", simId);
+    const existing = simulations.get(storedSimulationKey(key, simId));
+    if (existing?.owner === principalId(key)) return existing;
 
     if (body.account) {
       const acc = must(db.accounts, body.account, "account", key);
@@ -318,7 +325,7 @@ route(
     );
     sim.event_ids.push(evt.id);
 
-    simulations.set(sim.id, sim);
+    simulations.set(simulationKey(key, sim.id), sim);
     return sim;
   },
   { created: true },
@@ -345,8 +352,8 @@ route(
       );
     }
     const simId = body.simulation_id || ksuid("sim");
-    const existing = simulations.get(simId);
-    if (existing) return ownedBy(existing, key, "simulation", simId);
+    const existing = simulations.get(storedSimulationKey(key, simId));
+    if (existing?.owner === principalId(key)) return existing;
 
     if (body.customer) must(db.customers, body.customer, "customer", key);
 
@@ -393,14 +400,15 @@ route(
     );
     sim.event_ids.push(evt.id);
 
-    simulations.set(sim.id, sim);
+    simulations.set(simulationKey(key, sim.id), sim);
     return sim;
   },
   { created: true },
 );
 
 route("POST", "/v2/sandbox/:id/advance", ({ params, body, key }) => {
-  const sim = must(simulations, params.id, "simulation", key);
+  const simKey = storedSimulationKey(key, params.id);
+  const sim = must(simulations, simKey, "simulation", key);
   if (!sim.awaiting_advance) {
     throw new ApiError(
       "conflict",
@@ -459,12 +467,13 @@ route("POST", "/v2/sandbox/:id/advance", ({ params, body, key }) => {
     awaiting_advance: sim.awaiting_advance,
     at: sim.updated_at,
   });
-  simulations.set(sim.id, sim);
+  simulations.set(simKey, sim);
   return sim;
 });
 
 route("GET", "/v2/sandbox/:id", ({ params, key }) => {
-  const sim = must(simulations, params.id, "simulation", key);
+  const simKey = storedSimulationKey(key, params.id);
+  const sim = must(simulations, simKey, "simulation", key);
   const callbacks = sim.event_ids
     .flatMap((eid) =>
       [...deliveries.values()].filter((d) => d.event_id === eid),
@@ -569,15 +578,24 @@ route(
       .filter((r) => r.amount > 0n)
       .reduce((n, r) => n + r.amount, 0n);
 
-    const accountRows = rows.filter((r) => r.account === acc.id);
-    const net = accountRows.reduce((n, r) => n + r.amount, 0n);
-    const closing = balanceOf(acc.id, acc.currency);
-    const opening = closing - net;
+    let opening = 0n;
+    let closing = 0n;
+    for (const r of allRows) {
+      if (r.account !== acc.id || r.currency !== acc.currency) continue;
+      const t = Date.parse(r.at);
+      if (t < from) opening += r.amount;
+      if (t <= to) closing += r.amount;
+    }
 
+    // The other side of a trade can be another customer. They stay anonymous.
+    const shownAccount = (id) => {
+      const other = db.accounts.get(id);
+      return other && other.owner !== acc.owner ? "counterparty" : id;
+    };
     const lineItems = rows.map((r) => ({
       txn: r.txn,
       at: r.at,
-      account: r.account,
+      account: shownAccount(r.account),
       currency: r.currency,
       debit: r.amount < 0n ? fromMinor(-r.amount) : null,
       credit: r.amount > 0n ? fromMinor(r.amount) : null,
