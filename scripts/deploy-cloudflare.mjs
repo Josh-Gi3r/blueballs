@@ -108,7 +108,7 @@ async function verifyLiveParity(expectedSha) {
     try {
       const responses = await Promise.all(
         paths.map((path) =>
-          fetch(`https://blueballs.tech${path}?deploy=${expectedSha}`, {
+          fetch(`https://blueballs.tech${path}`, {
             headers: { "cache-control": "no-cache" },
             signal: AbortSignal.timeout(10_000),
           }),
