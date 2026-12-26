@@ -28,6 +28,26 @@
   <img src="docs/assets/readme/home-hero.png" alt="Blueballs — Build the financial institution your market needs" width="100%" />
 </p>
 
+## Run it in a minute
+
+You need Node.js 24.15 or newer in the 24 line, and pnpm 11.21 or newer.
+
+```bash
+git clone https://github.com/Josh-Gi3r/blueballs.git
+cd blueballs
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Then, in a second terminal, settle a test payment and net a pool of currency payments:
+
+```bash
+node examples/banking-quickstart.mjs http://localhost:5290
+node examples/fx-netting.mjs http://localhost:5290
+```
+
+The site opens at `http://localhost:5280`, and nothing needs an account or real money. **[Get started](docs/GETTING-STARTED.md)** explains each step. **[Every document is in one map](docs/README.md)**.
+
 ## Own the financial stack
 
 Most financial products are assembled around black boxes: a banking platform owns the ledger, another vendor owns cards, another owns FX, another owns orchestration, and the institution is left integrating everybody else's abstractions.
@@ -98,7 +118,7 @@ Liquidity becomes eligible **after policy**. Routes compete on exact economics. 
 
 A euro to Singapore dollar payment, a Singapore dollar to peso payment and a peso to euro payment can settle one another with no dealer. Blueballs finds these loops across every currency at once and trades only the leftover. Payments that shrink the leftover are paid for it, fees add up to the dealer's cost exactly, and no payment pays more than it would alone.
 
-[Try it with your own payments](https://blueballs.tech/fx/check) · [Read the engine](packages/fx-liquidity/src/netting.js) · [Read the proof](packages/fx-liquidity/test/netting.test.js)
+[Try it with your own payments](https://blueballs.tech/fx/check) · [How it works](docs/FX-NETTING.md) · [Read the engine](packages/fx-liquidity/src/netting.js) · [Read the proof](packages/fx-liquidity/test/netting.test.js)
 
 Production deployments plug in their own market, liquidity, banking and execution relationships through the adapter-driven production FX runtime while Blueballs retains the canonical policy, routing and lifecycle contract.
 
@@ -160,36 +180,6 @@ That separation is leverage:
 - build institution-specific infrastructure without forking the financial semantics.
 
 Explore the **[Blueballs Provider Directory](https://blueballs.tech/ecosystem)**.
-
-## Quickstart
-
-Requirements:
-
-- Node.js 24.15 or newer within the 24.x release line
-- pnpm 11.21 or newer
-
-```bash
-git clone https://github.com/Josh-Gi3r/blueballs.git
-cd blueballs
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-The development stack starts:
-
-| Service | Address |
-| --- | --- |
-| Website | `http://localhost:5280` |
-| Banking API | `http://localhost:5290/v2` |
-| FX node | `http://localhost:8788` |
-
-Open `http://localhost:5280/sandbox` to build a product environment, or run the complete banking example:
-
-```bash
-node examples/banking-quickstart.mjs http://localhost:5290
-```
-
-Individual services are available through `pnpm dev:site`, `pnpm dev:api` and `pnpm dev:fx`.
 
 ## Architecture
 
@@ -289,24 +279,17 @@ The project is deliberately provider-neutral and jurisdiction-flexible so seriou
 
 ## Documentation
 
-| Document | Purpose |
+| Start here | For |
 | --- | --- |
-| [VISION.md](VISION.md) | Where Blueballs is going |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | System architecture, ownership and extension points |
-| [PRODUCTION-HARDENING.md](PRODUCTION-HARDENING.md) | Executable engineering assurance |
-| [SANDBOX.md](SANDBOX.md) | Sandbox Builder |
-| [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md) | Publish-ready v0.2 launch notes |
-| [apps/api/README.md](apps/api/README.md) | Banking runtime |
-| [apps/fx-node/README.md](apps/fx-node/README.md) | FX runtime and production composition |
-| [packages/fx-sdk/README.md](packages/fx-sdk/README.md) | JavaScript FX SDK |
-| [docs/PROVIDER-GATEWAY.md](docs/PROVIDER-GATEWAY.md) | Banking provider protocol |
-| [docs/PROVIDER-CONFORMANCE.md](docs/PROVIDER-CONFORMANCE.md) | Provider adapter conformance |
-| [spec/fx/ADAPTERS.md](spec/fx/ADAPTERS.md) | FX production adapter contract |
-| [docs/IAM.md](docs/IAM.md) | Machine credentials, human attribution and approvals |
-| [docs/SCALING.md](docs/SCALING.md) | Authoritative shards and scale-out architecture |
-| [OPERATIONS.md](OPERATIONS.md) | Deployment and operations |
-| [SECURITY.md](SECURITY.md) | Security engineering and disclosure |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Build with the project |
+| [Get started](docs/GETTING-STARTED.md) | Run the stack and settle a test payment |
+| [Builder guides](https://blueballs.tech/guides) | Follow one task at a time with commands you can copy |
+| [API reference](https://blueballs.tech/developers) | Every banking operation |
+| [How netting works](docs/FX-NETTING.md) | The FX engine's method, prices and limits |
+| [Provider gateway](docs/PROVIDER-GATEWAY.md) | Connect a bank, card or identity provider |
+| [Operations guide](OPERATIONS.md) | Deploy, back up and restore |
+| [Security](SECURITY.md) | Report a vulnerability |
+| [Contributing](CONTRIBUTING.md) | Make your first change |
+| [Documentation map](docs/README.md) | Everything else, by task |
 
 ## License
 

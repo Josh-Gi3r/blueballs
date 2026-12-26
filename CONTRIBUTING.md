@@ -103,7 +103,7 @@ pnpm verify
 pnpm verify:release
 ```
 
-Do not create or depend on GitHub Actions or `.github/workflows/**` unless the user request literally contains `ALLOW GITHUB ACTIONS FOR THIS TASK`.
+Checks run on your machine and before each release, not in GitHub Actions. Please do not add files to `.github/workflows`.
 
 ## Changing financial behaviour
 

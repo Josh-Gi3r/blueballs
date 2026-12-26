@@ -71,7 +71,7 @@ pnpm verify
 pnpm verify:release
 ```
 
-Do not add or depend on GitHub Actions unless the user request literally contains `ALLOW GITHUB ACTIONS FOR THIS TASK`.
+The project does not use GitHub Actions.
 
 The strongest release proof should be surfaced publicly as product evidence, while the underlying verification remains reproducible from the exact checkout.
 

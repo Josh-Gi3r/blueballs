@@ -2,7 +2,7 @@
 
 Blueballs is distributed under the MIT License. It also depends on third-party open-source software under its own licences.
 
-This notice records the principal direct dependencies of the `0.1.x` reference line. The release workflow also produces a machine-readable dependency inventory from the locked workspace.
+This notice records the principal direct dependencies. The release check also produces a machine-readable dependency inventory from the locked workspace.
 
 ## JavaScript and TypeScript
 
@@ -36,7 +36,7 @@ Reference Dockerfiles currently use the official `node:24.15.0-alpine` image. Th
 
 ## Full dependency inventory
 
-Before a tagged release, run the release workflow or:
+Before a tagged release, run:
 
 ```bash
 pnpm install --frozen-lockfile

@@ -200,6 +200,7 @@ step("Product and publication truth");
     ["page claims", "scripts/check-page-truth.mjs"],
     ["sandbox signup single-flight", "scripts/check-single-flight.mjs"],
     ["provider relationship truth", "scripts/check-provider-truth.mjs"],
+    ["documentation links", "scripts/check-doc-links.mjs"],
     ["product screenshots", "scripts/check-doc-assets.mjs"],
     ["reference image contents", "scripts/check-reference-image.mjs"],
   ];

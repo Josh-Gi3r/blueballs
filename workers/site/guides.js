@@ -4,6 +4,7 @@
  * Every request in `steps` is executed in order against the banking API by
  * apps/api/test/guides.test.js, so a published example always works.
  * `save` names the shell variable that keeps a value for later steps.
+ * `open` marks a request that needs no key.
  */
 const SITE = "https://blueballs.tech";
 const SOURCE = "https://github.com/Josh-Gi3r/blueballs";
@@ -473,7 +474,96 @@ export const GUIDES = [
         "No. The sandbox uses fixed reference rates so that results can be repeated. A production deployment connects its own market data and liquidity.",
       ],
     ],
-    related: ["double-entry-ledger", "stablecoin-card-programme"],
+    related: ["fx-netting", "double-entry-ledger"],
+  },
+  {
+    slug: "fx-netting",
+    title: "FX netting: how payments in many currencies cancel out",
+    question: "What is multi-currency netting?",
+    answer:
+      "Multi-currency netting settles a group of payments against one another and trades only what is left. A euro to Singapore dollar payment, a Singapore dollar to peso payment and a peso to euro payment can nearly cancel, although no two of them match. A dealer then handles the remainder instead of every payment.",
+    description:
+      "Why matching payments in pairs misses most savings, how a pool is priced fairly, and how to net three currency payments with one request.",
+    updated: "2026-12-27",
+    sections: [
+      {
+        heading: "Pairs compared with a pool",
+        table: {
+          head: [
+            "Method",
+            "What cancels",
+            "Dealer needed in the example below",
+          ],
+          rows: [
+            ["One by one", "Nothing", "$132,520"],
+            [
+              "By pair",
+              "Only payments with an exact opposite, such as EUR to SGD against SGD to EUR",
+              "$132,520",
+            ],
+            ["As one pool", "Any group whose currencies balance", "$2,860"],
+          ],
+        },
+        text: [
+          "The example was chosen to cancel well. Payments that mostly run one way leave much more for a dealer.",
+        ],
+      },
+      {
+        heading: "Who pays for the remainder",
+        list: [
+          "A payment that adds to the remainder pays for it.",
+          "A payment that shrinks the remainder is paid.",
+          "All fees together equal the dealer's cost exactly.",
+          "No payment pays more than it would alone.",
+          "Arriving first or splitting a payment changes nothing.",
+        ],
+      },
+      {
+        heading: "What an operator still decides",
+        list: [
+          "How long a pool stays open. Waiting cancels more and delays payments.",
+          "Which payments enter. Only funded payments should count.",
+          "Who carries the exchange rate until the remainder is traded.",
+          "Which dealer trades the remainder.",
+        ],
+      },
+    ],
+    stepsHeading: "Net three payments with one request",
+    steps: [
+      {
+        title: "Send the pool and read the plan",
+        method: "POST",
+        path: "/v2/fx/netting",
+        open: true,
+        body: {
+          payments: [
+            { id: "suppliers", from: "EUR", to: "SGD", amount: "42000.00" },
+            { id: "payroll", from: "SGD", to: "PHP", amount: "58000.00" },
+            { id: "exports", from: "PHP", to: "EUR", amount: "2500000.00" },
+          ],
+          rates: { EUR: "1.08", SGD: "0.77", PHP: "0.017" },
+        },
+      },
+    ],
+    faq: [
+      [
+        "Does netting remove the dealer?",
+        "Only when every currency balances. Otherwise a dealer trades the remainder, which is usually smaller than the full amount.",
+      ],
+      [
+        "Does Blueballs store the payments?",
+        "No. The request returns a plan and keeps nothing. The calculator on this site runs entirely in your browser.",
+      ],
+      [
+        "Which payments cancel well?",
+        "Trade between countries that both import and export. Remittances mostly run one way, so little cancels.",
+      ],
+    ],
+    external: {
+      url: `${SITE}/fx/check`,
+      text: "Try the netting calculator with your own payments",
+    },
+    related: ["stablecoin-fx", "double-entry-ledger"],
   },
   {
     slug: "connect-payment-provider",
@@ -579,7 +669,8 @@ const esc = (value) =>
 /** The shell command shown on the page. printf keeps escaped characters intact in every shell. */
 export function stepCommand(step, base = SITE) {
   const parts = [`curl -s "${base}${step.path}"`];
-  if (step.path !== "/v2/auth/signup") parts.push('-H "x-api-key: $KEY"');
+  if (step.path !== "/v2/auth/signup" && !step.open)
+    parts.push('-H "x-api-key: $KEY"');
   if (step.method === "POST") {
     parts.push('-H "content-type: application/json"');
     parts.push(

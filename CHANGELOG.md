@@ -13,6 +13,12 @@ Tagged releases follow semantic versioning.
 - **`POST /v2/fx/netting`** returns the full plan with no key and no stored state.
 - **The netting calculator at `/fx/check`** runs the same engine in the browser on pasted payments.
 
+### Documentation
+
+- **Get started** takes a new builder from clone to a settled payment and a netted currency pool.
+- **The documentation map** groups every document by task, and the standard check proves each one is reachable.
+- **Runnable examples** cover banking and netting, and run in the test suite.
+
 ## [0.2.0] - 2026-09-13
 
 **Own the financial stack.**
