@@ -1,5 +1,4 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { BrandLockup } from "../Brand";
 import ProviderMatchPanel from "../ecosystem/ProviderMatchPanel";
 import { trackGrowthEvent } from "../growth/events";
 import BlueprintLibrary from "./BlueprintLibrary";
@@ -75,12 +74,6 @@ export default function BlueprintPage({ onNavigate }: BlueprintPageProps) {
   if (!blueprint) {
     return (
       <main className="shared-blueprint-page">
-        <header className="shared-blueprint-header">
-          <button type="button" onClick={() => onNavigate("/home")}>
-            <BrandLockup linked={false} />
-          </button>
-          <span>BLUEPRINTS</span>
-        </header>
         <section className="shared-blueprint-invalid shared-blueprint-library-hero">
           <span>SHAREABLE PRODUCT ARCHITECTURE</span>
           <h1>Start from a product. Fork the architecture.</h1>
@@ -110,9 +103,6 @@ export default function BlueprintPage({ onNavigate }: BlueprintPageProps) {
       }
     >
       <header className="shared-blueprint-header">
-        <button type="button" onClick={() => onNavigate("/home")}>
-          <BrandLockup linked={false} />
-        </button>
         <div>
           <span>SHARED BLUEPRINT</span>
           <button type="button" onClick={() => onNavigate("/blueprint")}>

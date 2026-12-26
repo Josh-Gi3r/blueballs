@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { FOOTER, NAV } from "../../src/site-links.js";
+import { guideDocument } from "./guides.js";
 
 const header = readFileSync(
   new URL("../../src/CanonicalHeader.tsx", import.meta.url),
@@ -10,35 +12,35 @@ const css = readFileSync(
   new URL("../../src/canonical-header.css", import.meta.url),
   "utf8",
 );
+const worker = readFileSync(new URL("./index.js", import.meta.url), "utf8");
+const KNOWN_PAGES = [
+  ...worker
+    .match(/const KNOWN_PAGES = new Set\(\[([\s\S]*?)\]\)/)[1]
+    .matchAll(/"([^"]+)"/g),
+].map((match) => match[1]);
 const main = readFileSync(
   new URL("../../src/main.tsx", import.meta.url),
   "utf8",
 );
 
-const NAV_SEQUENCE = [
-  ["Home", "/home"],
-  ["Products", "/products"],
-  ["Stablecoin FX", "/fx"],
-  ["Developers", "/developers"],
-  ["Cards", "/cards"],
-  ["Providers", "/ecosystem"],
-  ["Blueprints", "/blueprint"],
-  ["Proof", "/proof"],
-  ["Build with us", "/contact"],
-];
-
-test("canonical public IA has one exact order", () => {
-  let cursor = -1;
-  for (const [label, path] of NAV_SEQUENCE) {
-    const needle = `["${label}", "${path}"]`;
-    const index = header.indexOf(needle);
-    assert.ok(index > cursor, `${needle} must appear in canonical order`);
-    cursor = index;
-  }
+test("every page a visitor can open is one click from the menu or footer", () => {
+  const offered = new Set(
+    [...NAV, ...FOOTER.flatMap(([, links]) => links)].map(([, href]) => href),
+  );
+  assert.ok(KNOWN_PAGES.length > 5);
+  for (const path of KNOWN_PAGES)
+    if (path !== "/") assert.ok(offered.has(path), `${path} has no link`);
+  assert.ok(offered.has("/guides"));
   assert.match(header, /onClick=\{\(\) => go\("\/sandbox"\)\}/);
 });
 
-test("full product shells use the canonical header while contextual products keep theirs", () => {
+test("the guides carry the same menu and footer as the rest of the site", () => {
+  const html = guideDocument("/guides");
+  for (const [label, href] of [...NAV, ...FOOTER.flatMap(([, links]) => links)])
+    assert.ok(html.includes(`<a href="${href}"`), `${label} is missing`);
+});
+
+test("full product shells use the canonical header while the sandbox keeps its own", () => {
   for (const path of [
     "/home",
     "/products",
@@ -47,6 +49,7 @@ test("full product shells use the canonical header while contextual products kee
     "/developers",
     "/cards",
     "/ecosystem",
+    "/blueprint",
     "/proof",
     "/contact",
   ]) {
@@ -57,7 +60,6 @@ test("full product shells use the canonical header while contextual products kee
     header.match(
       /FULL_PUBLIC_HEADER_PATHS = new Set\(\[([\s\S]*?)\]\);/,
     )?.[1] ?? "";
-  assert.doesNotMatch(fullSet, /"\/blueprint"/);
   assert.doesNotMatch(fullSet, /"\/sandbox"/);
 });
 

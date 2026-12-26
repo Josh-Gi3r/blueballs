@@ -2447,70 +2447,72 @@ export default function App() {
           </div>
         )}
 
-        {/* FOOTER */}
-        <div
-          data-pad
-          className="bb-footer"
-          style={{
-            padding: "26px",
-            display: "grid",
-            gap: 12,
-            background: "#07144F",
-            color: "#FFFFFF",
-            borderRadius: 18,
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <BrandLockup compact inverse />
-            <div
-              style={{
-                fontSize: 13.5,
-                lineHeight: 1.6,
-                color: "#C5CAD7",
-                maxWidth: "34ch",
-              }}
-            >
-              MIT-licensed reference software for building neobank products.
-            </div>
-            <div
-              style={{
-                fontFamily: MONO,
-                fontSize: 10.5,
-                letterSpacing: "0.08em",
-                color: "#8F98AC",
-                marginTop: 6,
-              }}
-            >
-              © 2026 · MIT LICENCE
-            </div>
-          </div>
-          {footer.map((col) => (
-            <div
-              key={col.head}
-              style={{ display: "flex", flexDirection: "column", gap: 9 }}
-            >
+        {/* FOOTER: other pages share SiteFooter */}
+        {path === "/home" && (
+          <div
+            data-pad
+            className="bb-footer"
+            style={{
+              padding: "26px",
+              display: "grid",
+              gap: 12,
+              background: "#07144F",
+              color: "#FFFFFF",
+              borderRadius: 18,
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <BrandLockup compact inverse />
+              <div
+                style={{
+                  fontSize: 13.5,
+                  lineHeight: 1.6,
+                  color: "#C5CAD7",
+                  maxWidth: "34ch",
+                }}
+              >
+                MIT-licensed reference software for building neobank products.
+              </div>
               <div
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10,
-                  letterSpacing: "0.16em",
+                  fontSize: 10.5,
+                  letterSpacing: "0.08em",
                   color: "#8F98AC",
+                  marginTop: 6,
                 }}
               >
-                {col.head}
+                © 2026 · MIT LICENCE
               </div>
-              {col.links.map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  style={{ fontSize: 13.5, color: "#E4E7EE" }}
-                >
-                  {label}
-                </a>
-              ))}
             </div>
-          ))}
-        </div>
+            {footer.map((col) => (
+              <div
+                key={col.head}
+                style={{ display: "flex", flexDirection: "column", gap: 9 }}
+              >
+                <div
+                  style={{
+                    fontFamily: MONO,
+                    fontSize: 10,
+                    letterSpacing: "0.16em",
+                    color: "#8F98AC",
+                  }}
+                >
+                  {col.head}
+                </div>
+                {col.links.map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    style={{ fontSize: 13.5, color: "#E4E7EE" }}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,19 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { BrandLockup } from "./Brand";
 import { usePath } from "./router";
+import { NAV } from "./site-links.js";
+import SiteFooter, { SERVED } from "./SiteFooter";
 import "./canonical-header.css";
 
-export const CANONICAL_PUBLIC_NAV = [
-  ["Home", "/home"],
-  ["Products", "/products"],
-  ["Stablecoin FX", "/fx"],
-  ["Developers", "/developers"],
-  ["Cards", "/cards"],
-  ["Providers", "/ecosystem"],
-  ["Blueprints", "/blueprint"],
-  ["Proof", "/proof"],
-  ["Build with us", "/contact"],
-] as const;
+const CANONICAL_PUBLIC_NAV = NAV as [string, string][];
 
 export const FULL_PUBLIC_HEADER_PATHS = new Set([
   "/home",
@@ -23,6 +15,7 @@ export const FULL_PUBLIC_HEADER_PATHS = new Set([
   "/developers",
   "/cards",
   "/ecosystem",
+  "/blueprint",
   "/proof",
   "/contact",
 ]);
@@ -38,7 +31,8 @@ export default function CanonicalHeader({ children }: { children: ReactNode }) {
 
   const go = (destination: string) => {
     setMobileOpen(false);
-    navigate(destination);
+    if (SERVED.has(destination)) window.location.assign(destination);
+    else navigate(destination);
   };
 
   const routeClass = path === "/contact" ? " bb-canonical-frame--contact" : "";
@@ -129,6 +123,7 @@ export default function CanonicalHeader({ children }: { children: ReactNode }) {
       )}
 
       <div className="bb-canonical-content">{children}</div>
+      {showHeader && path !== "/home" && <SiteFooter onNavigate={navigate} />}
     </div>
   );
 }
