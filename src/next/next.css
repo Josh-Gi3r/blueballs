@@ -533,21 +533,11 @@
   background: var(--ink);
   color: #d5dfff;
 }
-.nx-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  padding: 44px max(20px, 6vw);
-  background: var(--ink);
-  color: #ced8fb;
+.nx-note {
+  margin: 0;
+  padding: 24px 16px 8px;
+  text-align: center;
   font-size: 16px;
-}
-.nx-foot nav {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
 }
 [data-broken="true"] .nx-view {
   background: url(/next/campus.webp) center/cover;
@@ -675,6 +665,17 @@
   }
   .nx-top {
     gap: 4px;
+  }
+  .nx-top > .nx-button {
+    margin-left: auto;
+  }
+}
+@media (max-width: 1240px) {
+  .nx-top > nav {
+    display: none;
+  }
+  .nx-menu {
+    display: block;
   }
   .nx-top > .nx-button {
     margin-left: auto;

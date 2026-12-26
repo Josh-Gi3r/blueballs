@@ -10,6 +10,8 @@ import {
   share,
 } from "../fx-check/model";
 import { createScene } from "./scene";
+import { NAV } from "../site-links.js";
+import SiteFooter from "../SiteFooter";
 import "./next.css";
 
 const GITHUB = "https://github.com/Josh-Gi3r/blueballs";
@@ -84,16 +86,13 @@ const POOL = {
   rates: { EUR: "1.08", SGD: "0.77", PHP: "0.017" },
 };
 
-const LINKS = (
-  <>
-    <a href="/products">Products</a>
-    <a href="/fx">Exchange</a>
-    <a href="/cards">Cards</a>
-    <a href="/developers">Developers</a>
-    <a href="/guides">Guides</a>
-    <a href={GITHUB}>GitHub</a>
-  </>
-);
+const LINKS = (NAV as [string, string][])
+  .filter(([, href]) => href !== "/home")
+  .map(([label, href]) => (
+    <a key={href} href={href}>
+      {label}
+    </a>
+  ));
 
 function Stage() {
   const root = useRef<HTMLElement>(null);
@@ -529,19 +528,10 @@ export default function NextHome() {
       <Places />
       <Stack />
       <Live />
-      <footer className="nx-foot">
-        <BrandLockup inverse />
-        <p>
-          MIT licensed. Blueballs is software, not a bank. Pictures made with
-          AI.
-        </p>
-        <nav aria-label="More">
-          <a href="/ecosystem">Providers</a>
-          <a href="/blueprint">Blueprints</a>
-          <a href="/proof">Proof</a>
-          <a href="/contact">Build with us</a>
-        </nav>
-      </footer>
+      <p className="nx-note">
+        Blueballs is software, not a bank. Pictures made with AI.
+      </p>
+      <SiteFooter onNavigate={(path) => window.location.assign(path)} />
     </main>
   );
 }
