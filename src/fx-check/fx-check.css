@@ -401,6 +401,10 @@
   }
 }
 @media (max-width: 620px) {
+  .fxc-table :is(th, td) {
+    padding-inline: 6px;
+    white-space: normal;
+  }
   .fxc-table :is(th, td):is(:nth-child(2), :nth-child(3)) {
     display: none;
   }

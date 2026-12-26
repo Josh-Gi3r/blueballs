@@ -8,6 +8,7 @@
 }
 
 .bb-canonical-header {
+  font-family: Archivo, system-ui, sans-serif;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
