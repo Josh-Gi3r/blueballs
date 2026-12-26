@@ -122,7 +122,7 @@ Production FX execution is loaded through the institution's runtime adapter, whi
 ```bash
 pnpm security:release
 pnpm security:container
-pnpm sbom
+pnpm run sbom
 pnpm verify:release
 ```
 

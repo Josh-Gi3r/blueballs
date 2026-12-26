@@ -150,10 +150,10 @@ See [`docs/LOAD-CHAOS.md`](docs/LOAD-CHAOS.md) for acceptance criteria.
 ```bash
 pnpm security:release
 pnpm security:container
-pnpm sbom
+pnpm run sbom
 ```
 
-`security:release` checks tracked credentials, production dependency advisories and lint rules. `security:container` builds the pinned reference image and scans it with the pinned Trivy container. `pnpm sbom` writes the CycloneDX inventory used in release evidence.
+`security:release` checks tracked credentials, production dependency advisories and lint rules. `security:container` builds the pinned reference image and scans it with the pinned Trivy container. `pnpm run sbom` writes the CycloneDX inventory used in release evidence.
 
 See [`docs/SECURITY-VERIFICATION.md`](docs/SECURITY-VERIFICATION.md).
 

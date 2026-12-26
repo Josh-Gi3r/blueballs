@@ -56,7 +56,7 @@ pnpm --dir packages/fx-sdk pack:check
 Dependency inventory:
 
 ```bash
-pnpm sbom
+pnpm run sbom
 ```
 
 ## 4. Tell the release story

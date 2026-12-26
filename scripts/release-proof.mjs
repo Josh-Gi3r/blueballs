@@ -87,7 +87,10 @@ if (!preconditionFailure) {
     );
     if (releaseChecks.at(-1).passed) {
       releaseChecks.push(
-        executeGate("CycloneDX dependency inventory", "pnpm", ["sbom"]),
+        executeGate("CycloneDX dependency inventory", "node", [
+          // Called directly: `pnpm sbom` is now a built-in pnpm command.
+          "scripts/dependency-inventory.mjs",
+        ]),
       );
     }
     if (releaseChecks.every((check) => check.passed)) {

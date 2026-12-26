@@ -25,7 +25,7 @@ The command builds `Dockerfile.reference` from the current checkout and scans th
 ## Dependency inventory
 
 ```bash
-pnpm sbom
+pnpm run sbom
 ```
 
 This writes a CycloneDX inventory for the pnpm workspace and pinned Foundry dependencies to:

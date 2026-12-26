@@ -266,7 +266,7 @@ pnpm stress:chaos
 pnpm stress:release
 pnpm security:release
 pnpm security:container
-pnpm sbom
+pnpm run sbom
 ```
 
 ## Build on Blueballs
