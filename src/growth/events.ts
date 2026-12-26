@@ -45,8 +45,10 @@ function sessionId() {
   }
 }
 
-function attribution() {
-  if (typeof window === "undefined") return {};
+/** Where this visit first came from. Read on arrival, before the visitor moves on. */
+export function attribution() {
+  const none = { source: "", medium: "", campaign: "" };
+  if (typeof window === "undefined") return none;
   const params = new URLSearchParams(window.location.search);
   const current = {
     source: params.get("utm_source") || "",

@@ -66,6 +66,20 @@ function referrerHost(request) {
   }
 }
 
+/** The site sends its visitor's first source with Builder requests. */
+function arrivedFrom(request) {
+  const params = new URLSearchParams(
+    request.headers.get("x-blueballs-arrival") ?? "",
+  );
+  return cleanProperties(
+    Object.fromEntries(
+      ["source", "medium", "campaign"].flatMap((key) =>
+        params.get(key) ? [[key, params.get(key)]] : [],
+      ),
+    ),
+  );
+}
+
 function sameOrigin(request) {
   const origin = request.headers.get("origin");
   if (!origin) return true;
@@ -98,7 +112,7 @@ export function logServerGrowthEvent(request, env, name, properties = {}) {
     name,
     path: SERVER_EVENT_PATHS.get(name),
     session_id: null,
-    attribution: {},
+    attribution: arrivedFrom(request),
     properties,
   });
   return true;

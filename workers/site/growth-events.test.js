@@ -121,3 +121,36 @@ test("growth event intake rejects oversized payloads", async () => {
   );
   assert.equal(response.status, 413);
 });
+
+test("a build records the page that sent the visitor", () => {
+  const lines = [];
+  const original = console.log;
+  console.log = (line) => lines.push(line);
+  try {
+    for (const arrival of [
+      "source=nextcurrency&medium=card-profile&campaign=redotpay&email=a%40b.c",
+      `source=${"x".repeat(500)}`,
+      null,
+    ])
+      logServerGrowthEvent(
+        new Request("https://blueballs.tech/v2/builder/projects", {
+          method: "POST",
+          headers: arrival ? { "x-blueballs-arrival": arrival } : {},
+        }),
+        env,
+        "builder_blueprint_created",
+      );
+  } finally {
+    console.log = original;
+  }
+  const [known, long, direct] = lines.map(
+    (line) => JSON.parse(line).attribution,
+  );
+  assert.deepEqual(known, {
+    source: "nextcurrency",
+    medium: "card-profile",
+    campaign: "redotpay",
+  });
+  assert.equal(long.source.length, 160);
+  assert.deepEqual(direct, {});
+});

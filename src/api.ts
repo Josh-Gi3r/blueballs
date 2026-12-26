@@ -1,4 +1,5 @@
 import { demoFxCall, WEBSITE_FX_DEMO_LABEL } from "./fx/demoRuntime";
+import { attribution } from "./growth/events";
 import { createSingleFlight } from "./singleFlight.js";
 
 /** Live client for the Blueballs API. The docs page runs real requests through this. */
@@ -68,6 +69,12 @@ async function requestApi(
     };
     const key = getKey();
     if (useKey && key) headers["x-api-key"] = key;
+    // Our own site counts builds by where the visitor came from. A separately
+    // hosted API is never told.
+    if (!API_BASE && method === "POST" && path.startsWith("/v2/builder/"))
+      headers["x-blueballs-arrival"] = new URLSearchParams(
+        attribution(),
+      ).toString();
 
     const res = await fetch(API_BASE + path, {
       method,
