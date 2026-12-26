@@ -1,3 +1,5 @@
+import { GUIDES, GUIDE_PATHS } from "./guides.js";
+
 const SITE = "https://blueballs.tech";
 const NAV = [
   ["Cover", "/"],
@@ -174,7 +176,7 @@ export const PUBLIC_PATHS = Object.keys(PAGES);
 export function crawlerDocument(pathname) {
   const page = PAGES[pathname] ?? PAGES["/"];
   const canonical = `${SITE}${pathname === "/" ? "" : pathname}`;
-  return `<div id="root" data-server-content="true"><header><a href="/">Blueballs</a><nav>${NAV.map(([label, path]) => `<a href="${path}">${label}</a>`).join(" ")}</nav></header><main>${page.body}</main><footer><p>Blueballs is an MIT-licensed open financial operating system.</p></footer></div><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": pathname === "/" ? "SoftwareApplication" : "WebPage", name: page.title, description: page.description, url: canonical, isPartOf: { "@type": "WebSite", name: "Blueballs", url: SITE } })}</script>`;
+  return `<div id="root" data-server-content="true"><header><a href="/">Blueballs</a><nav>${NAV.map(([label, path]) => `<a href="${path}">${label}</a>`).join(" ")}</nav></header><main>${page.body}</main><footer><p>Blueballs is an MIT-licensed open financial operating system.</p><p><a href="/guides">Guides to building financial products</a></p></footer></div><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": pathname === "/" ? "SoftwareApplication" : "WebPage", name: page.title, description: page.description, url: canonical, isPartOf: { "@type": "WebSite", name: "Blueballs", url: SITE } })}</script>`;
 }
 export function pageMetadata(pathname) {
   return PAGES[pathname] ?? PAGES["/"];
@@ -183,16 +185,18 @@ export function robotsText() {
   return `# Blueballs is public and may be indexed, quoted and used by search and AI systems.\nUser-agent: *\nAllow: /\n\nContent-Signal: search=yes, ai-input=yes, ai-train=yes, use=full\nSitemap: ${SITE}/sitemap.xml\n`;
 }
 export function sitemapXml() {
-  const entries = PUBLIC_PATHS.map(
-    (path) => `<url><loc>${SITE}${path === "/" ? "" : path}</loc></url>`,
-  ).join("");
+  const entries = [...PUBLIC_PATHS, ...GUIDE_PATHS]
+    .map((path) => `<url><loc>${SITE}${path === "/" ? "" : path}</loc></url>`)
+    .join("");
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/sitemap/0.9">${entries}</urlset>`;
 }
 export function llmsText(full = false) {
-  const intro = `# Blueballs\n\nBlueballs is a free, MIT-licensed, self-hostable financial operating system for banking products, provider orchestration, institution-owned stablecoin FX and programmable financial infrastructure. The repository combines product interfaces, banking and ledger contracts, provider boundaries, FX policy/pricing/routing, settlement primitives and release proof. Production deployments connect the regulated providers, credentials and jurisdiction-specific operating policy they require.\n\n## Public pages\n${NAV.map(([label, path]) => `- [${label}](${SITE}${path})`).join("\n")}\n\n## Contract and source status\n- [Banking OpenAPI specification](${SITE}/openapi.yaml)\n- [FX OpenAPI specification](${SITE}/openapi.fx.yaml)\n- [Technical proof and live deployment parity](${SITE}/proof)\n- [Source](https://github.com/Josh-Gi3r/blueballs) — MIT licensed. Clone, inspect, fork and run it.\n- [Build with Blueballs](${SITE}/contact) — design partner, implementation and provider routes.\n`;
+  const intro = `# Blueballs\n\nBlueballs is a free, MIT-licensed, self-hostable financial operating system for banking products, provider orchestration, institution-owned stablecoin FX and programmable financial infrastructure. The repository combines product interfaces, banking and ledger contracts, provider boundaries, FX policy/pricing/routing, settlement primitives and release proof. Production deployments connect the regulated providers, credentials and jurisdiction-specific operating policy they require.\n\n## Public pages\n${NAV.map(([label, path]) => `- [${label}](${SITE}${path})`).join("\n")}\n\n## Guides\n- [All guides](${SITE}/guides)\n${GUIDES.map((guide) => `- [${guide.title}](${SITE}/guides/${guide.slug}): ${guide.description}`).join("\n")}\n\n## Contract and source status\n- [Banking OpenAPI specification](${SITE}/openapi.yaml)\n- [FX OpenAPI specification](${SITE}/openapi.fx.yaml)\n- [Technical proof and live deployment parity](${SITE}/proof)\n- [Source](https://github.com/Josh-Gi3r/blueballs) — MIT licensed. Clone, inspect, fork and run it.\n- [Build with Blueballs](${SITE}/contact) — design partner, implementation and provider routes.\n`;
   if (!full) return intro;
   return `${intro}\n## Page summaries\n${PUBLIC_PATHS.map((path) => {
     const page = PAGES[path];
     return `\n### ${page.title}\n${page.description}\nURL: ${SITE}${path}`;
-  }).join("\n")}\n`;
+  }).join(
+    "\n",
+  )}\n\n## Guide answers\n${GUIDES.map((guide) => `\n### ${guide.question}\n${guide.answer}\nURL: ${SITE}/guides/${guide.slug}`).join("\n")}\n`;
 }

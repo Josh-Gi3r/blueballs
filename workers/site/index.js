@@ -7,6 +7,7 @@ import {
   sitemapXml,
 } from "./crawler-pages.js";
 import { handleGrowthEvent, logServerGrowthEvent } from "./growth-events.js";
+import { guideDocument } from "./guides.js";
 import { runtimeForPath } from "../../spec/runtime-ownership.mjs";
 import { getAgentByName } from "agents";
 export { NeobankBuilder } from "./neobank-builder.js";
@@ -141,6 +142,16 @@ async function handleRequest(request, env) {
     return new Response(llmsText(url.pathname === "/llms-full.txt"), {
       headers: {
         "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  }
+
+  const guide = guideDocument(url.pathname);
+  if (guide && (request.method === "GET" || request.method === "HEAD")) {
+    return new Response(request.method === "HEAD" ? null : guide, {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=3600",
       },
     });

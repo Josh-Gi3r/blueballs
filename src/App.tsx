@@ -2009,6 +2009,12 @@ export default function App() {
                   Create a sandbox key, send JSON requests with the x-api-key
                   header and inspect the responses. This is reference behaviour,
                   not a production banking service.
+                  {" The "}
+                  <a href="/guides" style={{ color: "#0B49D6" }}>
+                    guides
+                  </a>{" "}
+                  walk through accounts, cards, ledgers and stablecoin FX with
+                  commands you can run.
                 </p>
               </div>
               <div

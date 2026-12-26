@@ -1,0 +1,684 @@
+/**
+ * Builder guides, served as complete HTML without the client application.
+ *
+ * Every request in `steps` is executed in order against the banking API by
+ * apps/api/test/guides.test.js, so a published example always works.
+ * `save` names the shell variable that keeps a value for later steps.
+ */
+const SITE = "https://blueballs.tech";
+const SOURCE = "https://github.com/Josh-Gi3r/blueballs";
+
+const SIGNUP = {
+  title: "Create a sandbox key",
+  method: "POST",
+  path: "/v2/auth/signup",
+  body: { email: "you@example.com" },
+  save: { KEY: "key" },
+};
+const customer = (type, name) => ({
+  title: "Create and approve a test customer",
+  method: "POST",
+  path: "/v2/customers",
+  body: { type, name },
+  save: { CUSTOMER: "id" },
+});
+const APPROVE = {
+  title: "Approve the customer",
+  method: "POST",
+  path: "/v2/customers/$CUSTOMER/verify",
+};
+const account = (currency, variable = "ACCOUNT") => ({
+  title: `Open a ${currency} account`,
+  method: "POST",
+  path: "/v2/accounts",
+  body: { customer: "$CUSTOMER", currency },
+  save: { [variable]: "id" },
+});
+const credit = (amount, currency, variable = "ACCOUNT") => ({
+  title: `Add ${amount} ${currency} of test money`,
+  method: "POST",
+  path: `/v2/accounts/$${variable}/credit`,
+  body: { amount },
+});
+
+export const GUIDES = [
+  {
+    slug: "open-source-banking-api",
+    title: "Open-source banking API: what it does and how to run one",
+    question: "What is an open-source banking API?",
+    answer:
+      "An open-source banking API is the software layer behind a financial product, with source code you can read, change and host. It handles customers, accounts, transfers, cards and the ledger. It does not hold a licence or move real money by itself. Banks, card issuers and payment companies connect behind it.",
+    description:
+      "What an open-source banking API covers, what still needs a licensed provider, and how to open an account with test money in a few requests.",
+    updated: "2026-12-26",
+    sections: [
+      {
+        heading: "What the software does, and what a provider does",
+        table: {
+          head: ["Job", "The software", "A licensed provider"],
+          rows: [
+            ["Customers", "Records, status and permissions", "Identity checks"],
+            [
+              "Accounts",
+              "Balances and history on a ledger",
+              "Holds the money and issues bank details",
+            ],
+            [
+              "Transfers",
+              "Rules, limits, status and retries",
+              "Moves money on the payment network",
+            ],
+            [
+              "Cards",
+              "Controls, approvals and disputes",
+              "Issues the card and connects to the network",
+            ],
+          ],
+        },
+        text: [
+          "This split is the reason to own the software. Your product, your records and your customer experience stay in place when you add a provider or change one.",
+        ],
+      },
+      {
+        heading: "What to check before you choose one",
+        list: [
+          "The licence. Blueballs is MIT licensed, so commercial use and private changes are allowed.",
+          "The ledger. Every balance should come from balanced entries, not a number that code can overwrite.",
+          "Repeated requests. A retry after a timeout must not move money twice.",
+          "Customer separation. One customer's key must never read another customer's records.",
+          "Tests you can run yourself, on your own computer.",
+        ],
+      },
+    ],
+    stepsHeading: "Open an account and add test money",
+    steps: [
+      SIGNUP,
+      customer("individual", "Ada Lovelace"),
+      APPROVE,
+      account("EUR"),
+      credit("500.00", "EUR"),
+      {
+        title: "Read the account",
+        method: "GET",
+        path: "/v2/accounts/$ACCOUNT",
+      },
+    ],
+    faq: [
+      [
+        "Is an open-source banking API free?",
+        "The Blueballs code is free under the MIT licence. You pay for your own hosting and for the banks and providers you connect.",
+      ],
+      [
+        "Can I launch a bank with it?",
+        "You can build the product with it. Holding customer money or making payments usually needs your own licence or a licensed partner, and the rules depend on the country.",
+      ],
+      [
+        "Does the hosted sandbox use real money?",
+        "No. Accounts, balances and payments in the sandbox are test data.",
+      ],
+    ],
+    related: ["neobank-tech-stack", "double-entry-ledger"],
+  },
+  {
+    slug: "neobank-tech-stack",
+    title: "Neobank tech stack: the parts you need, and which to own",
+    question: "What do you need to build a neobank?",
+    answer:
+      "A neobank needs seven parts: a customer app, onboarding and identity checks, accounts on a ledger, payment connections, cards, controls for fraud and permissions, and support tools. Most teams own the app, ledger and rules. They use licensed partners for holding money, identity checks, payment networks and card issuing.",
+    description:
+      "The seven parts of a neobank, which ones to own and which to connect, and how to turn a product idea into a working sandbox.",
+    updated: "2026-12-26",
+    sections: [
+      {
+        heading: "The seven parts",
+        table: {
+          head: ["Part", "What it decides", "Usual choice"],
+          rows: [
+            ["Customer app", "How the product feels", "Own"],
+            [
+              "Onboarding",
+              "Who can open an account",
+              "Own the steps, connect the checks",
+            ],
+            ["Ledger", "What every balance is, and why", "Own"],
+            ["Payments", "How money enters and leaves", "Connect"],
+            [
+              "Cards",
+              "Where customers can spend",
+              "Connect the issuer, own the controls",
+            ],
+            [
+              "Risk and permissions",
+              "What is allowed, and who approves",
+              "Own",
+            ],
+            [
+              "Support and reporting",
+              "How problems are found and fixed",
+              "Own",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "Start with one customer and one money flow",
+        text: [
+          "Pick a specific customer and the one thing they need to do. A freelancer who is paid in dollars and spends in Singapore dollars is a product. A bank for everyone is not.",
+          "Build that flow from start to finish in a sandbox: sign up, receive money, exchange it, spend it. The flow tells you which providers you need, in which countries, before you sign a contract.",
+        ],
+      },
+      {
+        heading: "Questions to settle with a provider",
+        list: [
+          "Who holds the customer's money, and under which licence?",
+          "Which countries, currencies and customer types are covered?",
+          "How is a payment confirmed as final, and how is a failed one reported?",
+          "What happens to customers and balances if you leave?",
+        ],
+      },
+    ],
+    stepsHeading: "Turn an idea into a working sandbox",
+    steps: [
+      SIGNUP,
+      {
+        title: "Describe the product",
+        method: "POST",
+        path: "/v2/builder/projects",
+        body: {
+          name: "Studio Bank",
+          brief: "Accounts and payments for independent designers in Singapore",
+          audience: "Independent designers",
+          markets: ["SG"],
+          currencies: ["SGD", "USD"],
+          capabilities: ["accounts", "onboarding", "transfers"],
+          rails: ["paynow"],
+        },
+        save: { PROJECT: "id" },
+      },
+      {
+        title: "Create its test customers, accounts and balances",
+        method: "POST",
+        path: "/v2/builder/projects/$PROJECT/provision",
+      },
+    ],
+    faq: [
+      [
+        "Does a neobank need its own banking licence?",
+        "Not always. Many work with a licensed bank or payment institution. Which model is allowed depends on the country and on what the product does, so take legal advice before launch.",
+      ],
+      [
+        "Which part should I build first?",
+        "The ledger and one complete money flow. The app can change every week. A mistake in how balances are recorded is much harder to undo.",
+      ],
+    ],
+    related: ["open-source-banking-api", "connect-payment-provider"],
+  },
+  {
+    slug: "stablecoin-card-programme",
+    title: "How a stablecoin card programme works, with API examples",
+    question: "How does a stablecoin card work?",
+    answer:
+      "A stablecoin card lets someone spend a digital-dollar balance wherever the card network is accepted. When they pay, the card processor asks the programme to approve the amount. The programme checks the balance and the card's limits, holds the funds and replies. The shop is normally paid in its own currency.",
+    description:
+      "Who does what in a stablecoin card programme, what happens during a purchase, and how to test an approval and a dispute through an API.",
+    updated: "2026-12-26",
+    sections: [
+      {
+        heading: "Who does what",
+        table: {
+          head: ["Role", "Responsibility"],
+          rows: [
+            [
+              "Card network",
+              "Connects shops and issuers, and sets the scheme rules",
+            ],
+            ["Issuer", "The licensed company that issues the card"],
+            ["Processor", "Carries approval requests and settlement files"],
+            [
+              "Wallet or custody provider",
+              "Holds the stablecoins, or connects the customer's own wallet",
+            ],
+            [
+              "Programme",
+              "The product: balance, limits, rewards, support and records",
+            ],
+          ],
+        },
+        text: [
+          "One company can fill several roles. Ask which company fills each one, because that decides who can freeze a card, return funds or change the terms.",
+        ],
+      },
+      {
+        heading: "Two ways to fund the purchase",
+        list: [
+          "Load first: the customer converts stablecoins into a card balance, then spends it. Approval is simple, but money sits in the card balance.",
+          "Convert at purchase: stablecoins are sold when the customer pays. Funds stay in the wallet longer, but the approval must check the price and the balance within the network's time limit.",
+        ],
+      },
+      {
+        heading: "Where card products go wrong",
+        list: [
+          "Approving a payment without holding the funds, so the same balance is spent twice.",
+          "Treating an approval as final. The settled amount can differ, for example with fuel, hotels and tips.",
+          "Having no record that links an approval, its settlement and any later dispute.",
+        ],
+      },
+    ],
+    stepsHeading: "Test a purchase and a dispute",
+    steps: [
+      SIGNUP,
+      customer("individual", "Ada Lovelace"),
+      APPROVE,
+      account("USDC"),
+      credit("250.00", "USDC"),
+      {
+        title: "Issue a virtual card",
+        method: "POST",
+        path: "/v2/cards",
+        body: { customer: "$CUSTOMER", account: "$ACCOUNT", type: "virtual" },
+        save: { CARD: "id" },
+      },
+      {
+        title: "Simulate a purchase",
+        method: "POST",
+        path: "/v2/cards/$CARD/authorisations",
+        body: {
+          amount: "12.00",
+          merchant: { name: "Coffee Corner", mcc: "5812" },
+        },
+        save: { AUTHORISATION: "id" },
+      },
+      {
+        title: "Approve it",
+        method: "POST",
+        path: "/v2/authorisations/$AUTHORISATION/approve",
+      },
+      {
+        title: "Open a dispute",
+        method: "POST",
+        path: "/v2/disputes",
+        body: {
+          authorisation: "$AUTHORISATION",
+          reason_code: "R10",
+          description: "Customer does not recognise the payment",
+        },
+        save: { DISPUTE: "id" },
+      },
+      {
+        title: "Add evidence",
+        method: "POST",
+        path: "/v2/disputes/$DISPUTE/evidence",
+        body: { description: "Statement from the customer" },
+      },
+    ],
+    faq: [
+      [
+        "Do shops need to accept stablecoins?",
+        "No. The shop accepts an ordinary card payment. The stablecoin part happens between the customer and the card programme.",
+      ],
+      [
+        "Can I issue real cards with the Blueballs sandbox?",
+        "No. The sandbox simulates the card network. Real cards need a licensed issuer and a processor connected behind the same API.",
+      ],
+    ],
+    related: ["double-entry-ledger", "connect-payment-provider"],
+    external: {
+      url: "https://nextcurrency.news/cards",
+      text: "Compare stablecoin cards already on the market at NextCurrency, a publication run by the team behind Blueballs.",
+    },
+  },
+  {
+    slug: "double-entry-ledger",
+    title: "Double-entry ledger for fintech: how balances stay correct",
+    question: "Why do financial products use a double-entry ledger?",
+    answer:
+      "A double-entry ledger records every movement of money as equal amounts leaving one account and entering another. Each transaction must add up to zero, so money cannot appear or vanish without an error showing. A balance is the sum of its entries, which means anyone can check how it was reached.",
+    description:
+      "How double-entry ledgers keep balances correct, the four rules that matter in code, and how to read the entries behind a payment.",
+    updated: "2026-12-26",
+    sections: [
+      {
+        heading: "One payment, two entries",
+        table: {
+          head: ["Account", "Amount"],
+          rows: [
+            ["Customer account", "−100.00 EUR"],
+            ["Payment provider account", "+100.00 EUR"],
+            ["Total", "0.00 EUR"],
+          ],
+        },
+        text: [
+          "A fee adds more lines to the same transaction. It never edits the first two.",
+        ],
+      },
+      {
+        heading: "Four rules that matter in code",
+        list: [
+          "Store money as whole numbers of the smallest unit. Ordinary decimal arithmetic in code can lose cents.",
+          "Never edit or delete an entry. Correct a mistake with a new, opposite transaction.",
+          "Give each instruction one identifier, so a repeated request returns the first result.",
+          "Write all the entries of a transaction together, or none of them.",
+        ],
+      },
+      {
+        heading: "Matching the ledger to the bank",
+        text: [
+          "The ledger says what should be true. The bank or blockchain says what happened. Compare the two every day, and treat a difference as an open case with an owner. Do not adjust a balance to hide it.",
+        ],
+      },
+    ],
+    stepsHeading: "See the entries behind a payment",
+    steps: [
+      SIGNUP,
+      customer("business", "Studio Supplies"),
+      APPROVE,
+      account("EUR"),
+      credit("500.00", "EUR"),
+      {
+        title: "Send a payment",
+        method: "POST",
+        path: "/v2/transfers",
+        body: { from: "$ACCOUNT", amount: "100.00", rail: "sepa_instant" },
+      },
+      {
+        title: "Read the ledger entries",
+        method: "GET",
+        path: "/v2/ledger?account=$ACCOUNT",
+      },
+      {
+        title: "Read the balance they add up to",
+        method: "GET",
+        path: "/v2/ledger/balances?account=$ACCOUNT",
+      },
+    ],
+    faq: [
+      [
+        "Can I just store a balance column?",
+        "You can keep one for speed, but it should be calculated from the entries and checked against them. On its own it cannot explain how a balance was reached.",
+      ],
+      [
+        "Does a blockchain replace the ledger?",
+        "No. A blockchain records token transfers. Your product still has to record fees, holds, bank money and which customer each amount belongs to.",
+      ],
+    ],
+    related: ["open-source-banking-api", "stablecoin-fx"],
+  },
+  {
+    slug: "stablecoin-fx",
+    title: "Stablecoin FX: how exchange between digital currencies works",
+    question: "What is stablecoin FX?",
+    answer:
+      "Stablecoin FX is currency exchange between tokens that follow different national currencies, such as USDC for US dollars and EURC for euros. A customer gives one token and receives the other at a quoted rate. The tokens can come from other customers, professional traders, an issuer or the operator's own funds.",
+    description:
+      "Where stablecoin exchange rates and liquidity come from, what makes a quote safe to act on, and how to price and fill a test swap.",
+    updated: "2026-12-26",
+    sections: [
+      {
+        heading: "What the customer's rate is made of",
+        list: [
+          "The reference rate between the two national currencies.",
+          "The difference between each token's market price and one unit of its currency.",
+          "The spread, which pays whoever supplies the tokens and carries the risk.",
+          "Network fees, and any fee the product adds.",
+        ],
+        text: [
+          "Show the rate, the fee and the amount received. A product that advertises no fee can still earn through the spread, so the amount received is the fairest comparison.",
+        ],
+      },
+      {
+        heading: "What makes a quote safe to act on",
+        list: [
+          "It has an expiry time.",
+          "The tokens behind it are reserved, so two customers cannot use the same supply.",
+          "The customer sets the least they will accept, and the trade is refused below it.",
+          "Both sides complete, or neither does.",
+          "One final result is recorded. A late or repeated message cannot change it.",
+        ],
+      },
+    ],
+    stepsHeading: "Price and fill a test swap",
+    steps: [
+      SIGNUP,
+      customer("business", "Studio Supplies"),
+      APPROVE,
+      account("USDC", "DOLLARS"),
+      account("EURC", "EUROS"),
+      credit("1000.00", "USDC", "DOLLARS"),
+      {
+        title: "Ask for a price",
+        method: "GET",
+        path: "/v2/fx/price?from=USDC&to=EURC&size=100.00",
+      },
+      {
+        title: "Swap, with the least you will accept",
+        method: "POST",
+        path: "/v2/fx/intents",
+        body: {
+          account: "$DOLLARS",
+          receive_account: "$EUROS",
+          from: "USDC",
+          to: "EURC",
+          amount: "100.00",
+          min_receive: "80.00",
+        },
+      },
+    ],
+    faq: [
+      [
+        "Is one USDC always worth one US dollar?",
+        "It is designed to be, and it can trade slightly above or below. A careful quote uses the token's market price instead of assuming exactly one.",
+      ],
+      [
+        "Are the rates in the sandbox live?",
+        "No. The sandbox uses fixed reference rates so that results can be repeated. A production deployment connects its own market data and liquidity.",
+      ],
+    ],
+    related: ["double-entry-ledger", "stablecoin-card-programme"],
+  },
+  {
+    slug: "connect-payment-provider",
+    title: "How to connect a payment provider without locking in your product",
+    question: "How do you connect a payment provider to a banking core?",
+    answer:
+      "Put an adapter between them. Your product asks for a job, such as sending a transfer, and the adapter turns it into the provider's own request. The adapter also turns the provider's reply into your own statuses. Only proof that the money settled should mark a payment as complete.",
+    description:
+      "A provider adapter's six jobs, what counts as proof for each type of provider, and how to handle a payment whose result is unknown.",
+    updated: "2026-12-26",
+    sections: [
+      {
+        heading: "What counts as proof",
+        table: {
+          head: ["Job", "Proof that it is finished"],
+          rows: [
+            ["Send a transfer", "The provider reports the funds as settled"],
+            [
+              "Issue a card",
+              "A provider reference, processor token or valid last four digits",
+            ],
+            [
+              "Issue receiving details",
+              "A real receiving identifier from the provider",
+            ],
+            ["Check an identity", "Approved, declined or withdrawn"],
+            ["Create a wallet", "A wallet address from the provider"],
+          ],
+        },
+        text: [
+          "These are the checks Blueballs applies. A successful web response only means the provider received the request. It does not mean the money moved.",
+        ],
+      },
+      {
+        heading: "The six jobs of an adapter",
+        list: [
+          "Sign in to the provider using secrets kept outside the code.",
+          "Send the same identifier when it retries a request.",
+          "Translate the provider's errors into your own.",
+          "Check that incoming messages really came from the provider.",
+          "Compare your records with the provider's, on a schedule.",
+          "Remove customer data and secrets from logs.",
+        ],
+      },
+      {
+        heading: "When the result is unknown",
+        text: [
+          "A timeout is not a failure. The money may have moved. Mark the payment as unknown, ask the provider using the original identifier, and only then complete or cancel it. Sending a new payment is how customers get paid twice.",
+        ],
+      },
+    ],
+    stepsHeading: "Follow a payment through its statuses",
+    steps: [
+      SIGNUP,
+      customer("business", "Studio Supplies"),
+      APPROVE,
+      account("USD"),
+      credit("500.00", "USD"),
+      {
+        title: "Send a bank payment that settles later",
+        method: "POST",
+        path: "/v2/transfers",
+        body: { from: "$ACCOUNT", amount: "10.00", rail: "ach" },
+        save: { TRANSFER: "id" },
+      },
+      {
+        title: "Read each step",
+        method: "GET",
+        path: "/v2/transfers/$TRANSFER/legs",
+      },
+      {
+        title: "Cancel it before it settles, which returns the money",
+        method: "POST",
+        path: "/v2/transfers/$TRANSFER/cancel",
+      },
+    ],
+    faq: [
+      [
+        "Can I use two providers for the same job?",
+        "Yes. Each has its own adapter with the same interface, and your rules choose between them by country, currency or availability.",
+      ],
+      [
+        "Which providers does Blueballs include?",
+        "It includes the adapter interface, a simulated provider and the tests an adapter must pass. The provider directory lists companies to consider. You supply the contract and the credentials.",
+      ],
+    ],
+    related: ["neobank-tech-stack", "double-entry-ledger"],
+  },
+];
+
+const BY_PATH = new Map(
+  GUIDES.map((guide) => [`/guides/${guide.slug}`, guide]),
+);
+export const GUIDE_PATHS = Object.freeze(["/guides", ...BY_PATH.keys()]);
+
+const esc = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+/** The shell command shown on the page. printf keeps escaped characters intact in every shell. */
+export function stepCommand(step, base = SITE) {
+  const parts = [`curl -s "${base}${step.path}"`];
+  if (step.path !== "/v2/auth/signup") parts.push('-H "x-api-key: $KEY"');
+  if (step.method === "POST") {
+    parts.push('-H "content-type: application/json"');
+    parts.push(
+      `-d @- <<JSON\n${JSON.stringify(step.body ?? {}, null, 2)}\nJSON`,
+    );
+  }
+  const command = parts.join(" \\\n  ");
+  const [saved] = Object.entries(step.save ?? {});
+  if (!saved) return command;
+  return `${saved[0]}=$(${command}\n)\n${saved[0]}=$(printf %s "$${saved[0]}" | jq -r .${saved[1]})`;
+}
+
+const STYLE = `:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#EEF0F5;color:#2B3350;font:17px/1.65 Archivo,system-ui,sans-serif}a{color:#0647E8}a:focus-visible{outline:3px solid #0647E8;outline-offset:3px}header,main,footer{max-width:820px;margin:0 auto;padding:0 24px}header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:22px;padding-bottom:22px}header a{color:#07144F;text-decoration:none;padding:10px 0}header a:first-child{font-weight:700;font-size:20px;margin-right:auto}header a:hover{text-decoration:underline}main{background:#fff;border-radius:16px;padding-top:44px;padding-bottom:52px}h1,h2,h3{color:#07144F;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(34px,6vw,50px);margin:0 0 18px}h2{font-size:28px;margin:48px 0 14px}h3{font-size:18px;letter-spacing:-.01em;margin:26px 0 8px}.answer{font-size:20px;line-height:1.55;color:#07144F}.meta{color:#5A6480;font-size:15px}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid #DDE2EC}th{color:#07144F}.scroll{overflow-x:auto}pre{background:#07144F;color:#fff;border-radius:10px;padding:18px;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace}li{margin:7px 0}.index{list-style:none;padding:0}.index li{border-bottom:1px solid #DDE2EC;padding:20px 0;margin:0}.index a{font-size:22px;font-weight:600;letter-spacing:-.015em}.index p{margin:6px 0 0}footer{padding-top:28px;padding-bottom:44px;font-size:15px;color:#5A6480}@media(max-width:860px){main{border-radius:0}}`;
+
+function section({ heading, text = [], list, table }) {
+  const id = heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `<section><h2 id="${id}">${esc(heading)}</h2>${
+    table
+      ? `<div class="scroll"><table><thead><tr>${table.head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      : ""
+  }${list ? `<ul>${list.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : ""}${text.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}</section>`;
+}
+
+const dateLabel = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+function guideBody(guide) {
+  return `<p class="meta"><a href="/guides">Guides</a> · Updated <time datetime="${guide.updated}">${dateLabel(guide.updated)}</time></p>
+<h1>${esc(guide.title)}</h1>
+<h2 id="answer">${esc(guide.question)}</h2><p class="answer">${esc(guide.answer)}</p>
+${guide.sections.map(section).join("\n")}
+<section><h2 id="try-it">${esc(guide.stepsHeading)}</h2><p>These commands run against the free Blueballs sandbox, which uses test data only. You need <code>curl</code> and <code>jq</code>. Run them in order in one terminal.</p>${guide.steps.map((step, index) => `<h3>${index + 1}. ${esc(step.title)}</h3><pre tabindex="0"><code>${esc(stepCommand(step))}</code></pre>`).join("")}<p>Prefer a visual version? <a href="/sandbox">Build it in the sandbox</a>, or read the <a href="/developers">API reference</a>.</p></section>
+<section><h2 id="questions">Common questions</h2>${guide.faq.map(([question, answer]) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join("")}</section>
+<section><h2 id="next">Read next</h2><ul>${guide.related.map((slug) => `<li><a href="/guides/${slug}">${esc(BY_PATH.get(`/guides/${slug}`).title)}</a></li>`).join("")}${guide.external ? `<li><a href="${guide.external.url}">${esc(guide.external.text)}</a></li>` : ""}<li><a href="${SOURCE}">Read the source code</a></li></ul></section>`;
+}
+
+const INDEX = {
+  title: "Guides to building financial products",
+  description:
+    "Plain-English guides to banking APIs, ledgers, stablecoin cards, currency exchange and payment providers, with commands you can run.",
+};
+
+export function guideDocument(pathname) {
+  const guide = BY_PATH.get(pathname);
+  if (!guide && pathname !== "/guides") return null;
+  const page = guide ?? INDEX;
+  const url = SITE + pathname;
+  const publisher = { "@type": "Organization", name: "Blueballs", url: SITE };
+  const data = guide
+    ? [
+        {
+          "@type": "TechArticle",
+          headline: guide.title,
+          description: guide.description,
+          abstract: guide.answer,
+          dateModified: guide.updated,
+          mainEntityOfPage: url,
+          image: `${SITE}/social/home.png`,
+          author: publisher,
+          publisher,
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Guides",
+              item: `${SITE}/guides`,
+            },
+            { "@type": "ListItem", position: 2, name: guide.title, item: url },
+          ],
+        },
+      ]
+    : [
+        {
+          "@type": "CollectionPage",
+          name: INDEX.title,
+          description: INDEX.description,
+          url,
+          hasPart: GUIDES.map((item) => ({
+            "@type": "TechArticle",
+            headline: item.title,
+            url: `${SITE}/guides/${item.slug}`,
+          })),
+        },
+      ];
+  const body = guide
+    ? guideBody(guide)
+    : `<h1>${INDEX.title}</h1><p class="answer">${INDEX.description}</p><ul class="index">${GUIDES.map((item) => `<li><a href="/guides/${item.slug}">${esc(item.title)}</a><p>${esc(item.description)}</p></li>`).join("")}</ul>`;
+  const title = esc(`${page.title} — Blueballs`);
+  const description = esc(page.description);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="${guide ? "article" : "website"}"><meta property="og:site_name" content="Blueballs"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/social/home.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/blueballs-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&amp;family=IBM+Plex+Mono&amp;display=swap"><style>${STYLE}</style><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replaceAll("<", "\\u003c")}</script></head><body><header><a href="/home">Blueballs</a><a href="/guides">Guides</a><a href="/developers">API</a><a href="/sandbox">Try the sandbox</a></header><main>${body}</main><footer>Blueballs is open-source software under the MIT licence. It is not a bank, and nothing here is legal or financial advice.</footer></body></html>`;
+}
