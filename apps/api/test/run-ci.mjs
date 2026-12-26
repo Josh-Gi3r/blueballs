@@ -55,7 +55,12 @@ try {
     .sort()
     .map((name) => join("test", name));
 
-  const result = await run(process.execPath, ["--test", ...files]);
+  const result = await run(process.execPath, [
+    "--import",
+    "./test/helpers/own-database.mjs",
+    "--test",
+    ...files,
+  ]);
   if (result.code !== 0) process.exit(result.code ?? 1);
 
   let rows = [];
