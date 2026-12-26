@@ -49,4 +49,21 @@ describe("FX Worker public reference boundary", () => {
       ).status,
     ).toBe(200);
   });
+
+  it("applies every scenario, including the liquidity provider going offline", async () => {
+    for (const id of [
+      "issuer_policy_blocked",
+      "treasury_near_limit",
+      "principal_limit",
+      "reference_outage",
+      "lp_offline",
+      "balanced",
+    ]) {
+      const response = await request("POST", "/v2/fx/reference/scenario", {
+        operator: true,
+        body: { id },
+      });
+      expect(response.status, id).toBe(200);
+    }
+  });
 });

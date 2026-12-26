@@ -77,14 +77,19 @@ function readPayments(payments, currencies) {
     if (from === to) throw new RangeError(`${id} must change currency`);
     const amount = positive(payment.amount, `${id} amount`);
     const value = (amount * source.numerator) / source.denominator;
-    if (value === 0n) throw new RangeError(`${id} is too small to value`);
+    // Convert once: rounding to the reporting currency first would short the payee.
+    const payout =
+      (amount * source.numerator * target.denominator) /
+      (source.denominator * target.numerator);
+    if (value === 0n || payout === 0n)
+      throw new RangeError(`${id} is too small to value`);
     return {
       id,
       from,
       to,
       amount,
       value,
-      payout: (value * target.denominator) / target.numerator,
+      payout,
       alone: ceilDiv(value * (source.cost + target.cost), COST_DENOMINATOR),
     };
   });

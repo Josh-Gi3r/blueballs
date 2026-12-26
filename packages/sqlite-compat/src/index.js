@@ -63,9 +63,12 @@ class WorkerStatement {
   }
 
   run(...bindings) {
-    const cursor = currentWorkerStorage().sql.exec(this.sql, ...bindings);
-    cursor.toArray();
-    return { changes: cursor.rowsWritten ?? 0, lastInsertRowid: 0 };
+    const { sql } = currentWorkerStorage();
+    sql.exec(this.sql, ...bindings).toArray();
+    // Not rowsWritten: that also counts index entries, so one changed row can
+    // read as two and callers that expect exactly one would fail.
+    const { changes } = sql.exec("SELECT changes() AS changes").one();
+    return { changes, lastInsertRowid: 0 };
   }
 }
 

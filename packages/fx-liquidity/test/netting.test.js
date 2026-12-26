@@ -43,7 +43,7 @@ function randomPayments(seed) {
   return Array.from({ length: count }, (_, i) => {
     const from = Math.floor(next() * width);
     const to = (from + 1 + Math.floor(next() * (width - 1))) % width;
-    const amount = 20_000 + Math.floor(next() ** 4 * 5e9);
+    const amount = 30_000 + Math.floor(next() ** 4 * 5e9);
     return pay(`p${i}`, CODES[from], CODES[to], amount);
   });
 }
@@ -245,5 +245,22 @@ describe("netting", () => {
     const started = performance.now();
     planNetting({ payments, currencies });
     assert.ok(performance.now() - started < 1_000);
+  });
+
+  it("rounds a payout once, and refuses a payment that would pay nothing", () => {
+    const rates = {
+      SGD: { valueNumerator: 742_000, valueDenominator: 1e6, dealerCost: 10 },
+      MYR: { valueNumerator: 213_000, valueDenominator: 1e6, dealerCost: 10 },
+      VND: { valueNumerator: 40, valueDenominator: 1e6, dealerCost: 10 },
+      BTC: { valueNumerator: 90_000, valueDenominator: 1, dealerCost: 10 },
+    };
+    const payout = (to, amount) =>
+      planNetting({
+        payments: [pay("a", "SGD", to, amount)],
+        currencies: rates,
+      }).payments[0].payout;
+    assert.equal(payout("MYR", 100), 348n);
+    assert.equal(payout("VND", 101), 1_873_550n);
+    assert.throws(() => payout("BTC", 100), /too small/);
   });
 });

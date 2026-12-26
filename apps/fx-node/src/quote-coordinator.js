@@ -45,6 +45,7 @@ export class PrivateMarketQuoteCoordinator {
     ) {
       throw new RangeError("expiresInMs invalid");
     }
+    this.expire();
     const now = this.now();
     const quoteId = `quote_${randomUUID()}`;
     const routeId = `route_${randomUUID()}`;
@@ -97,6 +98,16 @@ export class PrivateMarketQuoteCoordinator {
       throw error;
     }
     return publicQuote;
+  }
+
+  /** Give back the capacity held by quotes nobody executed in time. */
+  expire(now = this.now()) {
+    this.market.expireRoutes(now);
+    this.db
+      .prepare(
+        "UPDATE fx_node_quotes SET state = 'EXPIRED' WHERE state = 'RESERVED' AND expires_at <= ?",
+      )
+      .run(now);
   }
 
   getQuote(quoteId) {

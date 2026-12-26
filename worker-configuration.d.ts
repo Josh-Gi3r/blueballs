@@ -4,6 +4,7 @@
 interface __BaseEnv_Env {
 	BUILDER_SOURCE_RATE_LIMITER: RateLimit;
 	BUILDER_TENANT_RATE_LIMITER: RateLimit;
+	EVENTS_RATE_LIMITER: RateLimit;
 	AI: Ai;
 	ASSETS: Fetcher;
 	BLUEBALLS_GIT_SHA: "development";

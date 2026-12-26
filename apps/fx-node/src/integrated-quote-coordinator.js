@@ -312,6 +312,7 @@ export class IntegratedQuoteCoordinator {
       );
     }
 
+    this.expire();
     const now = this.now();
     const expiresAt = now + expiresInMs;
     const quoteId = `quote_${randomUUID()}`;
@@ -633,6 +634,7 @@ export class IntegratedQuoteCoordinator {
     return { duplicate: false, quote: this.getQuote(quoteId) };
   }
 
+  /** Give back the capacity held by quotes nobody executed in time. */
   expire(now = this.now()) {
     const rows = this.db
       .prepare(

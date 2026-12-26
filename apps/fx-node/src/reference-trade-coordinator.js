@@ -3,6 +3,8 @@ import { DatabaseSync } from "../../../packages/sqlite-compat/src/index.js";
 
 import { planExactOutput } from "../../../packages/fx-liquidity/src/index.js";
 
+const MAX_WHOLE_DIGITS = 15;
+
 function requiredString(value, field) {
   if (typeof value !== "string" || value.length === 0)
     throw new TypeError(`${field} required`);
@@ -14,6 +16,11 @@ function parseDecimal(value, decimals, field) {
   if (!/^\d+(?:\.\d+)?$/.test(text))
     throw new TypeError(`${field} must be a positive decimal string`);
   const [whole, fraction = ""] = text.split(".");
+  // Pricing searches step by step, so an absurd amount would hold up everyone.
+  if (whole.replace(/^0+/, "").length > MAX_WHOLE_DIGITS)
+    throw new RangeError(
+      `${field} must have at most ${MAX_WHOLE_DIGITS} whole digits`,
+    );
   if (fraction.length > decimals && /[1-9]/.test(fraction.slice(decimals))) {
     throw new RangeError(`${field} has more than ${decimals} decimal places`);
   }
@@ -270,6 +277,7 @@ export class ReferenceTradeCoordinator {
       this.assets.BRL.decimals,
       "inputAmount",
     );
+    this.quotes.expire();
     const expiresAt = this.now() + expiresInMs;
     const result = this.#planExactInput({ inputMinor, expiresAt });
     const chargedToken = BigInt(result.plan.totalInput);

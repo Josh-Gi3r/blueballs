@@ -12,6 +12,7 @@ export const BUILDER_MODELS = Object.freeze([
 export const DEFAULT_DAILY_REQUEST_LIMIT = 30;
 export const DEFAULT_MAX_COMPLETION_TOKENS = 800;
 const MAX_MESSAGE_BODY_BYTES = 16_384;
+const MAX_STORED_MESSAGES = 20;
 
 function positiveInteger(value, fallback, maximum) {
   const parsed = Number(value);
@@ -307,7 +308,13 @@ export class NeobankBuilder extends Agent {
         message,
         { maxCompletionTokens },
       );
-      this.setState({ messages: turn.messages, quota: quota.quota });
+      // Other requests may have been counted or answered while the model ran.
+      this.setState({
+        ...this.state,
+        messages: [...this.state.messages, ...turn.messages.slice(-2)].slice(
+          -MAX_STORED_MESSAGES,
+        ),
+      });
       return Response.json(
         {
           reply: turn.reply,
@@ -366,7 +373,7 @@ export async function runBuilderTurn(
   const history = [
     ...previousMessages,
     { role: "user", content: message },
-  ].slice(-20);
+  ].slice(-MAX_STORED_MESSAGES);
   const input = {
     messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
     temperature: 0.2,
@@ -380,7 +387,7 @@ export async function runBuilderTurn(
   };
   const { model, reply, ready, draft } = await firstUsableAnswer(ai, input);
   const messages = [...history, { role: "assistant", content: reply }].slice(
-    -20,
+    -MAX_STORED_MESSAGES,
   );
   return { reply, ready, draft, messages, model };
 }

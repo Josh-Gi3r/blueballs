@@ -190,6 +190,15 @@ export function pageMetadata(pathname) {
 export function robotsText() {
   return `# Blueballs is public and may be indexed, quoted and used by search and AI systems.\nUser-agent: *\nAllow: /\n\nContent-Signal: search=yes, ai-input=yes, ai-train=yes, use=full\nSitemap: ${SITE}/sitemap.xml\n`;
 }
+/** Where to report a vulnerability (RFC 9116). Renew the date each year. */
+export function securityText() {
+  return `Contact: https://github.com/Josh-Gi3r/blueballs/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Policy: https://github.com/Josh-Gi3r/blueballs/blob/main/SECURITY.md
+Canonical: ${SITE}/.well-known/security.txt
+Preferred-Languages: en
+`;
+}
 export function sitemapXml() {
   const entries = [...PUBLIC_PATHS, ...GUIDE_PATHS]
     .map((path) => `<url><loc>${SITE}${path === "/" ? "" : path}</loc></url>`)

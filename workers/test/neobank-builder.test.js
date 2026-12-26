@@ -1,3 +1,4 @@
+import { getAgentByName } from "agents";
 import { describe, expect, it, vi } from "vitest";
 import { env, evictDurableObject } from "cloudflare:test";
 import {
@@ -210,5 +211,25 @@ describe("Neobank Builder Agent", () => {
     await expect(readBoundedJson(request, 32)).rejects.toMatchObject({
       status: 413,
     });
+  });
+
+  it("counts requests that overlap, and keeps every answer", async () => {
+    const agent = await getAgentByName(env.SLOW_BUILDER, "overlap");
+    const send = (milliseconds) =>
+      agent.fetch(
+        new Request("https://blueballs.tech/v2/builder-agent/chat", {
+          method: "POST",
+          body: JSON.stringify({ message: String(milliseconds) }),
+        }),
+      );
+    // The first answer comes back last, after the others were counted.
+    const first = await Promise.all([send(300), send(100), send(50)]);
+    expect(first.map((response) => response.status)).toEqual([200, 200, 200]);
+    expect((await send(1)).status).toBe(429);
+
+    const { messages } = await (
+      await agent.fetch("https://blueballs.tech/v2/builder-agent/chat")
+    ).json();
+    expect(messages).toHaveLength(6);
   });
 });

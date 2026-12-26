@@ -3,14 +3,17 @@
   "name": "blueballs-storage-runtime-test",
   "main": "./storage-worker.js",
   "compatibility_date": "2026-08-20",
+  "compatibility_flags": ["nodejs_compat"],
   "durable_objects": {
     "bindings": [
       { "name": "TRANSACTION_PROBE", "class_name": "TransactionProbe" },
-      { "name": "BUILDER_BUDGET", "class_name": "BuilderBudget" }
+      { "name": "BUILDER_BUDGET", "class_name": "BuilderBudget" },
+      { "name": "SLOW_BUILDER", "class_name": "SlowBuilder" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["TransactionProbe"] },
-    { "tag": "v2", "new_sqlite_classes": ["BuilderBudget"] }
+    { "tag": "v2", "new_sqlite_classes": ["BuilderBudget"] },
+    { "tag": "v3", "new_sqlite_classes": ["SlowBuilder"] }
   ]
 }

@@ -4,6 +4,7 @@ import {
   llmsText,
   pageMetadata,
   robotsText,
+  securityText,
   sitemapXml,
 } from "./crawler-pages.js";
 import { handleGrowthEvent, logServerGrowthEvent } from "./growth-events.js";
@@ -130,6 +131,15 @@ async function handleRequest(request, env) {
     });
   }
 
+  if (url.pathname === "/.well-known/security.txt") {
+    return new Response(securityText(), {
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  }
+
   if (url.pathname === "/sitemap.xml") {
     return new Response(sitemapXml(), {
       headers: {
@@ -163,6 +173,11 @@ async function handleRequest(request, env) {
   }
 
   if (url.pathname === "/api/events") {
+    if (!(await withinLimit(env.EVENTS_RATE_LIMITER, sourceKey(request))))
+      return new Response(null, {
+        status: 429,
+        headers: { "retry-after": "60" },
+      });
     return handleGrowthEvent(request, env);
   }
 
@@ -199,6 +214,12 @@ async function handleRequest(request, env) {
   }
 
   if (url.pathname === "/v2/builder-agent/chat") {
+    // The Agent library would let a socket client overwrite its own limits.
+    if (request.headers.has("upgrade"))
+      return Response.json(
+        { error: "This endpoint does not accept WebSocket connections." },
+        { status: 400 },
+      );
     if (env.BUILDER_AGENT_ENABLED === "false") {
       return Response.json(
         { error: "The Builder Agent is paused by the operator." },
@@ -331,48 +352,50 @@ async function handleRequest(request, env) {
   const description = escapeAttribute(metadata.description);
   const canonicalAttribute = escapeAttribute(canonical);
   let html = await assetResponse.text();
+  // Function replacements: a "$" in the path must stay plain text.
   html = html
-    .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
+    .replace(/<title>.*?<\/title>/s, () => `<title>${title}</title>`)
     .replace(
       /<meta\s+name="description"[^>]*>/i,
-      `<meta name="description" content="${description}" />`,
+      () => `<meta name="description" content="${description}" />`,
     )
     .replace(
       /<meta\s+property="og:title"[^>]*>/i,
-      `<meta property="og:title" content="${title}" />`,
+      () => `<meta property="og:title" content="${title}" />`,
     )
     .replace(
       /<meta\s+property="og:description"[^>]*>/i,
-      `<meta property="og:description" content="${description}" />`,
+      () => `<meta property="og:description" content="${description}" />`,
     )
     .replace(
       /<meta\s+property="og:url"[^>]*>/i,
-      `<meta property="og:url" content="${canonicalAttribute}" />`,
+      () => `<meta property="og:url" content="${canonicalAttribute}" />`,
     )
     .replace(
       /<meta\s+property="og:image"[^>]*>/i,
-      `<meta property="og:image" content="${SOCIAL_IMAGE}" />`,
+      () => `<meta property="og:image" content="${SOCIAL_IMAGE}" />`,
     )
     .replace(
       /<meta\s+property="og:image:alt"[^>]*>/i,
-      `<meta property="og:image:alt" content="${title}" />`,
+      () => `<meta property="og:image:alt" content="${title}" />`,
     )
     .replace(
       /<meta\s+name="twitter:title"[^>]*>/i,
-      `<meta name="twitter:title" content="${title}" />`,
+      () => `<meta name="twitter:title" content="${title}" />`,
     )
     .replace(
       /<meta\s+name="twitter:description"[^>]*>/i,
-      `<meta name="twitter:description" content="${description}" />`,
+      () => `<meta name="twitter:description" content="${description}" />`,
     )
     .replace(
       /<meta\s+name="twitter:image"[^>]*>/i,
-      `<meta name="twitter:image" content="${SOCIAL_IMAGE}" />`,
+      () => `<meta name="twitter:image" content="${SOCIAL_IMAGE}" />`,
     )
-    .replace('<div id="root"></div>', crawlerDocument(url.pathname))
+    .replace('<div id="root"></div>', () => crawlerDocument(url.pathname))
     .replace(
       "</head>",
-      `<link rel="canonical" href="${canonicalAttribute}"><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM overview"></head>`,
+      () =>
+        `<link rel="canonical" href="${canonicalAttribute}"><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM overview"></head>`,
     );
 
   const headers = new Headers(assetResponse.headers);

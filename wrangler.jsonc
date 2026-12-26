@@ -23,7 +23,8 @@
   "ai": { "binding": "AI", "remote": true },
   "ratelimits": [
     { "name": "BUILDER_SOURCE_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
-    { "name": "BUILDER_TENANT_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
+    { "name": "BUILDER_TENANT_RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } },
+    { "name": "EVENTS_RATE_LIMITER", "namespace_id": "1003", "simple": { "limit": 120, "period": 60 } }
   ],
   "durable_objects": {
     "bindings": [
