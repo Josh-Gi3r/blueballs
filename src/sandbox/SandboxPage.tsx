@@ -543,7 +543,7 @@ export default function SandboxPage() {
                     <span>BUILDER AGENT</span>
                     <b>Design the product in conversation</b>
                   </div>
-                  <small>{agentReady ? "BLUEPRINT READY" : "KIMI K2.6"}</small>
+                  <small>{agentReady ? "BLUEPRINT READY" : "AI GUIDE"}</small>
                 </div>
                 <div className="sb-agent-messages">
                   {agentMessages.slice(-6).map((message, index) => (
