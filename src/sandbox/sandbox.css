@@ -33,7 +33,7 @@
   cursor: pointer;
   padding: 0;
 }
-.sb-brand > span {
+.sb-brand > span:last-child {
   font:
     700 9px/1 "IBM Plex Mono",
     monospace;
@@ -872,7 +872,7 @@
     height: 62px;
     padding: 0 14px;
   }
-  .sb-brand > span {
+  .sb-brand > span:last-child {
     display: none;
   }
   .sb-progress {

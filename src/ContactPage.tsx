@@ -338,52 +338,6 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
           </section>
         </main>
-
-        <footer
-          style={{
-            background: "#07144F",
-            color: "#fff",
-            borderRadius: 18,
-            padding: 26,
-            display: "flex",
-            justifyContent: "space-between",
-            gap: 20,
-            flexWrap: "wrap",
-          }}
-        >
-          <div>
-            <BrandLockup compact inverse />
-            <div
-              style={{
-                marginTop: 10,
-                maxWidth: "46ch",
-                color: "#C5CAD7",
-                fontSize: 13.5,
-                lineHeight: 1.6,
-              }}
-            >
-              MIT-licensed open financial infrastructure for teams that want to
-              own the product, the money logic and the provider composition.
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
-            <button
-              type="button"
-              onClick={() => onNavigate("/sandbox")}
-              style={{
-                border: 0,
-                background: "transparent",
-                color: "#fff",
-                cursor: "pointer",
-              }}
-            >
-              Sandbox
-            </button>
-            <a href={REPO} style={{ color: "#fff", textDecoration: "none" }}>
-              GitHub
-            </a>
-          </div>
-        </footer>
       </div>
     </div>
   );
