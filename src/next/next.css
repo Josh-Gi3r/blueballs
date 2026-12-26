@@ -599,3 +599,10 @@
     height: 560px;
   }
 }
+@media (max-width: 760px) {
+  [data-broken="true"] .nx-view {
+    background:
+      linear-gradient(0deg, #e6ecfa 48%, rgba(230, 236, 250, 0) 72%),
+      url(/next/campus.webp) center top / auto 70% no-repeat #e6ecfa;
+  }
+}
