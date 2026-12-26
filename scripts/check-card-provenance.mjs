@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
 import { CARD_PROGRAMS } from "../src/cards/data.ts";
+import facts from "../src/cards/nextcurrency-facts.json" with { type: "json" };
 
 assert.equal(
   CARD_PROGRAMS.length,
@@ -21,6 +22,14 @@ for (const { id, sourceUrl, asOf, jurisdiction, confidence } of CARD_PROGRAMS) {
     /^(?:high|medium|low)$/,
     `${id}: confidence is required`,
   );
+}
+const today = new Date().toISOString().slice(0, 10);
+for (const { slug, closes } of facts) {
+  const listed = CARD_PROGRAMS.find(({ profileUrl }) =>
+    profileUrl?.endsWith(`/${slug}`),
+  );
+  if (listed && closes && closes <= today)
+    assert.equal(listed.status, "legacy", `${slug} has closed`);
 }
 console.log(
   `card provenance: ${CARD_PROGRAMS.length}/${CARD_PROGRAMS.length} programmes have source, date, jurisdiction and confidence`,

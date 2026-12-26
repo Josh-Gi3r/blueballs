@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "redotpay",
+    "name": "RedotPay",
+    "website": "https://redotpay.com",
+    "summary": "Crypto-funded virtual and physical card with a short, published fee table.",
+    "fees": "Transaction fee (crypto conversion): 1.00%. Non-default-currency fee: 1.20% (fee waived in the default currency)",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-12",
+    "profile": "https://nextcurrency.news/cards/redotpay",
+    "closes": null
+  },
+  {
+    "slug": "ether-fi-cash",
+    "name": "ether.fi Cash",
+    "website": "https://ether.fi",
+    "summary": "Visa credit card loaded from a non-custodial ether.fi account, with cashback paid in ETHFI.",
+    "fees": "Added FX fee, non-USD and non-EUR spend: Core 0.5%, Luxe 0.25%, Pinnacle none, VIP none",
+    "rewards": "Cashback rate, Core: 3% on the first $2,000 of eligible spend each month, until the 8 Jan 2027 change below",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/ether-fi-cash",
+    "closes": null
+  },
+  {
+    "slug": "kast",
+    "name": "KAST",
+    "website": "https://kast.xyz",
+    "summary": "Stablecoin Visa card with three tiers, USD cashback and a not-a-bank licensing model.",
+    "fees": "Fees: Listed in the app and changeable by KAST",
+    "rewards": "Standard tier: Free; 1.5% cashback up to $2,000 eligible spend a month; Visa Platinum; 2 free cards",
+    "checked": "2026-12-12",
+    "profile": "https://nextcurrency.news/cards/kast",
+    "closes": null
+  },
+  {
+    "slug": "wirex-one",
+    "name": "Wirex One",
+    "website": "https://wirex.one",
+    "summary": "Tiered Visa card with cashback from 0.50% to 8.00%, but Singapore is not on the supported list.",
+    "fees": "Fee-free ATM allowance: Base $100, Premium $250, Elite $750, Private $2,500, Bespoke unlimited",
+    "rewards": "USD cashback by tier: Base 0.50%, Premium 1.00%, Elite 3.00%, Private 5.00%, Bespoke 8.00%",
+    "checked": "2026-12-12",
+    "profile": "https://nextcurrency.news/cards/wirex-one",
+    "closes": null
+  },
+  {
+    "slug": "xapo-bank",
+    "name": "Xapo Bank",
+    "website": "https://www.xapobank.com",
+    "summary": "Gibraltar-licensed bank account with a debit card and 2% Bitcoin cashback.",
+    "fees": "See the profile for published terms",
+    "rewards": "Cashback: 2% paid in BTC, 0 FX fees (as stated on the cashback page). Cashback base: Qualifying spend each month is up to 20% of the previous month's average USD Main Account balance",
+    "checked": "2026-12-12",
+    "profile": "https://nextcurrency.news/cards/xapo-bank",
+    "closes": null
+  },
+  {
+    "slug": "deel-card",
+    "name": "Deel Card",
+    "website": "https://www.deel.com",
+    "summary": "Card for Deel contractors with a stablecoin version that pays up to 1.5% cashback.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/deel-card",
+    "closes": null
+  },
+  {
+    "slug": "freedom-cards",
+    "name": "Freedom Cards",
+    "website": "https://freedomcards.online",
+    "summary": "USDT-funded virtual USD Visa opened in Telegram with no passport or selfie, and no published fee schedule.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-12",
+    "profile": "https://nextcurrency.news/cards/freedom-cards",
+    "closes": null
+  },
+  {
+    "slug": "okx-card-sg",
+    "name": "OKX Card (Singapore)",
+    "website": "https://www.okx.com/en-sg/pay",
+    "summary": "Singapore Visa debit card that spends USDC, USDT or USDG with no card or FX fee, but cashback only for Accredited Investors.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-13",
+    "profile": "https://nextcurrency.news/cards/okx-card-sg",
+    "closes": null
+  },
+  {
+    "slug": "jupiter-card",
+    "name": "Jupiter Card",
+    "website": "https://jup.ag",
+    "summary": "Solana stablecoin Visa card with no annual fee and 2% USDC cashback capped at $100 a month.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-13",
+    "profile": "https://nextcurrency.news/cards/jupiter-card",
+    "closes": null
+  },
+  {
+    "slug": "tria",
+    "name": "Tria Card",
+    "website": "https://tria.so",
+    "summary": "Self-custodial crypto Visa card sold as a yearly membership, with capped cashback and a 0.5% fee on every purchase.",
+    "fees": "Purchase fee: 0.5% Tria fee on every card purchase. FX fee: 1% Visa FX fee on non-USD purchases, 1.5% in total with the Tria fee",
+    "rewards": "Card cashback: Lite 1.5% up to $1,000 a month, then 0.5%. Pro 4.5% up to $1,000, then 1%. Max 6% up to $2,000, then 1%",
+    "checked": "2026-12-13",
+    "profile": "https://nextcurrency.news/cards/tria",
+    "closes": null
+  },
+  {
+    "slug": "crypto-com-visa-card",
+    "name": "Crypto.com Visa Card",
+    "website": "https://crypto.com/en/cards/",
+    "summary": "Prepaid Visa card with CRO rewards that need a paid plan or a CRO lock-up; nothing on the free tier.",
+    "fees": "Fees: ATM fees, exchange rates, top-up fees and other charges may apply by jurisdiction and tier",
+    "rewards": "Free tier: No subscription; 0% CRO rewards on everyday spend; $200 a month of free ATM withdrawals. Plus-level tier: $4.99 a month, $49.90 a year or $500 CRO staked for 12 months; 1.5% CRO up to $750 a month",
+    "checked": "2026-12-13",
+    "profile": "https://nextcurrency.news/cards/crypto-com-visa-card",
+    "closes": null
+  },
+  {
+    "slug": "gnosis-pay",
+    "name": "Gnosis Pay",
+    "website": "https://gnosispay.com",
+    "summary": "Self-custody Visa card with no purchase or FX fee. The card and web app stop working on 20 December 2026.",
+    "fees": "Purchase fees: No transaction fees when spending with the card; stablecoins are used 1:1. FX fee: No added fee from Gnosis Pay on currency conversion; Visa's exchange rate applies",
+    "rewards": "GNO cashback: Ended. Last eligible transactions were 30 Sep 2026 and the final payout was 7 Oct 2026. Rates had been 1% to 4% by GNO held (plus 1% with the OG NFT), with weekly spend caps of $250 to $1,250",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/gnosis-pay",
+    "closes": "2026-12-20"
+  },
+  {
+    "slug": "plasma-one",
+    "name": "Plasma One",
+    "website": "https://www.plasma.org",
+    "summary": "Self-custodial dollar account and Visa card in three memberships, with cashback paid in XPL.",
+    "fees": "Card payments: Free in US dollars on every plan. In other currencies: 2% on Standard including Visa's 1%; Premium free up to $3,000 a month then 1.5%; Platinum free",
+    "rewards": "Card cashback: Paid in XPL: up to 1% on Standard, up to 2% on Premium, up to 3% on Platinum, plus 10% on airline purchases on Platinum up to $600 of cashback a year",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/plasma-one",
+    "closes": null
+  },
+  {
+    "slug": "ethena-pay",
+    "name": "Ethena Pay",
+    "website": "https://pay.ethena.fi",
+    "summary": "Self-custodial wallet with a Visa spend card, 4% cashback in AVAX on the first $2,500 a month, and Singapore listed.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/ethena-pay",
+    "closes": null
+  },
+  {
+    "slug": "gate-card",
+    "name": "Gate Card",
+    "website": "https://www.gate.com",
+    "summary": "Exchange-linked Visa card with free issuance, a 0.90% crypto conversion fee and a published tier ladder, but fees differ by programme.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/gate-card",
+    "closes": null
+  },
+  {
+    "slug": "slash",
+    "name": "Slash",
+    "website": "https://www.slash.com",
+    "summary": "Business banking and corporate Visa cards, with a Global USD card for non-US companies funded in a Slash stablecoin.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/slash",
+    "closes": null
+  },
+  {
+    "slug": "karta",
+    "name": "Karta",
+    "website": "https://www.conkarta.com",
+    "summary": "US Visa Infinite charge card for international wealth clients, $300 a year, with a credit line set by assets held with an adviser.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/karta",
+    "closes": null
+  },
+  {
+    "slug": "karta-io",
+    "name": "Karta.io",
+    "website": "https://karta.io",
+    "summary": "Self-custody wallet with a Visa Signature card, a 1.5% fee on card payments and referral rewards instead of cashback.",
+    "fees": "Card payment fee: 1.5% on card payments. FX fee: Visa adds 1% on payments and withdrawals in currencies other than USD, separate from Karta's fees",
+    "rewards": "Rewards: Referral rewards in KARAT (1 KARAT = 0.01 USDT per the page); no cashback on the cardholder's own spend was found",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/karta-io",
+    "closes": null
+  },
+  {
+    "slug": "kolo",
+    "name": "Kolo",
+    "website": "https://kolo.xyz",
+    "summary": "Crypto Visa card and wallet with Bitcoin cashback, ATM fees published by Kolo and most other terms on third-party pages.",
+    "fees": "Third-party fee data: DefiLlama (terms verified 12 Nov 2026) lists a 1% conversion fee on purchases, 0% card issuance, no monthly fee, 0% top-up from crypto and a 1% FX fee on non-USD USD-card spend; it names Wirex Ltd as the EUR issuer and Banco Popular de Puerto Rico as the USD issuer",
+    "rewards": "EUR card cashback: 2% Bitcoin cashback on purchases in the first month and 1% on every purchase after that",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/kolo",
+    "closes": null
+  },
+  {
+    "slug": "coca",
+    "name": "COCA Card",
+    "website": "https://www.coca.xyz",
+    "summary": "Self-custody Visa debit card with a free virtual card, FX of 0% to 1.5% and cashback of up to 8% that depends on holding the $COCA token.",
+    "fees": "Card fees: Virtual card free; physical card $5, free from the Premium tier, plus delivery; up to 5 virtual and 2 physical cards. FX fee: 0% to 1.5%, depending on direct or indirect currency pairs; Apple Pay and Google Pay free",
+    "rewards": "Cashback: Up to 8% in stablecoins by tier; tiers unlock by holding $COCA; after the monthly tier limit, spend earns 1%. The Basic tier needs no $COCA but its rate is not on the page read",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/coca",
+    "closes": null
+  },
+  {
+    "slug": "meru",
+    "name": "Meru Card",
+    "website": "https://getmeru.com",
+    "summary": "Dollar account with a Visa card for Latin America, a free virtual card, 0% to 1.2% FX and a published fee table.",
+    "fees": "See the profile for published terms",
+    "rewards": "See the profile for published terms",
+    "checked": "2026-12-14",
+    "profile": "https://nextcurrency.news/cards/meru",
+    "closes": null
+  }
+]

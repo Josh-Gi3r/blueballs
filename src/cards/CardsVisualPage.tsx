@@ -67,7 +67,7 @@ const BRANDS: Record<string, Brand> = {
     accent: "#a779ff",
   },
   plasma: {
-    domain: "plasma.to",
+    domain: "plasma.org",
     name: "Plasma",
     bg: "linear-gradient(145deg,#080808,#242424)",
     fg: "#fff",
@@ -186,7 +186,7 @@ const BRANDS: Record<string, Brand> = {
     accent: "#83ff70",
   },
   kolo: {
-    domain: "kolo.in",
+    domain: "kolo.xyz",
     name: "Kolo",
     bg: "linear-gradient(145deg,#101010,#292929)",
     fg: "#fff",
@@ -226,7 +226,7 @@ const PATTERNS = [
   {
     name: "Wallet-native spending",
     desc: "Assets stay under user control until the card needs them.",
-    ids: ["metamask", "solflare", "minipay", "gnosis-pay"],
+    ids: ["metamask", "solflare", "minipay", "bleap"],
     flow: ["WALLET", "AUTHORISATION", "ISSUER", "NETWORK"],
   },
   {
@@ -524,6 +524,15 @@ function Drawer({
               </b>
             </div>
           </div>
+          {card.profileUrl && (
+            <p className="cv-disclosure">
+              Fees, rewards and dates come from{" "}
+              <a href={card.profileUrl} target="_blank" rel="noopener">
+                NextCurrency&rsquo;s {card.name} profile ↗
+              </a>
+              , which is run by the same team as Blueballs.
+            </p>
+          )}
           <p className="cv-disclosure">
             Research only. A listing or source link does not mean Blueballs is
             connected to, endorsed by, or partnered with this programme.

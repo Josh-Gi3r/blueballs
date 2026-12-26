@@ -1,3 +1,5 @@
+import facts from "./nextcurrency-facts.json" with { type: "json" };
+
 export type CardStatus = "active" | "launching" | "legacy";
 export type CustodyModel =
   "Custodial" | "Self-custodial" | "Hybrid" | "Not disclosed";
@@ -27,12 +29,33 @@ export type CardProgram = {
   asOf: string;
   jurisdiction: string;
   confidence: "high" | "medium" | "low";
+  /** Our sister site's full profile, for programmes it maintains. */
+  profileUrl?: string;
 };
 
 type CardProgramBase = Omit<
   CardProgram,
-  "sourceUrl" | "asOf" | "jurisdiction" | "confidence"
+  "sourceUrl" | "asOf" | "jurisdiction" | "confidence" | "profileUrl"
 >;
+
+/** Programmes whose facts NextCurrency maintains, by its name for them. Only
+ * exact matches belong here: its OKX profile covers the Singapore card, for
+ * example, and the entry below covers the EEA one. Refresh the copy with
+ * `node scripts/sync-card-facts.mjs`. */
+const MAINTAINED_BY_NEXTCURRENCY: Record<string, string> = {
+  redotpay: "redotpay",
+  kast: "kast",
+  etherfi: "ether-fi-cash",
+  plasma: "plasma-one",
+  karta: "karta-io",
+  "wirex-one": "wirex-one",
+  tria: "tria",
+  "gnosis-pay": "gnosis-pay",
+  kolo: "kolo",
+  coca: "coca",
+  "crypto-com": "crypto-com-visa-card",
+  xapo: "xapo-bank",
+};
 
 const CARD_PROGRAMS_BASE: CardProgramBase[] = [
   {
@@ -1258,7 +1281,21 @@ const CARD_PROVENANCE: Record<
 export const CARD_PROGRAMS: CardProgram[] = CARD_PROGRAMS_BASE.map((card) => {
   const provenance = CARD_PROVENANCE[card.id];
   if (!provenance) throw new Error(`Missing card provenance for ${card.id}`);
-  return { ...card, ...provenance };
+  const slug = MAINTAINED_BY_NEXTCURRENCY[card.id];
+  if (!slug) return { ...card, ...provenance };
+  const fact = facts.find((entry) => entry.slug === slug);
+  if (!fact) throw new Error(`Missing NextCurrency facts for ${card.id}`);
+  return {
+    ...card,
+    ...provenance,
+    status: fact.closes ? "legacy" : card.status,
+    fees: fact.fees,
+    rewards: fact.rewards,
+    note: fact.summary,
+    sourceUrl: fact.website,
+    asOf: fact.checked,
+    profileUrl: fact.profile,
+  };
 });
 
 export const CURRENT_PROGRAMS = CARD_PROGRAMS.filter(
