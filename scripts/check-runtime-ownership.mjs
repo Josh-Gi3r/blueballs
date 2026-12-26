@@ -25,8 +25,8 @@ assert.doesNotMatch(
 );
 assert.match(
   workerSource,
-  /runtimeForPath\(url\.pathname\)\s*===\s*["']fx["']/,
-  "Site Worker must route FX requests using runtimeForPath(url.pathname)",
+  /runtimeForPath\(url\.pathname, url\.searchParams\)\s*===\s*["']fx["']/,
+  "Site Worker must route FX requests using runtimeForPath(url.pathname, url.searchParams)",
 );
 
 const fxRouteLiterals = new Set(

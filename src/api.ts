@@ -168,10 +168,11 @@ export async function signup(email: string) {
   return r;
 }
 
-/** Is the API reachable right now? Drives the live/offline badge. */
+/** Is the API reachable right now? Drives the live/offline badge. A rate limit
+ *  is an answer from a running API, not an outage. */
 export async function ping(): Promise<boolean> {
   const r = await call("GET", "/v2", undefined, false);
-  return r.ok;
+  return r.ok || r.status === 429;
 }
 
 /** Real platform counts when the general API is running. */

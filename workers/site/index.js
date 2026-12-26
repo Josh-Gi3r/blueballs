@@ -156,7 +156,7 @@ async function handleRequest(request, env) {
 
   // Runtime ownership is defined once in spec/runtime-ownership.mjs. The edge
   // imports it directly instead of maintaining a second handwritten FX list.
-  if (runtimeForPath(url.pathname) === "fx") {
+  if (runtimeForPath(url.pathname, url.searchParams) === "fx") {
     const target =
       url.pathname === "/fx-health"
         ? new Request(new URL("/health", url), request)

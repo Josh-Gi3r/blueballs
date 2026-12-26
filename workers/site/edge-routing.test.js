@@ -48,7 +48,7 @@ test("the production Site Worker consumes the shared ownership contract directly
   );
   assert.match(
     edgeSource,
-    /runtimeForPath\(url\.pathname\)\s*===\s*["']fx["']/,
+    /runtimeForPath\(url\.pathname, url\.searchParams\)\s*===\s*["']fx["']/,
   );
   assert.match(
     edgeSource,
@@ -130,4 +130,13 @@ test("successful Builder lifecycle calls emit server-confirmed activation signal
     edgeSource,
     /response\.ok\s*&&\s*growthEvent[\s\S]*?logServerGrowthEvent\(request,\s*env,\s*growthEvent/,
   );
+});
+
+test("depth reaches the runtime whose published contract matches the query", () => {
+  const owner = (query) =>
+    runtimeForPath("/v2/fx/depth", new URLSearchParams(query));
+  assert.equal(owner(""), "banking");
+  assert.equal(owner("pair=EURC/USDC"), "banking");
+  assert.equal(owner("inputAsset=a&outputAsset=b"), "fx");
+  assert.equal(owner("inputAsset=a"), "fx");
 });

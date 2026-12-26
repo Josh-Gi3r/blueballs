@@ -31,7 +31,19 @@ export const SITE_INTERNAL_PATHS = Object.freeze([
   "/fx-health",
 ]);
 
-export function runtimeForPath(pathname) {
+/**
+ * Depth is published twice: by corridor (?pair=) in the banking contract and by
+ * asset (?inputAsset=&outputAsset=) in the FX contract. The query says which.
+ */
+export function runtimeForPath(pathname, searchParams) {
+  if (
+    pathname === "/v2/fx/depth" &&
+    searchParams &&
+    !searchParams.has("inputAsset") &&
+    !searchParams.has("outputAsset")
+  ) {
+    return "banking";
+  }
   if (pathname === "/fx-health") return "fx";
   if (SITE_INTERNAL_PATHS.includes(pathname)) return "site";
   if (

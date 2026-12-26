@@ -25,7 +25,7 @@ export function ApiStatus() {
     let alive = true;
     const check = () => ping().then((v) => alive && setUp(v));
     check();
-    const t = setInterval(check, 10000);
+    const t = setInterval(check, 60000);
     return () => {
       alive = false;
       clearInterval(t);

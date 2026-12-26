@@ -186,7 +186,7 @@ const CAPABILITIES = [
   ["savings", "Savings"],
   ["business", "Business"],
   ["payment_links", "Payment links"],
-  ["webhooks", "Webhooks"],
+  ["webhooks", "Webhooks (recorded, not sent)"],
 ] as const;
 const RAILS = [
   ["paynow", "PayNow"],
@@ -249,7 +249,9 @@ export default function SandboxPage() {
       if (!key) {
         setBusy("");
         setError(
-          "The sandbox API is unavailable. Start the local stack with pnpm dev and retry.",
+          (import.meta as any).env?.PROD
+            ? "The sandbox is busy. Wait a minute, then reload this page."
+            : "The sandbox API is unavailable. Start the local stack with pnpm dev and retry.",
         );
         return;
       }

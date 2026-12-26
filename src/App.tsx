@@ -98,9 +98,9 @@ const products = [
     endpoint: "POST /v2/accounts",
     title: "Accounts",
     short: "Create multi-currency sandbox accounts and receiving details.",
-    body: "Model personal and business accounts across six configured currencies. The sandbox generates sample identifiers and records every balance change on its ledger.",
+    body: "Model personal and business accounts across seven configured currencies. The sandbox generates sample identifiers and records every balance change on its ledger.",
     rows: [
-      { k: "CURRENCIES", v: "6 CONFIGURED" },
+      { k: "CURRENCIES", v: "7 CONFIGURED" },
       { k: "DETAILS", v: "SAMPLE IBAN · SORT · ROUTING" },
       { k: "BALANCES", v: "LEDGER-BACKED" },
       { k: "MODE", v: "SANDBOX" },
