@@ -52,10 +52,10 @@ const LIST_SCHEMAS = {
   getWebhooksIdDeliveries: "WebhookDelivery",
   getEvents: "Event",
   getSandboxScenarios: "SandboxScenario",
-  getCountries: "ReferenceItem",
+  getCountries: "Country",
   getBuilderProjects: "SandboxProject",
-  getCurrencies: "ReferenceItem",
-  getNetworks: "ReferenceItem",
+  getCurrencies: "CurrencyReference",
+  getNetworks: "Network",
 };
 
 const SINGLE_SCHEMAS = {
@@ -386,7 +386,6 @@ const EXAMPLES = {
     name: "Inbound payment",
     description: "Simulate an inbound payment and emitted event.",
   },
-  ReferenceItem: { code: "DE", name: "Germany", status: "available" },
   Capability: {
     rail: "sepa",
     status: "active",

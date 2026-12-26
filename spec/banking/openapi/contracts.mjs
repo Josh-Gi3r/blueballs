@@ -364,14 +364,6 @@ export const SCHEMAS = {
       "journeys",
     ],
   ),
-  ReferenceItem: object(
-    {
-      code: string("Reference code"),
-      name: string("Display name"),
-      status: string("Availability"),
-    },
-    ["code"],
-  ),
   KeySecret: openObject(
     {
       id: { $ref: "#/components/schemas/Identifier" },
@@ -612,7 +604,7 @@ export const FAMILY_SCHEMA = {
   Webhooks: "Webhook",
   Events: "Event",
   Sandbox: "SandboxRun",
-  "Reference data": "ReferenceItem",
+  "Reference data": "Country",
 };
 
 export const BODYLESS_OPERATIONS = new Set([

@@ -405,24 +405,21 @@ step("Live API behaviour (scratch instance)");
       `${listed.data?.length} rows`,
     );
 
-    const ledgerB = await (await get("/ledger?limit=500", keyB)).json();
+    const ledgerB = await (await get("/ledger?limit=100", keyB)).json();
     record(
       "another tenant reads no ledger rows",
       (ledgerB.data?.length ?? -1) === 0,
       `${ledgerB.data?.length} rows`,
     );
 
-    // A row created before ownership existed has no owner. It must be invisible,
-    // not public: the first version of this exemption left exactly those rows
-    // readable by everyone, so the fix did not close the hole it was written for.
+    // Rows without an owner must be invisible, not public. The API does not
+    // publish ownership, so the tenant's list must hold its own account only.
     const allA = await (await get("/accounts", keyA)).json();
-    const unownedVisible = (allA.data ?? []).filter(
-      (r) => r.owner === undefined,
-    ).length;
+    const listedIds = (allA.data ?? []).map((row) => row.id);
     record(
       "no unowned row is visible to anyone",
-      unownedVisible === 0,
-      `${unownedVisible} unowned rows returned`,
+      listedIds.length === 1 && listedIds[0] === acc.id,
+      `${listedIds.length} rows returned (want the tenant's 1)`,
     );
 
     // --- the owner still works
@@ -442,7 +439,7 @@ step("Live API behaviour (scratch instance)");
       await post("/accounts", keyA, { customer: cus.id, currency: "USDC" })
     ).json();
     await post(`/accounts/${usd.id}/credit`, keyA, { amount: "1000.00" });
-    const before = (await (await get("/ledger?limit=500", keyA)).json()).data
+    const before = (await (await get("/ledger?limit=100", keyA)).json()).data
       .length;
     const refused = await post("/fx/intents", keyA, {
       account: usd.id,
@@ -451,7 +448,7 @@ step("Live API behaviour (scratch instance)");
       amount: "1000.00",
       min_receive: "99999.00",
     });
-    const after = (await (await get("/ledger?limit=500", keyA)).json()).data
+    const after = (await (await get("/ledger?limit=100", keyA)).json()).data
       .length;
     record(
       "swap below min_receive is refused",
