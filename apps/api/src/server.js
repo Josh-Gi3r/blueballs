@@ -28,6 +28,7 @@ import {
   principalId,
   setCommandContext,
   BANK_API_MODE,
+  assertRuntimeMode,
 } from "./kernel.js";
 import {
   ibanGenerate,
@@ -575,20 +576,22 @@ function detailsFor(currency) {
   };
 }
 
-route("GET", "/v2/accounts", ({ url, key }) =>
-  paginate(visibleTo([...db.accounts.values()], key), url),
-);
-
-route("GET", "/v2/accounts/:id", ({ params, key }) => {
-  const account = must(db.accounts, params.id, "account", key);
-  return {
-    ...account,
-    balance: {
-      amount: fromMinor(balanceOf(account.id, account.currency)),
-      currency: account.currency,
-    },
-  };
+const withBalance = (account) => ({
+  ...account,
+  balance: {
+    amount: fromMinor(balanceOf(account.id, account.currency)),
+    currency: account.currency,
+  },
 });
+
+route("GET", "/v2/accounts", ({ url, key }) => {
+  const page = paginate(visibleTo([...db.accounts.values()], key), url);
+  return { ...page, data: page.data.map(withBalance) };
+});
+
+route("GET", "/v2/accounts/:id", ({ params, key }) =>
+  withBalance(must(db.accounts, params.id, "account", key)),
+);
 
 route("POST", "/v2/accounts/:id/credit", ({ params, body, key }) => {
   const account = must(db.accounts, params.id, "account", key);
@@ -1087,6 +1090,8 @@ const server = createServer(async (req, res) => {
           access: hit.r.access,
           audit: hit.r.access !== "PUBLIC" || req.method !== "GET",
         });
+
+        assertRuntimeMode(req.method, hit.r.pattern, body);
 
         const key =
           hit.r.access === "PUBLIC"

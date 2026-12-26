@@ -7,8 +7,9 @@ import test from "node:test";
 const dir = mkdtempSync(join(tmpdir(), "blueballs-request-atomicity-"));
 process.env.DB_PATH = join(dir, "request-atomicity.sqlite");
 
-const { collection, db, emit, inRequestScope, post } = await import("../src/lib.js");
-const commands = collection("request_atomicity_commands");
+const { db, emit, inRequestScope, post } = await import("../src/lib.js");
+// Any registered table will do: this proves the transaction, not the resource.
+const commands = db.quotes;
 
 test.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -65,4 +66,32 @@ test("a successful financial request commits resource, ledger and event together
   assert.equal(commands.get("cmd_ok").status, "completed");
   assert.equal(db.ledger.length, beforeLedger + 2);
   assert.equal(db.events.length, beforeEvents + 1);
+});
+
+test("records never share an object borrowed from another record", async () => {
+  await inRequestScope(async () => {
+    db.quotes.set("borrowed_from", { id: "borrowed_from", amount: { amount: "10.00" } });
+  });
+  await inRequestScope(async () => {
+    const { amount } = db.quotes.get("borrowed_from");
+    db.transfers.set("borrower", { id: "borrower", amount, history: [{ amount }] });
+  });
+  await inRequestScope(async () => {
+    db.transfers.get("borrower").amount.amount = "99.00";
+    db.transfers.get("borrower").history.push({ amount: db.quotes.get("borrowed_from").amount });
+  });
+
+  assert.equal(db.quotes.get("borrowed_from").amount.amount, "10.00");
+  assert.equal(db.transfers.get("borrower").amount.amount, "99.00");
+  assert.equal(db.transfers.get("borrower").history[0].amount.amount, "10.00");
+
+  // The pre-change copy must still be possible, and must restore cleanly.
+  await assert.rejects(
+    inRequestScope(async () => {
+      db.transfers.get("borrower").status = "changed";
+      throw new Error("forced failure");
+    }),
+    /forced failure/,
+  );
+  assert.equal(db.transfers.get("borrower").status, undefined);
 });

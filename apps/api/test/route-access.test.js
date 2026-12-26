@@ -33,7 +33,7 @@ test("operator state never accepts a self-serve key", async (t) => {
     (
       await api.request("PUT", "/v2/fx/appetite", {
         key: sandbox.key,
-        body: { pair: "USDC/EURC", max_notional: "1000.00" },
+        body: { pair: "USDC/EURC", max_position: "1000.00" },
       })
     ).status,
     403,
@@ -42,7 +42,7 @@ test("operator state never accepts a self-serve key", async (t) => {
     (
       await api.request("PUT", "/v2/fx/appetite", {
         key: operatorKey,
-        body: { pair: "USDC/EURC", max_notional: "1000.00" },
+        body: { pair: "USDC/EURC", max_position: "1000.00" },
       })
     ).status,
     200,

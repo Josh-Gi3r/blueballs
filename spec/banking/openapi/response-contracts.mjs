@@ -516,6 +516,10 @@ export const PAGINATED_RESPONSE_OPERATIONS = new Set([
   "getWebhooks",
   "getWebhooksIdDeliveries",
   "getEvents",
+  "getFxBatches",
+  "getFxFills",
+  "getFxIntents",
+  "getFxRfq",
   "getBuilderProjects",
 ]);
 export const RESPONSE_SCHEMA_OVERRIDES = Object.freeze({ ...SINGLE_SCHEMAS });

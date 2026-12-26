@@ -336,6 +336,9 @@ export const SCHEMAS = {
       object: { type: "string", const: "sandbox_project" },
       status: string("Builder lifecycle state"),
       blueprint: { type: "object", additionalProperties: true },
+      plan: { type: "object", additionalProperties: true },
+      resources: { type: "object", additionalProperties: true },
+      updated_at: { $ref: "#/components/schemas/Timestamp" },
       build: { type: "object", additionalProperties: true },
       environment: { type: ["object", "null"], additionalProperties: true },
       customers: {
@@ -518,6 +521,7 @@ export const SCHEMAS = {
   ),
   LedgerBalance: object(
     {
+      id: string("Stable cursor for this balance row"),
       account: { $ref: "#/components/schemas/Identifier" },
       currency: { $ref: "#/components/schemas/CurrencyCode" },
       balance: { $ref: "#/components/schemas/DecimalAmount" },
@@ -528,8 +532,14 @@ export const SCHEMAS = {
     {
       id: { $ref: "#/components/schemas/Identifier" },
       account: { $ref: "#/components/schemas/Identifier" },
-      from: string("Inclusive statement date", { format: "date" }),
-      to: string("Inclusive statement date", { format: "date" }),
+      from: {
+        type: ["string", "null"],
+        description: "Inclusive statement start, or null for account opening",
+      },
+      to: {
+        type: ["string", "null"],
+        description: "Inclusive statement end, or null for the latest entry",
+      },
       created_at: { $ref: "#/components/schemas/Timestamp" },
     },
     ["id", "created_at"],

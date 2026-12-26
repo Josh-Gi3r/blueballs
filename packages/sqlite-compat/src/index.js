@@ -2,15 +2,43 @@
  * Small compatibility layer for the synchronous SQLite subset used by Blueballs.
  *
  * Local Node processes keep using node:sqlite. A Cloudflare Durable Object calls
- * setWorkerSql() before loading the API runtime, which swaps in its durable,
- * synchronous SQLite storage without changing the banking/FX domain code.
+ * setWorkerSql() before loading the API runtime and before every request/alarm.
+ * Worker statements therefore resolve the currently rebound durable storage at
+ * operation time, which preserves the long-lived in-isolate Node server across
+ * Durable Object recreation/eviction without retaining a stale storage object.
  */
 import { DatabaseSync as NodeDatabaseSync } from "node:sqlite";
 
 let workerStorage = null;
 
 export function setWorkerSql(storage) {
+  if (
+    !storage ||
+    typeof storage !== "object" ||
+    typeof storage.sql?.exec !== "function" ||
+    typeof storage.transactionSync !== "function"
+  ) {
+    throw new TypeError(
+      "setWorkerSql requires Durable Object storage with sql.exec and transactionSync",
+    );
+  }
   workerStorage = storage;
+}
+
+function currentWorkerStorage() {
+  if (!workerStorage) {
+    throw new Error(
+      "Durable Object SQLite storage is not bound; call setWorkerSql(storage) before database work",
+    );
+  }
+  return workerStorage;
+}
+
+function assertSynchronous(result) {
+  if (result && typeof result.then === "function") {
+    throw new TypeError("transactionSync callback must be synchronous");
+  }
+  return result;
 }
 
 class WorkerStatement {
@@ -19,19 +47,19 @@ class WorkerStatement {
   }
 
   all(...bindings) {
-    return workerStorage.sql.exec(this.sql, ...bindings).toArray();
+    return currentWorkerStorage().sql.exec(this.sql, ...bindings).toArray();
   }
 
   get(...bindings) {
-    return workerStorage.sql.exec(this.sql, ...bindings).toArray()[0];
+    return currentWorkerStorage().sql.exec(this.sql, ...bindings).toArray()[0];
   }
 
   iterate(...bindings) {
-    return workerStorage.sql.exec(this.sql, ...bindings);
+    return currentWorkerStorage().sql.exec(this.sql, ...bindings);
   }
 
   run(...bindings) {
-    const cursor = workerStorage.sql.exec(this.sql, ...bindings);
+    const cursor = currentWorkerStorage().sql.exec(this.sql, ...bindings);
     cursor.toArray();
     return { changes: cursor.rowsWritten ?? 0, lastInsertRowid: 0 };
   }
@@ -71,7 +99,7 @@ export class DatabaseSync {
         "Durable Object transaction-control SQL is unsupported; use transactionSync(callback)",
       );
     }
-    return workerStorage.sql.exec(sql);
+    return currentWorkerStorage().sql.exec(sql);
   }
 
   prepare(sql) {
@@ -84,7 +112,7 @@ export class DatabaseSync {
     if (this.native) {
       this.native.exec("BEGIN IMMEDIATE");
       try {
-        const result = callback();
+        const result = assertSynchronous(callback());
         this.native.exec("COMMIT");
         return result;
       } catch (error) {
@@ -92,7 +120,7 @@ export class DatabaseSync {
         throw error;
       }
     }
-    return workerStorage.transactionSync(callback);
+    return currentWorkerStorage().transactionSync(() => assertSynchronous(callback()));
   }
 
   close() {

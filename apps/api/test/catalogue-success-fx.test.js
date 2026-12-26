@@ -240,6 +240,22 @@ test("all 26 compatibility FX catalogue operations have explicit successful life
   assert.ok(fills.data.every((fill) => fill.taker_customer === undefined));
 
   /* LP withdrawal ----------------------------------------------------- */
+  // The accepted RFQ drew on this pool, so a full exit must wait for inventory.
+  const refused = await api.request("POST", `/v2/fx/lp/${lp.id}/withdraw`, {
+    key: tenant.key,
+  });
+  assert.equal(refused.status, 409);
+  assert.equal(refused.body.type, "liquidity-in-use");
+  await ok(api, "POST", "/v2/fx/lp", {
+    key: tenant.key,
+    body: {
+      account: eurc.id,
+      currency: "EURC",
+      amount: "500.00",
+      pair: "USDC/EURC",
+      class: "bank",
+    },
+  });
   const withdrawn = await ok(api, "POST", `/v2/fx/lp/${lp.id}/withdraw`, {
     key: tenant.key,
   });

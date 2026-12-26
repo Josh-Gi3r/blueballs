@@ -11,7 +11,8 @@ function inspect(path) {
       .prepare(
         "SELECT component, version, name FROM blueballs_schema_migrations WHERE component = ? ORDER BY version",
       )
-      .all("banking");
+      .all("banking")
+      .map((row) => ({ ...row }));
     const tables = new Set(
       database
         .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")

@@ -47,6 +47,37 @@ test("migrations apply once, in order, and are durably recorded", (t) => {
   assert.equal(database.prepare("SELECT COUNT(*) AS count FROM migration_probe").get().count, 1);
 });
 
+test("released kebab-case migration names remain valid and immutable", (t) => {
+  const database = withDatabase(t);
+  const migrations = [
+    {
+      version: 1,
+      name: "initial-banking-schema",
+      up(db) {
+        db.exec("CREATE TABLE released_schema_probe (id TEXT PRIMARY KEY)");
+      },
+    },
+    {
+      version: 2,
+      name: "durable-provider-operations",
+      up() {},
+    },
+  ];
+  const applied = migrate(database, "banking", migrations);
+  assert.deepEqual(
+    applied.map((row) => row.name),
+    ["initial-banking-schema", "durable-provider-operations"],
+  );
+  assert.throws(
+    () =>
+      migrate(database, "banking", [
+        { ...migrations[0], name: "initial_banking_schema" },
+        migrations[1],
+      ]),
+    /applied migrations are immutable/,
+  );
+});
+
 test("a failed migration rolls back its schema/data change and version marker", (t) => {
   const database = withDatabase(t);
   assert.throws(
@@ -164,4 +195,37 @@ test("applied migration names are immutable", (t) => {
       ]),
     /applied migrations are immutable/,
   );
+});
+
+test("migration history gaps are treated as corruption before any repair attempt", (t) => {
+  const database = withDatabase(t);
+  database.exec(`CREATE TABLE blueballs_schema_migrations (
+    component TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    applied_at TEXT NOT NULL,
+    PRIMARY KEY (component, version)
+  )`);
+  database
+    .prepare(
+      "INSERT INTO blueballs_schema_migrations(component, version, name, applied_at) VALUES (?, ?, ?, ?)",
+    )
+    .run("banking-test", 2, "second", new Date().toISOString());
+
+  let firstRan = false;
+  assert.throws(
+    () =>
+      migrate(database, "banking-test", [
+        {
+          version: 1,
+          name: "first",
+          up() {
+            firstRan = true;
+          },
+        },
+        { version: 2, name: "second", up() {} },
+      ]),
+    /history is not contiguous/,
+  );
+  assert.equal(firstRan, false);
 });

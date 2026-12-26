@@ -1,9 +1,14 @@
 import { Agent } from "agents";
-import { BANK_OPENAPI_YAML } from "./openapi.generated.js";
+import { FAMILIES } from "../../src/endpoints.ts";
 import { OPENAPI_YAML as FX_OPENAPI_YAML } from "../../apps/fx-node/src/openapi.generated.js";
 import { DEFAULT_GLOBAL_DAILY_REQUEST_LIMIT } from "./builder-budget.js";
 
-export const BUILDER_MODEL = "@cf/moonshotai/kimi-k2.6";
+/** Tried in order. Hosted models are retired with little notice, so the Builder
+ * never depends on a single one. */
+export const BUILDER_MODELS = Object.freeze([
+  "@cf/google/gemma-4-26b-a4b-it",
+  "@cf/zai-org/glm-4.7-flash",
+]);
 export const DEFAULT_DAILY_REQUEST_LIMIT = 30;
 export const DEFAULT_MAX_COMPLETION_TOKENS = 800;
 const MAX_MESSAGE_BODY_BYTES = 16_384;
@@ -89,8 +94,10 @@ Blueballs product knowledge:
 - Supported capabilities: accounts, onboarding, transfers, cards, wallets, fx, savings, business, payment_links, webhooks.
 - Supported rails: paynow, faster_payments, sepa_instant, sepa, ach, wire.
 
-Banking operation index, generated from the repository OpenAPI contract:
-${operationIndex(BANK_OPENAPI_YAML)}
+Banking operation index, from the repository API catalogue:
+${FAMILIES.flatMap(({ endpoints }) => endpoints)
+  .map(({ verb, path, does }) => `${verb} ${path} — ${does}`)
+  .join("\n")}
 
 FX operation index, generated from the canonical FX OpenAPI contract:
 ${operationIndex(FX_OPENAPI_YAML)}
@@ -100,7 +107,7 @@ Conversation rules:
 - Ask one useful question at a time when an important choice is missing.
 - Recommend a focused V1 instead of selecting every feature.
 - Never invent a Blueballs capability, endpoint or connected provider.
-- Base API and FX answers on the two repository-generated operation indexes above.
+- Base API and FX answers on the two operation indexes above.
 - Produce a useful draft immediately from what the user has said; refine it as answers arrive.
 - Mark ready only when name, audience, market, currencies and a focused capability set are clear.
 
@@ -205,7 +212,7 @@ export class NeobankBuilder extends Agent {
     if (request.method === "GET") {
       return Response.json({
         messages: this.state.messages,
-        model: BUILDER_MODEL,
+        model: BUILDER_MODELS[0],
       });
     }
     if (request.method !== "POST")
@@ -304,7 +311,7 @@ export class NeobankBuilder extends Agent {
           reply: turn.reply,
           ready: turn.ready,
           draft: turn.draft,
-          model: BUILDER_MODEL,
+          model: turn.model,
         },
         {
           headers: {
@@ -323,6 +330,24 @@ export class NeobankBuilder extends Agent {
   }
 }
 
+async function firstUsableAnswer(ai, input) {
+  let lastError;
+  for (const model of BUILDER_MODELS) {
+    try {
+      const parsed = cleanJson(textFrom(await ai.run(model, input)));
+      const reply = String(parsed.reply ?? "")
+        .trim()
+        .slice(0, 2000);
+      if (!reply) throw new Error("The Builder model returned an empty reply");
+      return { model, parsed, reply };
+    } catch (error) {
+      console.error(`Builder model ${model} failed`, error);
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
 export async function runBuilderTurn(
   ai,
   previousMessages,
@@ -333,7 +358,7 @@ export async function runBuilderTurn(
     ...previousMessages,
     { role: "user", content: message },
   ].slice(-20);
-  const result = await ai.run(BUILDER_MODEL, {
+  const input = {
     messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
     temperature: 0.2,
     max_completion_tokens: positiveInteger(
@@ -342,16 +367,12 @@ export async function runBuilderTurn(
       1200,
     ),
     response_format: { type: "json_object" },
-    chat_template_kwargs: { thinking: false },
-  });
-  const parsed = cleanJson(textFrom(result));
-  const reply = String(parsed.reply ?? "")
-    .trim()
-    .slice(0, 2000);
-  if (!reply) throw new Error("The Builder model returned an empty reply");
+    chat_template_kwargs: { enable_thinking: false },
+  };
+  const { model, parsed, reply } = await firstUsableAnswer(ai, input);
   const draft = normalizedDraft(parsed.draft);
   const messages = [...history, { role: "assistant", content: reply }].slice(
     -20,
   );
-  return { reply, ready: Boolean(parsed.ready), draft, messages };
+  return { reply, ready: Boolean(parsed.ready), draft, messages, model };
 }

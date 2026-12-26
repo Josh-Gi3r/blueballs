@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { OPENAPI_YAML as FX_OPENAPI_YAML } from "../apps/fx-node/src/openapi.generated.js";
 import { FAMILIES } from "../src/endpoints.ts";
 import {
   FX_NODE_ALL_PATH_PREFIXES,
@@ -55,6 +56,14 @@ const catalogued = FAMILIES.flatMap(({ name: family, endpoints }) =>
   endpoints.map((endpoint) => ({ family, ...endpoint })),
 );
 const cataloguedPaths = catalogued.map(({ path }) => path);
+// Public FX routes are published either in the banking catalogue or in the FX
+// node's own OpenAPI contract.
+const publishedFxPaths = [
+  ...cataloguedPaths,
+  ...[...FX_OPENAPI_YAML.matchAll(/^ {2}(\/v2\/fx\/[^:\s]+):/gm)].map(
+    (match) => match[1],
+  ),
+];
 const routedToFx = catalogued.filter(
   ({ path }) => runtimeForPath(path) === "fx",
 );
@@ -64,10 +73,10 @@ const routedToBanking = catalogued.filter(
 
 for (const prefix of FX_NODE_PATH_PREFIXES) {
   assert.ok(
-    cataloguedPaths.some(
+    publishedFxPaths.some(
       (path) => path === prefix || path.startsWith(`${prefix}/`),
     ),
-    `Public FX prefix ${prefix} has no catalogue operation`,
+    `Public FX prefix ${prefix} is not in the catalogue or the FX OpenAPI contract`,
   );
 }
 

@@ -9,6 +9,10 @@
  */
 
 const IDENTIFIER = /^[a-z][a-z0-9_-]{0,63}$/;
+// Released banking migrations already use stable kebab-case names while package
+// migrations may use snake_case. Both forms are immutable once applied, so the
+// runner accepts the shared lowercase identifier alphabet rather than forcing a
+// rename that would invalidate existing migration history.
 const MIGRATION_NAME = /^[a-z][a-z0-9_-]{0,95}$/;
 
 function assertComponent(component) {
@@ -33,7 +37,7 @@ function normalizeMigrations(migrations) {
     }
     if (typeof migration.name !== "string" || !MIGRATION_NAME.test(migration.name)) {
       throw new TypeError(
-        `migration ${migration.version} needs a stable lowercase name; use letters, digits, _ or -`,
+        `migration ${migration.version} needs a stable lowercase name using letters, digits, _ or -`,
       );
     }
     if (typeof migration.up !== "function") {
@@ -86,6 +90,18 @@ export function migrate(database, component, migrations) {
     throw new Error(
       `${component} schema is version ${latestApplied}, but this binary only knows version ${latestDeclared}`,
     );
+  }
+
+  // A migration table with holes is corruption, not an invitation to run older
+  // schema transforms underneath newer ones. Fail before touching domain data.
+  for (let index = 0; index < applied.length; index += 1) {
+    const expectedVersion = index + 1;
+    const actualVersion = Number(applied[index].version);
+    if (actualVersion !== expectedVersion) {
+      throw new Error(
+        `${component} migration history is not contiguous; expected applied version ${expectedVersion}, found ${actualVersion}`,
+      );
+    }
   }
 
   for (const row of applied) {

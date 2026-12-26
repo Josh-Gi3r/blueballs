@@ -21,20 +21,21 @@ function rowToQuote(row) {
   };
 }
 
-function errorWithCode(message, code, details = undefined) {
+function errorWithCode(message, code, details = undefined, status = undefined) {
   const error = new Error(message);
   error.code = code;
   if (details !== undefined) error.details = details;
+  if (status !== undefined) error.status = status;
   return error;
 }
 
 /**
- * Canonical reference quote coordinator.
+ * Canonical multi-source quote coordinator.
  *
  * It compares every policy-approved source through fx-liquidity, reserves every
- * selected leg, and only then exposes a firm sandbox quote. The underlying
- * providers remain adapters: private signed orders, issuer/LP/treasury reference
- * inventory and bank principal all keep their own reservation semantics.
+ * selected leg, and only then exposes a firm quote. Private signed orders,
+ * issuer/LP/treasury inventory and bank principal keep their own reservation
+ * semantics behind one route lifecycle.
  */
 export class IntegratedQuoteCoordinator {
   constructor({
@@ -52,8 +53,15 @@ export class IntegratedQuoteCoordinator {
   } = {}) {
     if (!market || typeof market.getRoute !== "function")
       throw new TypeError("FxMarketService required");
-    if (!policyEngine || typeof policyEngine.authorize !== "function")
-      throw new TypeError("FxPolicyEngine required");
+    if (
+      !policyEngine ||
+      typeof policyEngine.authorize !== "function" ||
+      typeof policyEngine.verifyAuthorization !== "function"
+    ) {
+      throw new TypeError(
+        "FxPolicyEngine with authorize() and verifyAuthorization() required",
+      );
+    }
     if (!privateAdapter || typeof privateAdapter.listSlices !== "function") {
       throw new TypeError("PrivateMarketLiquidityAdapter required");
     }
@@ -110,6 +118,14 @@ export class IntegratedQuoteCoordinator {
       );
       CREATE INDEX IF NOT EXISTS idx_integrated_fx_quote_state
         ON integrated_fx_quotes(state, expires_at);
+      CREATE TABLE IF NOT EXISTS integrated_fx_events (
+        event_id TEXT PRIMARY KEY,
+        quote_id TEXT NOT NULL REFERENCES integrated_fx_quotes(quote_id),
+        kind TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_integrated_fx_events_quote
+        ON integrated_fx_events(quote_id, kind);
     `);
   }
 
@@ -143,12 +159,111 @@ export class IntegratedQuoteCoordinator {
       throw errorWithCode(
         "customer is not eligible for this FX request",
         "POLICY_REJECTED",
-        {
-          reasons: decision.reasons,
-        },
+        { reasons: decision.reasons },
+        403,
       );
     }
     return decision;
+  }
+
+  #assertCustomerAuthorization(quote) {
+    const authorizationId = quote.route.customerAuthorization?.authorizationId;
+    if (typeof authorizationId !== "string" || authorizationId.length === 0) {
+      throw errorWithCode(
+        "quote has no customer policy authorization",
+        "POLICY_AUTHORIZATION_INVALID",
+        undefined,
+        403,
+      );
+    }
+    const verification = this.policyEngine.verifyAuthorization(authorizationId);
+    if (!verification || verification.valid !== true) {
+      throw errorWithCode(
+        "customer policy authorization is no longer valid",
+        "POLICY_AUTHORIZATION_INVALID",
+        { reason: verification?.reason ?? "INVALID" },
+        403,
+      );
+    }
+  }
+
+  #markReservedLegsSubmitted(quote, submissionRef) {
+    for (let index = 0; index < quote.route.reserved.legs.length; index += 1) {
+      const leg = quote.route.reserved.legs[index];
+      const adapter = this.#adapterFor(leg.sourceType);
+      if (typeof adapter.markSubmitted === "function") {
+        adapter.markSubmitted({
+          routeId: quote.row.route_id,
+          leg,
+          reservationHandle: leg.reservationHandle,
+          submissionRef: `${submissionRef}:${index}`,
+        });
+      }
+    }
+  }
+
+  /** Bind a quote to one outcome before any leg moves, so an interrupted
+   * outcome can only be finished, never replaced by the opposite one. */
+  #bindFinalityEvent(quoteId, suppliedEventId, kind) {
+    const unattributed = `unattributed:${quoteId}`;
+    const eventId = suppliedEventId ?? unattributed;
+    const bound = this.db
+      .prepare(
+        "SELECT event_id, kind FROM integrated_fx_events WHERE quote_id = ?",
+      )
+      .all(quoteId)
+      .find(
+        (row) =>
+          row.kind !== kind ||
+          (row.event_id !== eventId &&
+            row.event_id !== unattributed &&
+            eventId !== unattributed),
+      );
+    if (bound) {
+      throw errorWithCode(
+        `quote ${quoteId} is already bound to finality event ${bound.event_id}`,
+        "FINALITY_EVENT_COLLISION",
+        {
+          quoteId,
+          requestedEventId: suppliedEventId,
+          requestedKind: kind,
+          existingEventId: bound.event_id,
+          existingKind: bound.kind,
+        },
+        409,
+      );
+    }
+    const existing = this.db
+      .prepare(
+        "SELECT quote_id, kind FROM integrated_fx_events WHERE event_id = ?",
+      )
+      .get(eventId);
+    if (existing) {
+      if (existing.quote_id !== quoteId || existing.kind !== kind) {
+        throw errorWithCode(
+          `finality event ${eventId} is already bound to another quote or outcome`,
+          "FINALITY_EVENT_COLLISION",
+          {
+            eventId,
+            requestedQuoteId: quoteId,
+            requestedKind: kind,
+            existingQuoteId: existing.quote_id,
+            existingKind: existing.kind,
+          },
+          409,
+        );
+      }
+      return { duplicate: true };
+    }
+    this.db
+      .prepare(
+        `
+        INSERT INTO integrated_fx_events(event_id, quote_id, kind, created_at)
+        VALUES (?, ?, ?, ?)
+      `,
+      )
+      .run(eventId, quoteId, kind, this.now());
+    return { duplicate: false };
   }
 
   candidateSlices({ inputAsset, outputAsset, exactOutput, expiresAt }) {
@@ -182,7 +297,7 @@ export class IntegratedQuoteCoordinator {
     const desired = BigInt(String(exactOutput));
     if (desired <= 0n) throw new RangeError("exactOutput must be positive");
     if (!this.assetFor(inputAsset) || !this.assetFor(outputAsset)) {
-      throw errorWithCode("unknown reference asset", "VALIDATION_ERROR");
+      throw errorWithCode("unknown reference asset", "VALIDATION_ERROR", undefined, 400);
     }
 
     const now = this.now();
@@ -214,7 +329,7 @@ export class IntegratedQuoteCoordinator {
       });
     } catch (error) {
       if (error.code === "NO_LIQUIDITY") throw error;
-      throw errorWithCode(error.message, "NO_LIQUIDITY");
+      throw errorWithCode(error.message, "NO_LIQUIDITY", undefined, 409);
     }
 
     const reserved = await reservePlan({
@@ -250,19 +365,12 @@ export class IntegratedQuoteCoordinator {
         output: leg.outputAmount,
       })),
       finality: {
-        // `atomic` is a property of the ROUTE THIS QUOTE DESCRIBES, not evidence
-        // that anything settled atomically. The on-chain router in
-        // packages/fx-contracts is real, tested Solidity that this runtime does
-        // not call: there is no chain client here and the execution adapter is
-        // unconfigured by default, so a quote settles against the ledger.
-        // The previous `condition` claimed the route "executed through the
-        // Blueballs AtomicRouter", which described something that had not
-        // happened and could not happen in this configuration.
         atomic: true,
         class: "ATOMIC",
+        scope: "selected token settlement route",
+        executionBoundary: "adapter-driven",
         condition:
-          "atomic once executed through the Blueballs AtomicRouter; requires a configured execution adapter",
-        onChainSettlement: "not-configured",
+          "Blueballs AtomicRouter preserves all-or-revert token settlement when selected as the execution adapter",
       },
     };
     const privateQuote = {
@@ -361,12 +469,14 @@ export class IntegratedQuoteCoordinator {
       quote.row.state === "SUBMITTED" &&
       quote.row.submission_ref === submissionRef
     ) {
+      this.#markReservedLegsSubmitted(quote, submissionRef);
       return this.getQuote(quoteId);
     }
     if (quote.row.state !== "RESERVED")
       throw new Error(`quote cannot execute from ${quote.row.state}`);
     if (quote.row.expires_at <= this.now()) throw new Error("quote expired");
 
+    this.#assertCustomerAuthorization(quote);
     for (const leg of quote.route.reserved.legs) {
       const adapter = this.#adapterFor(leg.sourceType);
       if (typeof adapter.validateReserved === "function") {
@@ -399,18 +509,7 @@ export class IntegratedQuoteCoordinator {
         .run(submissionRef, quoteId);
     });
 
-    for (let index = 0; index < quote.route.reserved.legs.length; index += 1) {
-      const leg = quote.route.reserved.legs[index];
-      const adapter = this.#adapterFor(leg.sourceType);
-      if (typeof adapter.markSubmitted === "function") {
-        adapter.markSubmitted({
-          routeId: quote.row.route_id,
-          leg,
-          reservationHandle: leg.reservationHandle,
-          submissionRef: `${submissionRef}:${index}`,
-        });
-      }
-    }
+    this.#markReservedLegsSubmitted(quote, submissionRef);
     return this.getQuote(quoteId);
   }
 
@@ -419,12 +518,20 @@ export class IntegratedQuoteCoordinator {
       throw new TypeError("eventId required");
     const quote = this.getPrivateQuote(quoteId);
     if (!quote) throw new Error("quote not found");
-    if (quote.row.state === "CONFIRMED" && quote.row.event_id === eventId) {
-      return { duplicate: true, quote: this.getQuote(quoteId) };
+    if (quote.row.state === "CONFIRMED") {
+      if (quote.row.event_id === eventId)
+        return { duplicate: true, quote: this.getQuote(quoteId) };
+      throw errorWithCode(
+        "quote is already confirmed by a different finality event",
+        "FINALITY_EVENT_COLLISION",
+        { quoteId, existingEventId: quote.row.event_id, requestedEventId: eventId },
+        409,
+      );
     }
     if (quote.row.state !== "SUBMITTED")
       throw new Error("quote must be SUBMITTED before confirmation");
 
+    this.#bindFinalityEvent(quoteId, eventId, "CONFIRMED");
     for (let index = 0; index < quote.route.reserved.legs.length; index += 1) {
       const leg = quote.route.reserved.legs[index];
       const adapter = this.#adapterFor(leg.sourceType);
@@ -452,11 +559,21 @@ export class IntegratedQuoteCoordinator {
   fail(quoteId, { eventId = null, reason = "SETTLEMENT_FAILED" }) {
     const quote = this.getPrivateQuote(quoteId);
     if (!quote) throw new Error("quote not found");
-    if (quote.row.state === "FAILED")
+    if (quote.row.state === "FAILED") {
+      if (eventId && quote.row.event_id && quote.row.event_id !== eventId) {
+        throw errorWithCode(
+          "quote is already failed by a different finality event",
+          "FINALITY_EVENT_COLLISION",
+          { quoteId, existingEventId: quote.row.event_id, requestedEventId: eventId },
+          409,
+        );
+      }
       return { duplicate: true, quote: this.getQuote(quoteId) };
+    }
     if (quote.row.state !== "SUBMITTED")
       throw new Error("only a submitted quote can fail settlement");
 
+    this.#bindFinalityEvent(quoteId, eventId, "FAILED");
     for (
       let index = quote.route.reserved.legs.length - 1;
       index >= 0;

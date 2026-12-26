@@ -185,6 +185,22 @@ function unwrap(value) {
     : value;
 }
 
+/** Give a record its own copy of anything it borrowed from another record.
+ * Without this, two records share one object: a change to one alters the other,
+ * and the pre-change snapshot cannot be taken. */
+function detached(value) {
+  const raw = unwrap(value);
+  if (raw === null || typeof raw !== "object" || raw instanceof Date) return raw;
+  for (const key of Object.keys(raw)) {
+    const nested = raw[key];
+    if (nested === null || typeof nested !== "object") continue;
+    const own = unwrap(nested);
+    if (own !== nested) raw[key] = structuredClone(detached(own));
+    else detached(nested);
+  }
+  return raw;
+}
+
 function snapshotOnce(store, map, id, root = MISSING) {
   let rows = store.snapshots.get(map);
   if (!rows) {
@@ -209,7 +225,7 @@ function track(value, map, id, root) {
     set(target, prop, next, receiver) {
       const store = requestScope.getStore();
       if (store) snapshotOnce(store, map, id, root);
-      const ok = Reflect.set(target, prop, unwrap(next), receiver);
+      const ok = Reflect.set(target, prop, detached(next), receiver);
       if (!store) map._persist(id);
       return ok;
     },
@@ -361,7 +377,7 @@ class PersistentMap {
     return this._cache.has(id);
   }
   set(id, value) {
-    const row = unwrap(value);
+    const row = detached(value);
     const store = requestScope.getStore();
     if (store) {
       snapshotOnce(

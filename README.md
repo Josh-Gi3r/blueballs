@@ -94,7 +94,7 @@ It can combine:
 
 Liquidity becomes eligible **after policy**. Routes compete on exact economics. A quote becomes firm **after capacity is reserved**. Submission, provider acceptance and settlement finality stay distinct until evidence closes the trade.
 
-Production deployments plug in their own market, liquidity, banking and execution relationships through the FX runtime adapter while Blueballs retains the canonical policy, routing and lifecycle contract.
+Production deployments plug in their own market, liquidity, banking and execution relationships through the adapter-driven production FX runtime while Blueballs retains the canonical policy, routing and lifecycle contract.
 
 ```bash
 FX_NODE_MODE=production \

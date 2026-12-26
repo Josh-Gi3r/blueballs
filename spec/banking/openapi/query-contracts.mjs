@@ -111,33 +111,6 @@ const CUSTOM = Object.freeze({
       }),
     ),
   },
-  getFxRfq: {
-    limit: parameter(
-      integer("Maximum number of rows", {
-        minimum: 1,
-        maximum: 100,
-        default: 25,
-      }),
-    ),
-  },
-  getFxIntents: {
-    limit: parameter(
-      integer("Maximum number of rows", {
-        minimum: 1,
-        maximum: 100,
-        default: 25,
-      }),
-    ),
-  },
-  getFxFills: {
-    limit: parameter(
-      integer("Maximum number of rows", {
-        minimum: 1,
-        maximum: 100,
-        default: 25,
-      }),
-    ),
-  },
   getFxLpEarnings: {
     limit: parameter(
       integer("Maximum number of rows", {

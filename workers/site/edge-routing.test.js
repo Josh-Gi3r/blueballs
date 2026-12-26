@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { OPENAPI_YAML as FX_OPENAPI_YAML } from "../../apps/fx-node/src/openapi.generated.js";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { FAMILIES } from "../../src/endpoints.ts";
@@ -47,14 +48,19 @@ test("the production Site Worker consumes the shared ownership contract directly
   assert.doesNotMatch(edgeSource, /FX_NODE_PATHS|FX_PATHS|fxPaths/);
 });
 
-test("every public FX edge prefix is represented by the public catalogue", () => {
-  const concrete = FAMILIES.flatMap((family) => family.endpoints).map((endpoint) =>
-    concretePath(endpoint.path),
-  );
+test("every public FX edge prefix is published in a public contract", () => {
+  const concrete = [
+    ...FAMILIES.flatMap((family) => family.endpoints).map((endpoint) =>
+      concretePath(endpoint.path),
+    ),
+    ...[...FX_OPENAPI_YAML.matchAll(/^ {2}(\/v2\/fx\/[^:\s]+):/gm)].map(
+      (match) => match[1],
+    ),
+  ];
   for (const prefix of FX_NODE_PATH_PREFIXES) {
     assert.ok(
       concrete.some((path) => path === prefix || path.startsWith(`${prefix}/`)),
-      `${prefix} is publicly owned by FX but has no public catalogue operation`,
+      `${prefix} is publicly owned by FX but has no published operation`,
     );
   }
 });

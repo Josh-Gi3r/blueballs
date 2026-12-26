@@ -193,7 +193,9 @@ function persistedKeyById(id, tenantId) {
   );
 }
 
-function assertRuntimeMode(method, pattern, body) {
+/** Also called before authentication, so production never reveals more than
+ * "disabled" about a sandbox-only operation. */
+export function assertRuntimeMode(method, pattern, body) {
   if (BANK_API_MODE !== "production") return;
   if (isSandboxOnlyOperation(method, pattern)) {
     throw new ApiError(
