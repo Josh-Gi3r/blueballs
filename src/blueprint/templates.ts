@@ -8,6 +8,7 @@ export type BlueprintTemplate = {
   capabilities: string[];
   rails: string[];
   accent: string;
+  photo: string;
 };
 
 export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
@@ -30,6 +31,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["paynow", "wire"],
     accent: "#0868FF",
+    photo: "studio",
   },
   {
     id: "freelancer-uk",
@@ -50,6 +52,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["faster_payments", "sepa"],
     accent: "#6C4DFF",
+    photo: "workshop",
   },
   {
     id: "stablecoin-treasury",
@@ -69,6 +72,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["wire", "sepa"],
     accent: "#008E78",
+    photo: "tower",
   },
   {
     id: "sea-remittance",
@@ -88,6 +92,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["paynow", "wire"],
     accent: "#F05B3D",
+    photo: "ferry",
   },
   {
     id: "stablecoin-card",
@@ -107,6 +112,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["wire", "sepa"],
     accent: "#D84F9B",
+    photo: "cafe",
   },
   {
     id: "merchant-settlement",
@@ -127,6 +133,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["paynow", "wire"],
     accent: "#E39216",
+    photo: "market",
   },
   {
     id: "community-wallet",
@@ -145,6 +152,7 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["wire", "sepa_instant"],
     accent: "#30A15F",
+    photo: "farm",
   },
   {
     id: "institution-fx-desk",
@@ -164,5 +172,6 @@ export const BLUEPRINT_TEMPLATES: BlueprintTemplate[] = [
     ],
     rails: ["wire", "sepa"],
     accent: "#143A8B",
+    photo: "hall",
   },
 ];

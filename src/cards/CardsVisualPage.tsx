@@ -1,4 +1,4 @@
-import { useMemo, useState, type ChangeEvent } from "react";
+import { useMemo, useState, type ChangeEvent, type CSSProperties } from "react";
 import { CARD_PROGRAMS, type CardProgram, type CustodyModel } from "./data";
 import "./cards-visual-page.css";
 
@@ -551,7 +551,7 @@ function Drawer({
   );
 }
 
-export default function CardsVisualPage({ onNavigate: _onNavigate }: Props) {
+export default function CardsVisualPage({ onNavigate }: Props) {
   const [network, setNetwork] = useState<BuilderNetwork>("Visa"),
     [funding, setFunding] = useState<BuilderFunding>("USDC"),
     [custody, setCustody] = useState<BuilderCustody>("Self-custodial"),
@@ -809,6 +809,19 @@ export default function CardsVisualPage({ onNavigate: _onNavigate }: Props) {
               </div>
             </article>
           ))}
+          <button
+            className="cv-own"
+            style={
+              {
+                "--of4": 4 - (filtered.length % 4),
+                "--of3": 3 - (filtered.length % 3),
+              } as CSSProperties
+            }
+            onClick={() => onNavigate("/sandbox")}
+          >
+            <b>Your card goes here</b>
+            <span>Design it in the sandbox</span>
+          </button>
         </div>
       </section>
       <section className="cv-patterns" id="card-patterns">

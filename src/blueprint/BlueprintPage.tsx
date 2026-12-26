@@ -73,21 +73,7 @@ export default function BlueprintPage({ onNavigate }: BlueprintPageProps) {
 
   if (!blueprint) {
     return (
-      <main className="shared-blueprint-page">
-        <section className="shared-blueprint-invalid shared-blueprint-library-hero">
-          <span>SHAREABLE PRODUCT ARCHITECTURE</span>
-          <h1>Start from a product. Fork the architecture.</h1>
-          <p>
-            Blueballs Blueprints capture the public-safe structure of a
-            financial product: markets, currencies, capabilities and rails.
-            Inspect an example, see matching infrastructure, generate an
-            implementation brief, then fork the architecture into your own
-            Builder workspace.
-          </p>
-          <button type="button" onClick={() => onNavigate("/sandbox")}>
-            Build a Blueprint →
-          </button>
-        </section>
+      <main>
         <BlueprintLibrary onNavigate={onNavigate} />
       </main>
     );

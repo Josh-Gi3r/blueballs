@@ -115,42 +115,6 @@ export default function Journey() {
         {JOURNEYS.find((j) => j.id === journey)?.blurb}
       </div>
 
-      <div
-        style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}
-      >
-        {screens.map((s, i) => {
-          const on = i === step;
-          return (
-            <button
-              key={s.meta.id}
-              onClick={() => setStep(i)}
-              style={{
-                cursor: "pointer",
-                fontSize: 12,
-                fontWeight: 500,
-                padding: "6px 11px",
-                borderRadius: 8,
-                border: `1px solid ${on ? "#07144F" : "#E7EAF0"}`,
-                background: on ? "#07144F" : "#F7F8FB",
-                color: on ? "#FFFFFF" : "#5B6376",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: MONO,
-                  fontSize: 10,
-                  opacity: 0.7,
-                  marginRight: 6,
-                }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {s.meta.title}
-            </button>
-          );
-        })}
-      </div>
-
       {meta && Body && (
         <div
           data-col
@@ -311,8 +275,8 @@ export default function Journey() {
                 borderRadius: 14,
                 padding: "20px 22px",
                 fontFamily: MONO,
-                fontSize: 12.5,
-                lineHeight: 1.85,
+                fontSize: 14.5,
+                lineHeight: 1.7,
                 whiteSpace: "pre-wrap",
                 overflowX: "auto",
                 maxHeight: 420,
@@ -320,6 +284,38 @@ export default function Journey() {
             >
               {meta.code}
             </div>
+
+            <ol
+              style={{ listStyle: "none", margin: 0, padding: 0 }}
+              aria-label="Steps"
+            >
+              {screens.map((s, i) => (
+                <li key={s.meta.id}>
+                  <button
+                    onClick={() => setStep(i)}
+                    aria-current={i === step ? "step" : undefined}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "28px 1fr",
+                      gap: 10,
+                      width: "100%",
+                      padding: "13px 14px",
+                      border: 0,
+                      borderTop: "1px solid #DDE2EC",
+                      background: i === step ? "#EAF1FF" : "transparent",
+                      color: "#07144F",
+                      cursor: "pointer",
+                      fontSize: 16,
+                      fontWeight: i === step ? 600 : 400,
+                      textAlign: "left",
+                    }}
+                  >
+                    <span style={{ color: "#0647E8" }}>{i + 1}</span>
+                    {s.meta.title}
+                  </button>
+                </li>
+              ))}
+            </ol>
 
             <div style={{ display: "flex", gap: 8 }}>
               <button

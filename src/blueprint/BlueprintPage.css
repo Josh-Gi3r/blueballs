@@ -13,7 +13,6 @@
 .shared-blueprint-header,
 .shared-blueprint-hero,
 .shared-blueprint-architecture,
-.shared-blueprint-invalid,
 .shared-blueprint-privacy {
   width: min(1200px, 100%);
   margin: 0 auto;
@@ -39,7 +38,6 @@
 .shared-blueprint-header span,
 .shared-blueprint-hero > div > span,
 .shared-blueprint-architecture article > span,
-.shared-blueprint-invalid > span,
 .shared-blueprint-privacy span {
   color: #727b90;
   font:
@@ -115,8 +113,7 @@
   margin: 0;
 }
 
-.shared-blueprint-hero > button,
-.shared-blueprint-invalid > button {
+.shared-blueprint-hero > button {
   min-width: 230px;
   border: 1px solid #fff;
   border-radius: 12px;
@@ -213,44 +210,6 @@
   line-height: 1.65;
 }
 
-.shared-blueprint-invalid {
-  min-height: 65vh;
-  border: 1px solid #d7dbe4;
-  border-radius: 18px;
-  background: #fff;
-  padding: clamp(30px, 6vw, 70px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.shared-blueprint-library-hero {
-  min-height: 46vh;
-}
-
-.shared-blueprint-invalid h1 {
-  font-size: clamp(38px, 6vw, 70px);
-  letter-spacing: -0.05em;
-  line-height: 1;
-  margin: 14px 0;
-  max-width: 13ch;
-}
-
-.shared-blueprint-invalid p {
-  max-width: 60ch;
-  color: #60687a;
-  line-height: 1.6;
-  margin-bottom: 22px;
-}
-
-.shared-blueprint-invalid > button {
-  min-width: auto;
-  background: #07144f;
-  color: #fff;
-  border-color: #07144f;
-}
-
 @media (max-width: 760px) {
   .shared-blueprint-header {
     align-items: flex-start;
@@ -280,9 +239,5 @@
 
   .shared-blueprint-privacy {
     grid-template-columns: 1fr;
-  }
-
-  .shared-blueprint-library-hero {
-    min-height: auto;
   }
 }

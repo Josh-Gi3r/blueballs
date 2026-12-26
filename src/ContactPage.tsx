@@ -133,7 +133,8 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
         <main style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <section
             style={{
-              background: "#07144F",
+              background:
+                "linear-gradient(90deg, rgba(7,20,79,.92) 340px, rgba(7,20,79,.1) 1050px), url(/next/hall.webp) 60% 45% / cover #07144F",
               color: "#fff",
               borderRadius: 22,
               padding: "clamp(34px, 6vw, 76px)",
@@ -165,7 +166,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
             </h1>
             <p
               style={{
-                maxWidth: "64ch",
+                maxWidth: "46ch",
                 margin: "26px 0 0",
                 fontSize: "clamp(17px, 2vw, 21px)",
                 lineHeight: 1.6,
