@@ -868,6 +868,9 @@
   }
 }
 @media (max-width: 650px) {
+  .sb-header-actions {
+    margin-left: auto;
+  }
   .sb-header {
     height: 62px;
     padding: 0 14px;

@@ -74,7 +74,11 @@ test("legacy full headers are removed from layout under the canonical frame", ()
 
 test("desktop nav never wraps and mobile takeover happens at a deliberate breakpoint", () => {
   assert.match(css, /\.bb-canonical-nav \{[\s\S]*white-space: nowrap;/);
-  assert.match(css, /@media \(max-width: 1280px\)/);
+  assert.match(
+    css,
+    /@media \(max-width: 1280px\) \{\s*\.bb-canonical-header \{\s*flex-wrap: wrap;/,
+    "the open menu must drop below the logo, not run off the screen",
+  );
   assert.match(
     css,
     /\.bb-canonical-nav,[\s\S]*\.bb-canonical-cta \{[\s\S]*display: none;/,

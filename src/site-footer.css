@@ -24,7 +24,9 @@
   display: grid;
   align-content: start;
 }
-.bb-foot h2 {
+.bb-foot .bb-foot-in h2 {
+  letter-spacing: 0;
+  line-height: 1.5;
   margin: 0 0 6px;
   color: #c5cad7;
   font-size: 15px;
