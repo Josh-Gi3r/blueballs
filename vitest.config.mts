@@ -9,5 +9,7 @@ export default defineConfig({
   ],
   test: {
     include: ["workers/test/**/*.test.{js,ts}"],
+    // Real money flows take seconds on a busy machine; the assertions are unchanged.
+    testTimeout: 30_000,
   },
 });

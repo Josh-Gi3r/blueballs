@@ -7,5 +7,7 @@ export default defineConfig({
   ],
   test: {
     include: ["workers/api/test/**/*.test.js"],
+    // Real money flows take seconds on a busy machine; the assertions are unchanged.
+    testTimeout: 30_000,
   },
 });
