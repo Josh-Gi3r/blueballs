@@ -745,6 +745,7 @@ export function guideDocument(pathname) {
   if (!guide && pathname !== "/guides") return null;
   const page = guide ?? INDEX;
   const url = SITE + pathname;
+  const image = `${SITE}/social/${guide?.slug === "fx-netting" ? "netting" : "home"}.png`;
   const publisher = { "@type": "Organization", name: "Blueballs", url: SITE };
   const data = guide
     ? [
@@ -755,7 +756,7 @@ export function guideDocument(pathname) {
           abstract: guide.answer,
           dateModified: guide.updated,
           mainEntityOfPage: url,
-          image: `${SITE}/social/home.png`,
+          image,
           author: publisher,
           publisher,
         },
@@ -794,5 +795,5 @@ export function guideDocument(pathname) {
     : `${hero("farm", INDEX.title, esc(INDEX.description))}<ul class="index">${GUIDES.map((item) => `<li><a href="/guides/${item.slug}"><img src="/next/${item.photo}.webp" alt="" loading="lazy"><span><b>${esc(item.title)}</b>${esc(item.description)}</span></a></li>`).join("")}</ul>`;
   const title = esc(`${page.title} — Blueballs`);
   const description = esc(page.description);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="${guide ? "article" : "website"}"><meta property="og:site_name" content="Blueballs"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/social/home.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/blueballs-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&amp;family=IBM+Plex+Mono&amp;display=swap"><style>${STYLE}</style><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replaceAll("<", "\\u003c")}</script></head><body>${HEADER}<main>${body}</main>${FOOT}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta property="og:type" content="${guide ? "article" : "website"}"><meta property="og:site_name" content="Blueballs"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/blueballs-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&amp;family=IBM+Plex+Mono&amp;display=swap"><style>${STYLE}</style><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replaceAll("<", "\\u003c")}</script></head><body>${HEADER}<main>${body}</main>${FOOT}</body></html>`;
 }

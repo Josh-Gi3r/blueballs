@@ -1,5 +1,6 @@
 import homeCard from "./social-assets/home.js";
 import fxCard from "./social-assets/fx.js";
+import nettingCard from "./social-assets/netting.js";
 import cardsCard from "./social-assets/cards.js";
 import providersCard from "./social-assets/providers.js";
 import blueprintsCard from "./social-assets/blueprints.js";
@@ -13,7 +14,7 @@ export const SOCIAL_CARD_PATHS = Object.freeze({
   "/home": "/social/home.png",
   "/products": "/social/home.png",
   "/fx": "/social/fx.png",
-  "/fx/check": "/social/fx.png",
+  "/fx/check": "/social/netting.png",
   "/cards": "/social/cards.png",
   "/ecosystem": "/social/providers.png",
   "/blueprint": "/social/blueprints.png",
@@ -26,6 +27,7 @@ export const SOCIAL_CARD_PATHS = Object.freeze({
 const SOCIAL_CARD_ASSETS = Object.freeze({
   "/social/home.png": homeCard,
   "/social/fx.png": fxCard,
+  "/social/netting.png": nettingCard,
   "/social/cards.png": cardsCard,
   "/social/providers.png": providersCard,
   "/social/blueprints.png": blueprintsCard,

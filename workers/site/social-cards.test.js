@@ -13,7 +13,7 @@ const EXPECTED = {
   "/home": "/social/home.png",
   "/products": "/social/home.png",
   "/fx": "/social/fx.png",
-  "/fx/check": "/social/fx.png",
+  "/fx/check": "/social/netting.png",
   "/cards": "/social/cards.png",
   "/ecosystem": "/social/providers.png",
   "/blueprint": "/social/blueprints.png",
@@ -52,7 +52,7 @@ function pngDimensions(buffer) {
 
 test("every public product route has the intended social card", () => {
   assert.deepEqual(SOCIAL_CARD_PATHS, EXPECTED);
-  assert.equal(new Set(Object.values(SOCIAL_CARD_PATHS)).size, 7);
+  assert.equal(new Set(Object.values(SOCIAL_CARD_PATHS)).size, 8);
   for (const [route, path] of Object.entries(EXPECTED)) {
     assert.equal(socialImageForPath(route), `https://blueballs.tech${path}`);
   }
@@ -62,10 +62,10 @@ test("every public product route has the intended social card", () => {
   );
 });
 
-test("all seven social card endpoints return immutable 1200x630 PNGs", async () => {
+test("all eight social card endpoints return immutable 1200x630 PNGs", async () => {
   const paths = socialCardAssetPaths();
-  assert.equal(paths.length, 7);
-  assert.equal(new Set(paths).size, 7);
+  assert.equal(paths.length, 8);
+  assert.equal(new Set(paths).size, 8);
 
   for (const path of paths) {
     const response = socialCardResponse(path);
