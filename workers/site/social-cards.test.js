@@ -18,6 +18,7 @@ const EXPECTED = {
   "/ecosystem": "/social/providers.png",
   "/blueprint": "/social/blueprints.png",
   "/proof": "/social/proof.png",
+  "/partners": "/social/home.png",
   "/sandbox": "/social/sandbox.png",
   "/developers": "/social/home.png",
   "/contact": "/social/home.png",

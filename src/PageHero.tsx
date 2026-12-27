@@ -72,6 +72,12 @@ export const HEROES: Record<string, Hero> = {
       ["Read the source", "https://github.com/Josh-Gi3r/blueballs"],
     ],
   },
+  "/partners": {
+    photo: "studio",
+    title: "Partners and friends.",
+    lead: "Neobanks, cards and stablecoin apps from around the world. Find one that works where you live.",
+    actions: [["Meet them", "#wall"]],
+  },
   "/contact": {
     photo: "hall",
     title: "Take Blueballs from open source to your market.",

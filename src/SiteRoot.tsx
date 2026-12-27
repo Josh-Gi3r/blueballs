@@ -10,6 +10,7 @@ import { usePath } from "./router";
 import SandboxPage from "./sandbox/SandboxPage";
 import FxCheckPage from "./fx-check/FxCheckPage";
 import PageHero from "./PageHero";
+import PartnersPage from "./partners/PartnersPage";
 
 const CityLanding = lazy(() => import("./city/CityLanding"));
 const NextHome = lazy(() => import("./next/NextHome"));
@@ -252,6 +253,8 @@ function Page() {
   if (path === "/blueprint") return <BlueprintPage onNavigate={navigate} />;
   if (path === "/proof") return <ProofPage onNavigate={navigate} />;
   if (path === "/fx/check") return <FxCheckPage onNavigate={navigate} />;
+  if (path === "/partners" || path.startsWith("/partners/"))
+    return <PartnersPage path={path} onNavigate={navigate} />;
   if (path === "/sandbox") return <SandboxPage />;
   if (path === "/contact") return <ContactPage onNavigate={navigate} />;
   return <App />;

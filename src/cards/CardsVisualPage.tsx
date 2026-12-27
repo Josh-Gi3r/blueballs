@@ -1,6 +1,7 @@
 import { useMemo, useState, type ChangeEvent, type CSSProperties } from "react";
 import { CARD_PROGRAMS, type CardProgram, type CustodyModel } from "./data";
 import "./cards-visual-page.css";
+import { PartnerCards } from "../partners/PartnersPage";
 import ShowMore, { useBatch } from "../ShowMore";
 
 type Props = { onNavigate: (path: string) => void };
@@ -18,13 +19,7 @@ type BuilderCustody = "Self-custodial" | "Custodial" | "Hybrid";
 type BuilderModel =
   "Pre-funded" | "JIT spend" | "Collateralised" | "Earn until spend";
 type BuilderTone = "Blueballs navy" | "Midnight" | "Silver" | "Electric blue";
-type Brand = {
-  domain?: string;
-  name?: string;
-  bg: string;
-  fg: string;
-  accent: string;
-};
+type Brand = [name: string, background: string, ink: string, accent?: string];
 
 const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "all", label: "All current" },
@@ -39,181 +34,98 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
 ];
 
 const BRANDS: Record<string, Brand> = {
-  metamask: {
-    domain: "metamask.io",
-    name: "MetaMask",
-    bg: "linear-gradient(145deg,#121212,#2b2119)",
-    fg: "#fff",
-    accent: "#f6851b",
-  },
-  "gnosis-pay": {
-    domain: "gnosispay.com",
-    name: "Gnosis Pay",
-    bg: "linear-gradient(145deg,#0d463d,#13917f)",
-    fg: "#fff",
-    accent: "#9ce8d1",
-  },
-  kast: {
-    domain: "kast.xyz",
-    name: "KAST",
-    bg: "linear-gradient(145deg,#16102f,#492d87)",
-    fg: "#fff",
-    accent: "#c7b6ff",
-  },
-  etherfi: {
-    domain: "ether.fi",
-    name: "ether.fi",
-    bg: "linear-gradient(145deg,#130d28,#4a277d)",
-    fg: "#fff",
-    accent: "#a779ff",
-  },
-  plasma: {
-    domain: "plasma.org",
-    name: "Plasma",
-    bg: "linear-gradient(145deg,#080808,#242424)",
-    fg: "#fff",
-    accent: "#e5ff52",
-  },
-  avalanche: {
-    domain: "avax.network",
-    name: "Avalanche",
-    bg: "linear-gradient(145deg,#e84142,#ff696a)",
-    fg: "#fff",
-    accent: "#ffd1d1",
-  },
-  safepal: {
-    domain: "safepal.com",
-    name: "SafePal",
-    bg: "linear-gradient(145deg,#111317,#252a32)",
-    fg: "#fff",
-    accent: "#4aa7ff",
-  },
-  solflare: {
-    domain: "solflare.com",
-    name: "Solflare",
-    bg: "linear-gradient(145deg,#161922,#242938)",
-    fg: "#fff",
-    accent: "#ff9e32",
-  },
-  nexo: {
-    domain: "nexo.com",
-    name: "Nexo",
-    bg: "linear-gradient(145deg,#073fce,#0a68f0)",
-    fg: "#fff",
-    accent: "#8ed1ff",
-  },
-  redotpay: {
-    domain: "redotpay.com",
-    name: "RedotPay",
-    bg: "linear-gradient(145deg,#111,#292929)",
-    fg: "#fff",
-    accent: "#ff3b30",
-  },
-  minipay: {
-    domain: "minipay.to",
-    name: "MiniPay",
-    bg: "linear-gradient(145deg,#2346d8,#516cff)",
-    fg: "#fff",
-    accent: "#75efaa",
-  },
-  "crypto-com": {
-    domain: "crypto.com",
-    name: "Crypto.com",
-    bg: "linear-gradient(145deg,#061a38,#123a73)",
-    fg: "#fff",
-    accent: "#2d73ff",
-  },
-  okx: {
-    domain: "okx.com",
-    name: "OKX",
-    bg: "linear-gradient(145deg,#050505,#202020)",
-    fg: "#fff",
-    accent: "#fff",
-  },
-  bybit: {
-    domain: "bybit.com",
-    name: "Bybit",
-    bg: "linear-gradient(145deg,#161616,#2b2b2b)",
-    fg: "#fff",
-    accent: "#f7a600",
-  },
-  brighty: {
-    domain: "brighty.app",
-    name: "Brighty",
-    bg: "linear-gradient(145deg,#ff477e,#ff87ab)",
-    fg: "#fff",
-    accent: "#ffe0ea",
-  },
-  "bitget-wallet": {
-    domain: "web3.bitget.com",
-    name: "Bitget Wallet",
-    bg: "linear-gradient(145deg,#03aebe,#27d1df)",
-    fg: "#04282c",
-    accent: "#d7ffff",
-  },
-  "wirex-one": {
-    domain: "wirexapp.com",
-    name: "Wirex",
-    bg: "linear-gradient(145deg,#5c16e8,#9964ff)",
-    fg: "#fff",
-    accent: "#d8c5ff",
-  },
-  "ledger-cl": {
-    domain: "ledger.com",
-    name: "Ledger",
-    bg: "linear-gradient(145deg,#111,#2d2d2d)",
-    fg: "#fff",
-    accent: "#fff",
-  },
-  krak: {
-    domain: "kraken.com",
-    name: "Kraken",
-    bg: "linear-gradient(145deg,#4f2ad9,#7555ff)",
-    fg: "#fff",
-    accent: "#d7ccff",
-  },
-  "1inch": {
-    domain: "1inch.io",
-    name: "1inch",
-    bg: "linear-gradient(145deg,#081a35,#183a68)",
-    fg: "#fff",
-    accent: "#ff4055",
-  },
-  tria: {
-    domain: "tria.so",
-    name: "Tria",
-    bg: "linear-gradient(145deg,#121212,#242424)",
-    fg: "#fff",
-    accent: "#83ff70",
-  },
-  kolo: {
-    domain: "kolo.xyz",
-    name: "Kolo",
-    bg: "linear-gradient(145deg,#101010,#292929)",
-    fg: "#fff",
-    accent: "#ffb020",
-  },
-  avici: {
-    domain: "avici.money",
-    name: "Avici",
-    bg: "linear-gradient(145deg,#13254a,#245bc6)",
-    fg: "#fff",
-    accent: "#8db6ff",
-  },
-  exa: {
-    domain: "exa.finance",
-    name: "Exa",
-    bg: "linear-gradient(145deg,#16131c,#322645)",
-    fg: "#fff",
-    accent: "#e5bbff",
-  },
-  tuyo: {
-    domain: "tuyo.com",
-    name: "Tuyo",
-    bg: "linear-gradient(145deg,#0d2a26,#1e6258)",
-    fg: "#fff",
-    accent: "#85e0cc",
-  },
+  metamask: [
+    "MetaMask",
+    "linear-gradient(145deg,#17120e,#33241a)",
+    "#fff",
+    "#f6851b",
+  ],
+  "gnosis-pay": [
+    "Gnosis Pay",
+    "linear-gradient(145deg,#07052b,#1b1857)",
+    "#fff",
+    "#cdff70",
+  ],
+  kast: ["KAST", "linear-gradient(145deg,#0b0b0b,#2b2b2e)", "#fff"],
+  etherfi: [
+    "ether.fi",
+    "linear-gradient(145deg,#17161f,#3a3466)",
+    "#fff",
+    "#a99cff",
+  ],
+  plasma: ["Plasma", "linear-gradient(145deg,#1c1615,#3a302e)", "#fff"],
+  avalanche: ["Avalanche", "linear-gradient(145deg,#e84142,#c92c2e)", "#fff"],
+  safepal: ["SafePal", "linear-gradient(145deg,#4a21ef,#3414b8)", "#fff"],
+  solflare: ["Solflare", "linear-gradient(145deg,#ffef46,#ffe21a)", "#07144f"],
+  nexo: ["Nexo", "linear-gradient(145deg,#0a0c10,#252a33)", "#fff", "#e9dfce"],
+  redotpay: ["RedotPay", "linear-gradient(145deg,#e5173a,#b90e2b)", "#fff"],
+  minipay: ["MiniPay", "linear-gradient(145deg,#0b8f5b,#076a43)", "#fff"],
+  "crypto-com": [
+    "Crypto.com",
+    "linear-gradient(145deg,#03316c,#06204a)",
+    "#fff",
+  ],
+  okx: ["OKX", "linear-gradient(145deg,#0a0a0a,#2a2a2a)", "#fff"],
+  bybit: [
+    "Bybit",
+    "linear-gradient(145deg,#101014,#2b2b31)",
+    "#fff",
+    "#f7a600",
+  ],
+  brighty: ["Brighty", "linear-gradient(145deg,#0a0a0a,#26262a)", "#fff"],
+  "bitget-wallet": [
+    "Bitget Wallet",
+    "linear-gradient(145deg,#04202a,#0b3b49)",
+    "#fff",
+    "#1ee9f2",
+  ],
+  "wirex-one": ["Wirex", "linear-gradient(145deg,#f3a23c,#5a2a0b)", "#fff"],
+  "ledger-cl": ["Ledger", "linear-gradient(145deg,#111111,#333333)", "#fff"],
+  krak: ["Kraken", "linear-gradient(145deg,#7132f5,#5a1fd6)", "#fff"],
+  "1inch": ["1inch", "linear-gradient(145deg,#0b0b0b,#2a2a2e)", "#fff"],
+  tria: ["Tria", "linear-gradient(145deg,#0a0a0a,#262628)", "#fff"],
+  kolo: ["Kolo", "linear-gradient(145deg,#0b1f15,#14422b)", "#fff", "#2fe27a"],
+  avici: ["Avici", "linear-gradient(145deg,#ececec,#cfcfd2)", "#07144f"],
+  exa: ["Exa", "linear-gradient(145deg,#171a1a,#343a3a)", "#fff"],
+  tuyo: ["Tuyo", "linear-gradient(145deg,#00ff59,#00e04e)", "#07144f"],
+  karta: ["Karta", "linear-gradient(145deg,#c8ff00,#b0e200)", "#07144f"],
+  cypher: [
+    "Cypher",
+    "linear-gradient(145deg,#2a2118,#4a3a22)",
+    "#fff",
+    "#f7c64a",
+  ],
+  ready: ["Ready", "linear-gradient(145deg,#ffe9df,#ffd2bf)", "#07144f"],
+  bfinance: ["BFinance", "linear-gradient(145deg,#3a50ff,#2436cc)", "#fff"],
+  holyheld: ["Holyheld", "linear-gradient(145deg,#f4f4f6,#dcdce2)", "#07144f"],
+  solayer: [
+    "Solayer",
+    "linear-gradient(145deg,#0b4d40,#07362d)",
+    "#fff",
+    "#d3f2c8",
+  ],
+  "phantom-cash": [
+    "Phantom",
+    "linear-gradient(145deg,#ab9ff2,#9486ec)",
+    "#07144f",
+  ],
+  hyperbeat: ["Hyperbeat", "linear-gradient(145deg,#0a0a0a,#26262a)", "#fff"],
+  bleap: ["Bleap", "linear-gradient(145deg,#17181a,#34363b)", "#fff"],
+  coca: ["COCA", "linear-gradient(145deg,#0a1230,#1b2f8a)", "#fff"],
+  oobit: ["Oobit", "linear-gradient(145deg,#e00063,#b3004f)", "#fff"],
+  xapo: ["Xapo Bank", "linear-gradient(145deg,#b5471a,#8a3211)", "#fff"],
+  lemon: ["Lemon", "linear-gradient(145deg,#00d15a,#00b84f)", "#07144f"],
+  bingx: ["BingX", "linear-gradient(145deg,#0a3cff,#082cc0)", "#fff"],
+  "western-union": [
+    "Western Union",
+    "linear-gradient(145deg,#ffdd00,#f5cf00)",
+    "#07144f",
+  ],
+  "bitpay-legacy": [
+    "BitPay",
+    "linear-gradient(145deg,#0b1f66,#152f8f)",
+    "#fff",
+  ],
 };
 
 const TONES: Record<BuilderTone, string> = {
@@ -268,33 +180,26 @@ function matchesFilter(card: CardProgram, filter: Filter) {
     );
   return card.custody === filter && card.status !== "legacy";
 }
-function fallbackBrand(card: CardProgram): Brand {
-  const sets = [
-    ["#07144f", "#173ca2", "#76b7ff"],
-    ["#14261f", "#2e5c49", "#8ee4bb"],
-    ["#211336", "#5f32a0", "#d9bbff"],
-    ["#2a1b12", "#744c2d", "#f4c492"],
-    ["#151515", "#383838", "#d8d8d8"],
-    ["#102b45", "#2f6f9b", "#9ee0ff"],
-  ];
-  const i = [...card.id].reduce((n, c) => n + c.charCodeAt(0), 0) % sets.length;
-  const [a, b, accent] = sets[i];
-  return {
-    name: card.company,
-    bg: `linear-gradient(145deg,${a},${b})`,
-    fg: "#fff",
-    accent,
-  };
-}
-function brandFor(card: CardProgram) {
-  return BRANDS[card.id] ?? fallbackBrand(card);
+function brandFor(card: CardProgram): Brand {
+  return (
+    BRANDS[card.id] ?? [
+      card.company,
+      "linear-gradient(145deg,#07144f,#173ca2)",
+      "#fff",
+    ]
+  );
 }
 function BrandMark({ card }: { card: CardProgram }) {
-  const brand = brandFor(card);
   return (
     <span className="cv-brand-mark">
-      <i>{(brand.name ?? card.company).slice(0, 2).toUpperCase()}</i>
-      <b>{brand.name ?? card.company}</b>
+      <img
+        src={`/card-logos/${card.id}.webp`}
+        alt=""
+        width={96}
+        height={96}
+        loading="lazy"
+      />
+      <b>{brandFor(card)[0]}</b>
     </span>
   );
 }
@@ -327,11 +232,11 @@ function PaymentCard({
   card: CardProgram;
   compact?: boolean;
 }) {
-  const brand = brandFor(card);
+  const [, background, color, accent = color] = brandFor(card);
   return (
     <div
       className={`cv-payment-card ${compact ? "compact" : ""}`}
-      style={{ background: brand.bg, color: brand.fg }}
+      style={{ background, color }}
     >
       <div className="cv-card-glow" />
       <div className="cv-card-top">
@@ -347,7 +252,7 @@ function PaymentCard({
           <span>{card.physical ? "PHYSICAL" : "VIRTUAL"}</span>
           <b>{card.funding[0] || "CARD"}</b>
         </div>
-        <small style={{ color: brand.accent }}>{card.model}</small>
+        <small style={{ color: accent }}>{card.model}</small>
       </div>
     </div>
   );
@@ -750,7 +655,6 @@ export default function CardsVisualPage({ onNavigate }: Props) {
               </button>
               <div className="cv-tile-meta">
                 <div>
-                  <BrandMark card={card} />
                   <span>{card.name}</span>
                 </div>
                 <button
@@ -783,6 +687,7 @@ export default function CardsVisualPage({ onNavigate }: Props) {
         </div>
         <ShowMore left={batch.left} label="cards" onMore={batch.more} />
       </section>
+      <PartnerCards onNavigate={onNavigate} />
       <section className="cv-patterns" id="card-patterns">
         <div className="cv-section-head solo">
           <div>

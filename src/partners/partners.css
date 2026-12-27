@@ -1,0 +1,339 @@
+.pt-section,
+.pt-page {
+  width: min(1360px, 100% - 32px);
+  margin: 0 auto;
+  padding: 48px 0 72px;
+  color: #07144f;
+  font-family: Archivo, system-ui, sans-serif;
+}
+.pt-page {
+  padding-top: 100px;
+}
+.pt-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.pt-filter button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #cbd6f0;
+  border-radius: 99px;
+  background: #fff;
+  color: #07144f;
+  font:
+    600 15px Archivo,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.pt-filter [aria-pressed="true"] {
+  border-color: #07144f;
+  background: #07144f;
+  color: #fff;
+}
+.pt-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(150px, 15.5vw, 218px);
+  grid-auto-flow: dense;
+  gap: 10px;
+}
+.pt-tile,
+.pt-join {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--tile);
+  color: var(--ink);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s;
+}
+.pt-big {
+  grid-area: span 2 / span 2;
+}
+.pt-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -22px rgba(7, 20, 79, 0.6);
+}
+.pt-tile:active {
+  transform: scale(0.985);
+}
+.pt-logo {
+  display: block;
+  height: auto;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pt-tile .pt-logo {
+  translate: 0 -8px;
+}
+.pt-tile:hover .pt-logo {
+  transform: translateY(-6px);
+}
+.pt-cap {
+  position: absolute;
+  inset: auto 18px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.pt-cap b {
+  flex: none;
+  font-weight: 600;
+}
+.pt-cap i {
+  overflow: hidden;
+  font-style: normal;
+  font-weight: 500;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-big .pt-cap {
+  inset: auto 26px 22px;
+  font-size: 17px;
+}
+.pt-join {
+  grid-column: span var(--of4);
+  align-content: center;
+  gap: 4px;
+  background: #0738e8;
+  color: #fff;
+  text-align: center;
+}
+.pt-join b {
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.pt-join:hover {
+  background: #07144f;
+}
+.pt-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(66dvh, 600px);
+  padding: 90px 24px 110px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--tile);
+  color: var(--ink);
+}
+.pt-panel .pt-logo {
+  zoom: 1.05;
+  max-height: 260px;
+  object-fit: contain;
+}
+.pt-duo {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pt-panel p {
+  position: absolute;
+  inset: auto 30px 26px;
+  max-width: 24ch;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.pt-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: 56px 0;
+}
+.pt-about h1,
+.pt-more h2,
+.pt-cards h2 {
+  margin: 0 0 14px;
+  color: #07144f;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.pt-about p,
+.pt-cards > p {
+  max-width: 46ch;
+  margin: 0;
+  color: #4a5478;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.pt-about figure {
+  margin: 0;
+}
+.pt-about figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.pt-about figcaption {
+  margin-top: 10px;
+}
+.pt-about figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #0738e8;
+  font-weight: 600;
+}
+.pt-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.pt-go a,
+.pt-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 99px;
+  background: #07144f;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+.pt-go a + a {
+  background: #fff;
+  color: #07144f;
+}
+.pt-more h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.pt-all {
+  margin-top: 20px;
+}
+.pt-cards {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 28px;
+  background: #fff;
+}
+.pt-cards > div {
+  display: grid;
+  grid-auto-columns: minmax(270px, 24%);
+  grid-auto-flow: column;
+  gap: 16px;
+  margin: 20px calc(clamp(24px, 4vw, 44px) * -1) 0;
+  padding: 6px clamp(24px, 4vw, 44px) 30px;
+  overflow-x: auto;
+  scroll-padding: clamp(24px, 4vw, 44px);
+  scroll-snap-type: x proximity;
+}
+.pt-cards > div:has(> :nth-child(9)) {
+  grid-template-rows: repeat(2, auto);
+}
+.pt-card {
+  position: relative;
+  aspect-ratio: 1.586;
+  border-radius: 18px;
+  background: var(--tile);
+  box-shadow: 0 18px 34px -22px rgba(7, 20, 79, 0.7);
+  color: var(--ink);
+  scroll-snap-align: start;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pt-card:hover {
+  transform: translateY(-5px) rotate(-0.6deg);
+}
+.pt-card .pt-logo {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  max-height: 30%;
+  zoom: 0.72;
+  object-fit: contain;
+  object-position: left top;
+}
+.pt-card svg {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 38px;
+  fill: #e9c767;
+  stroke: #b48f32;
+}
+.pt-card path {
+  fill: none;
+}
+.pt-card .pt-cap {
+  inset: auto 20px 16px;
+}
+:is(
+  .pt-tile,
+  .pt-join,
+  .pt-card,
+  .pt-go a,
+  .pt-all,
+  .pt-filter button,
+  .pt-about figcaption a
+):focus-visible {
+  outline: 3px solid #0ba8ff;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .pt-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 42vw;
+    gap: 8px;
+  }
+  .pt-tile,
+  .pt-join {
+    border-radius: 14px;
+  }
+  .pt-big {
+    grid-area: span 1 / span 2;
+  }
+  .pt-join {
+    grid-column: span var(--of2);
+  }
+  .pt-cap,
+  .pt-big .pt-cap {
+    inset: auto 12px 11px;
+    font-size: 14px;
+  }
+  .pt-tile:not(.pt-big) .pt-cap i {
+    display: none;
+  }
+  .pt-page {
+    padding-top: 88px;
+  }
+  .pt-panel {
+    min-height: 440px;
+    border-radius: 20px;
+  }
+  .pt-panel .pt-logo {
+    zoom: 1.25;
+  }
+  .pt-about {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 0 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-tile,
+  .pt-card,
+  .pt-logo {
+    transition: none;
+  }
+}

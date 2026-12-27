@@ -217,22 +217,20 @@
   gap: 9px;
   min-width: 0;
 }
-.cv-brand-mark img,
-.cv-brand-mark > i {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  object-fit: contain;
-  background: #fff;
-  padding: 3px;
+.cv-brand-mark img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   flex: none;
 }
-.cv-brand-mark > i {
-  display: grid;
-  place-items: center;
-  font: 800 13px/1 var(--mono);
-  color: #07144f;
-  font-style: normal;
+.cv-payment-card .cv-brand-mark img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.cv-payment-card .cv-brand-mark b {
+  font-size: 17px;
+  letter-spacing: -0.02em;
 }
 .cv-brand-mark b {
   font-size: 14px;
@@ -506,14 +504,6 @@
   gap: 8px;
   min-width: 0;
 }
-.cv-tile-meta .cv-brand-mark b {
-  display: none;
-}
-.cv-tile-meta .cv-brand-mark img,
-.cv-tile-meta .cv-brand-mark > i {
-  width: 25px;
-  height: 25px;
-}
 .cv-tile-meta > div > span {
   font-size: 14px;
   font-weight: 700;
@@ -606,10 +596,9 @@
 .cv-pattern-brands .cv-brand-mark b {
   display: none;
 }
-.cv-pattern-brands .cv-brand-mark img,
-.cv-pattern-brands .cv-brand-mark > i {
-  width: 22px;
-  height: 22px;
+.cv-pattern-brands .cv-brand-mark img {
+  width: 34px;
+  height: 34px;
 }
 .cv-stack {
   display: grid;
@@ -793,12 +782,8 @@
   gap: 8px;
 }
 @media (max-width: 1380px) {
-  .cv-hero {
-    grid-template-columns: minmax(350px, 0.78fr) minmax(0, 1.22fr);
-  }
   .cv-builder {
     padding: 30px 24px;
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
     gap: 18px;
   }
   .cv-custom-card {
@@ -816,12 +801,7 @@
   }
 }
 @media (max-width: 1180px) {
-  .cv-hero {
-    grid-template-columns: 1fr;
-  }
   .cv-builder {
-    border-left: 0;
-    border-top: 1px solid var(--line);
     grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
   }
   .cv-card-wall {

@@ -7,6 +7,8 @@ import blueprintsCard from "./social-assets/blueprints.js";
 import sandboxCard from "./social-assets/sandbox.js";
 import proofCard from "./social-assets/proof.js";
 
+import partners from "../../src/partners/companies.json" with { type: "json" };
+
 const SITE = "https://blueballs.tech";
 
 export const SOCIAL_CARD_PATHS = Object.freeze({
@@ -19,6 +21,7 @@ export const SOCIAL_CARD_PATHS = Object.freeze({
   "/ecosystem": "/social/providers.png",
   "/blueprint": "/social/blueprints.png",
   "/proof": "/social/proof.png",
+  "/partners": "/social/home.png",
   "/sandbox": "/social/sandbox.png",
   "/developers": "/social/home.png",
   "/contact": "/social/home.png",
@@ -45,6 +48,8 @@ function decodeBase64(encoded) {
 }
 
 export function socialImageForPath(pathname) {
+  const partner = partners.find(({ slug }) => pathname === `/partners/${slug}`);
+  if (partner) return `${SITE}/partner-share/${partner.slug}.png`;
   const assetPath = SOCIAL_CARD_PATHS[pathname] ?? SOCIAL_CARD_PATHS["/"];
   return `${SITE}${assetPath}`;
 }

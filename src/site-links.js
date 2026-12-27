@@ -1,3 +1,5 @@
+import partners from "./partners/companies.json" with { type: "json" };
+
 /** The site's menu and footer. Every page, including the guides, uses these. */
 export const NAV = [
   ["Home", "/home"],
@@ -38,6 +40,7 @@ export const FOOTER = [
     [
       ["GitHub", "https://github.com/Josh-Gi3r/blueballs"],
       ["Proof", "/proof"],
+      ...(partners.length ? [["Partners", "/partners"]] : []),
       ["Build with us", "/contact"],
       [
         "Report a vulnerability",

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { CARD_PROGRAMS } from "../src/cards/data.ts";
 import facts from "../src/cards/nextcurrency-facts.json" with { type: "json" };
 
@@ -14,6 +15,10 @@ assert.equal(
   "card programme IDs must be unique",
 );
 for (const { id, sourceUrl, asOf, jurisdiction, confidence } of CARD_PROGRAMS) {
+  assert.ok(
+    existsSync(new URL(`../public/card-logos/${id}.webp`, import.meta.url)),
+    `${id}: logo is missing`,
+  );
   assert.match(sourceUrl, /^https:\/\//, `${id}: sourceUrl must be HTTPS`);
   assert.match(asOf, /^\d{4}-\d{2}-\d{2}$/, `${id}: asOf must be YYYY-MM-DD`);
   assert.ok(jurisdiction.trim(), `${id}: jurisdiction is required`);

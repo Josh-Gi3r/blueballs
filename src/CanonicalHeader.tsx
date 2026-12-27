@@ -17,6 +17,7 @@ export const FULL_PUBLIC_HEADER_PATHS = new Set([
   "/ecosystem",
   "/blueprint",
   "/proof",
+  "/partners",
   "/contact",
 ]);
 
@@ -120,7 +121,8 @@ export function HeaderBar({ action }: { action?: ReactNode }) {
 
 export default function CanonicalHeader({ children }: { children: ReactNode }) {
   const [path, navigate] = usePath();
-  const showHeader = FULL_PUBLIC_HEADER_PATHS.has(path);
+  const showHeader =
+    FULL_PUBLIC_HEADER_PATHS.has(path) || path.startsWith("/partners/");
   const routeClass = path === "/contact" ? " bb-canonical-frame--contact" : "";
 
   return (

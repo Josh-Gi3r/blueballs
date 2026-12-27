@@ -3,6 +3,7 @@ import {
   crawlerDocument,
   llmsText,
   pageMetadata,
+  PUBLIC_PATHS,
   robotsText,
   securityText,
   sitemapXml,
@@ -339,7 +340,10 @@ async function handleRequest(request, env) {
   const contentType = assetResponse.headers.get("content-type") ?? "";
   if (!contentType.includes("text/html")) return assetResponse;
 
-  const known = KNOWN_PAGES.has(url.pathname);
+  const known =
+    KNOWN_PAGES.has(url.pathname) ||
+    (url.pathname.startsWith("/partners") &&
+      PUBLIC_PATHS.includes(url.pathname));
   if (request.method === "HEAD") {
     return new Response(null, {
       status: known ? assetResponse.status : 404,

@@ -1,4 +1,5 @@
 import { GUIDES, GUIDE_PATHS } from "./guides.js";
+import partners from "../../src/partners/companies.json" with { type: "json" };
 
 const SITE = "https://blueballs.tech";
 const NAV = [
@@ -10,6 +11,7 @@ const NAV = [
   ["Providers", "/ecosystem"],
   ["Blueprints", "/blueprint"],
   ["Proof", "/proof"],
+  ...(partners.length ? [["Partners", "/partners"]] : []),
   ["Sandbox", "/sandbox"],
   ["Developers", "/developers"],
   ["Build with Blueballs", "/contact"],
@@ -178,6 +180,21 @@ const PAGES = {
     body: `<h1>Take Blueballs from open source to your market.</h1><p>Blueballs is free to use. Teams that want the project involved in product design, architecture, provider adapters, deployment or operating design can start a public non-confidential brief.</p><h2>Ways to build together</h2>${list(["Design a financial product with Blueballs", "Implement and adapt the open-source stack", "Connect a financial-infrastructure provider", "Contribute code, adapters, research or new primitives"])}<p><a href="https://github.com/Josh-Gi3r/blueballs/issues/new?template=design_partner.yml">Start a design-partner brief</a> or <a href="https://github.com/Josh-Gi3r/blueballs/issues/new?template=implementation.yml">discuss an implementation</a>.</p>`,
   },
 };
+// Nothing about partners is served until the first company has agreed.
+if (partners.length) {
+  PAGES["/partners"] = {
+    title: "Partners and friends — Blueballs",
+    description:
+      "Neobanks, cards and stablecoin apps from around the world that are friends of Blueballs.",
+    body: `<h1>Partners and friends.</h1><ul>${partners.map(({ slug, name, what, where }) => `<li><a href="/partners/${slug}">${name}</a>: ${what} ${where}.</li>`).join("")}</ul>`,
+  };
+  for (const { slug, name, what, where, url } of partners)
+    PAGES[`/partners/${slug}`] = {
+      title: `Blueballs and ${name}`,
+      description: `Meet ${name}. ${what} ${where}.`,
+      body: `<h1>Meet ${name}.</h1><p>${what} ${where}.</p><p><a href="${url}">Visit ${name}</a></p>`,
+    };
+}
 export const PUBLIC_PATHS = Object.keys(PAGES);
 export function crawlerDocument(pathname) {
   const page = PAGES[pathname] ?? PAGES["/"];
