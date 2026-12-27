@@ -27,7 +27,7 @@
 .eco-bottom,
 .eco-disclaimer,
 .proof-page > section,
-.fxc-page > section > *,
+.fxc-page > section > :not(.fxc-table),
 .fxc-page > section {
   border-color: transparent !important;
   border-radius: 28px !important;

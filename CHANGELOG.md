@@ -6,6 +6,8 @@ Tagged releases follow semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
 ### Institution-owned FX
 
 - **Multi-currency netting** settles payments against one another across any number of currencies and leaves only each currency's remainder for a dealer.
@@ -102,6 +104,7 @@ Blueballs opened with a complete product surface, a 181-operation banking contra
 - Node.js, Docker and Cloudflare runtimes;
 - OpenAPI contracts, executable examples and local verification commands.
 
-[Unreleased]: https://github.com/Josh-Gi3r/blueballs/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/Josh-Gi3r/blueballs/compare/v0.1.0...v0.2.0
+[Unreleased]: https://github.com/Josh-Gi3r/blueballs/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Josh-Gi3r/blueballs/compare/v0.1.0...v0.3.0
+[0.2.0]: docs/releases/v0.2.0.md
 [0.1.0]: https://github.com/Josh-Gi3r/blueballs/releases/tag/v0.1.0
