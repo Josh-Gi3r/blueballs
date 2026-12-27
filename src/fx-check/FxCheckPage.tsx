@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import FlowRing from "./FlowRing";
 import {
   CURRENCIES,
@@ -10,6 +10,7 @@ import {
   share,
   units,
 } from "./model";
+import { fromHash, picture, toHash } from "./share";
 import "./fx-check.css";
 
 const SOURCE =
@@ -31,8 +32,11 @@ export default function FxCheckPage({
 }: {
   onNavigate: (path: string) => void;
 }) {
-  const [text, setText] = useState(EXAMPLE);
-  const [cost, setCost] = useState("10");
+  const [opened] = useState(() => fromHash(window.location.hash));
+  const [text, setText] = useState(opened?.text ?? EXAMPLE);
+  const [cost, setCost] = useState(opened?.cost ?? "10");
+  const [shared, setShared] = useState("");
+  const drawing = useRef<HTMLDivElement>(null);
   const [netted, setNetted] = useState(false);
   const [all, setAll] = useState(false);
 
@@ -54,6 +58,35 @@ export default function FxCheckPage({
     const timer = window.setTimeout(() => setNetted(true), 1_800);
     return () => window.clearTimeout(timer);
   }, [text]);
+  useEffect(() => setShared(""), [text, cost]);
+
+  const copyLink = async () => {
+    const hash = toHash(text, cost);
+    if (!hash) return setShared("Too many payments for a link.");
+    const link = `${window.location.origin}/fx/check${hash}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setShared("Link copied. It contains these payments.");
+    } catch {
+      window.history.replaceState(null, "", link);
+      setShared("The link is in the address bar. It contains these payments.");
+    }
+  };
+  const savePicture = async () => {
+    const svg = drawing.current?.querySelector("svg");
+    if (!svg || !plan) return;
+    try {
+      const url = URL.createObjectURL(await picture(svg, plan));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "fx-netting.png";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+      setShared("Picture saved. It shows currencies and totals, not names.");
+    } catch {
+      setShared("The picture could not be made in this browser.");
+    }
+  };
 
   const rows = plan ? (all ? plan.payments : plan.payments.slice(0, ROWS)) : [];
 
@@ -65,7 +98,11 @@ export default function FxCheckPage({
             Payments
             <small>
               One per line: from, to, amount, name.{" "}
-              {text === EXAMPLE ? "These are examples." : ""}
+              {text === EXAMPLE
+                ? "These are examples."
+                : text === opened?.text
+                  ? "These came with the link."
+                  : ""}
             </small>
           </label>
           <textarea
@@ -107,7 +144,7 @@ export default function FxCheckPage({
           </div>
         </div>
 
-        <div className="fxc-result">
+        <div className="fxc-result" ref={drawing}>
           {plan ? (
             <>
               <div className="fxc-toggle" role="group" aria-label="View">
@@ -127,6 +164,17 @@ export default function FxCheckPage({
                 </button>
               </div>
               <FlowRing plan={plan} netted={netted} />
+              <div className="fxc-actions">
+                <button type="button" onClick={copyLink}>
+                  Copy link to this result
+                </button>
+                <button type="button" onClick={savePicture}>
+                  Save picture
+                </button>
+              </div>
+              <p className="fxc-shared" role="status">
+                {shared}
+              </p>
             </>
           ) : (
             <p className="fxc-empty">

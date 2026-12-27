@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { EXAMPLE, plan, readLines, share } from "./model.ts";
+import { fromHash, toHash } from "./share.ts";
 
 test("reads pasted lines and says which ones it left out", () => {
   const { entries, problems } = readLines(
@@ -27,4 +28,13 @@ test("never rounds a remainder away", () => {
   assert.equal(share(999n, 1000n), "99%");
   assert.equal(share(1n, 1000n), "under 1%");
   assert.equal(share(0n, 1000n), "0%");
+});
+
+test("a shared link gives back the same payments, and bad links are ignored", () => {
+  const text = "EUR, SGD, 420000, Café Zürich → 給料\nSGD, EUR, 5";
+  assert.deepEqual(fromHash(toHash(text, "7.5")), { text, cost: "7.5" });
+  assert.equal(toHash("x".repeat(6_001), "10"), null);
+  for (const hash of ["", "#fxc-payments", "#pay=%%%", "#pay=_w"])
+    assert.equal(fromHash(hash), null);
+  assert.equal(fromHash(toHash(text, "<b>")).cost, "10");
 });
