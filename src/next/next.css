@@ -512,7 +512,7 @@
     linear-gradient(90deg, #e6ecfa 24%, rgba(230, 236, 250, 0) 72%),
     url(/next/campus.webp) center/cover;
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1199px) and (orientation: portrait) {
   .nx-hero {
     width: auto;
     right: 20px;
@@ -594,7 +594,7 @@
 .nx-iso {
   height: 800px;
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1199px) and (orientation: portrait) {
   .nx-iso {
     height: 560px;
   }

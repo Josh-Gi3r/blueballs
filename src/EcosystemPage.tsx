@@ -5,6 +5,7 @@ import CategoryMap, { type FilterId } from "./ecosystem/CategoryMap";
 import ProviderCard from "./ecosystem/ProviderCard";
 import type { Provider } from "./ecosystem/types";
 import "./EcosystemPage.css";
+import ShowMore, { useBatch } from "./ShowMore";
 
 const MONO = "'IBM Plex Mono', monospace";
 const REPO = "https://github.com/Josh-Gi3r/blueballs";
@@ -216,6 +217,7 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
     });
   }, [active, query]);
 
+  const batch = useBatch(filtered, 8, `${active} ${query}`);
   const selectedCategory = active === "all" ? null : CATEGORY_MAP[active];
   const shortlistedProviders = useMemo(
     () =>
@@ -403,7 +405,7 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
           </span>
         </div>
         <div className="eco-provider-grid">
-          {filtered.map((provider) => (
+          {batch.shown.map((provider) => (
             <ProviderCard
               provider={provider}
               key={provider.id}
@@ -411,9 +413,10 @@ export default function EcosystemPage({ onNavigate }: EcosystemPageProps) {
               onToggleShortlist={toggleShortlist}
             />
           ))}
-          <EcosystemFillers count={filtered.length} columns={3} />
-          <EcosystemFillers count={filtered.length} columns={2} />
+          <EcosystemFillers count={batch.shown.length} columns={3} />
+          <EcosystemFillers count={batch.shown.length} columns={2} />
         </div>
+        <ShowMore left={batch.left} label="providers" onMore={batch.more} />
         {filtered.length === 0 && (
           <div className="eco-empty">
             No providers match “{query}” in this category.

@@ -107,6 +107,7 @@ export function KeyIssuer() {
           SANDBOX KEY · STORED IN THIS BROWSER
         </div>
         <div
+          className="bb-code"
           aria-label={revealed ? "Sandbox key revealed" : "Sandbox key masked"}
           style={{
             fontFamily: MONO,
@@ -118,6 +119,7 @@ export function KeyIssuer() {
           {revealed ? key : maskedKey}
         </div>
         <div
+          className="bb-key-actions"
           style={{
             display: "flex",
             gap: 14,
@@ -320,6 +322,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
       </button>
       {open && (
         <div
+          className="bb-try-panel"
           style={{
             gridColumn: "1 / -1",
             marginTop: 10,
@@ -352,6 +355,7 @@ export function TryIt({ verb, path }: { verb: string; path: string }) {
             <input
               value={pathInput}
               onChange={(e) => setPathInput(e.target.value)}
+              className="bb-code"
               style={{
                 flex: "1 1 260px",
                 minWidth: 0,

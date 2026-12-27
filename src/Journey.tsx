@@ -89,6 +89,7 @@ export default function Journey() {
       </p>
 
       <div
+        className="bb-swipe-chips"
         style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 8 }}
       >
         {JOURNEYS.filter((j) => byJourney(j.id).length > 0).map((j) => (
@@ -136,6 +137,7 @@ export default function Journey() {
             }}
           >
             <div
+              className="bb-device-frame"
               style={{
                 width: 328,
                 border: "1px solid #C9CEDA",

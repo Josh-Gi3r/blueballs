@@ -1,4 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { usePath } from "./router";
 import { FAMILIES, TOTAL_ENDPOINTS } from "./endpoints";
 import PhoneScreen, { type Screen } from "./PhoneScreen";
@@ -8,6 +14,8 @@ import Journey from "./Journey";
 import FxPage from "./FxPage";
 import { call, getStats, ensureKey, type SiteStats } from "./api";
 import { BrandLockup } from "./Brand";
+import ShowMore, { useBatch } from "./ShowMore";
+import { useNarrow } from "./useNarrow";
 
 /** Stable dom id for a family section, so the contents list can actually reach it. */
 const docSlug = (name: string) =>
@@ -467,6 +475,18 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>("accounts");
   const [pinned, setPinned] = useState(false);
   const [apiFilter, setApiFilter] = useState("");
+  const narrow = useNarrow();
+  const productBatch = useBatch(products, 4);
+  const familyBatch = useBatch(FAMILIES, 6);
+  const [openFamilies, setOpenFamilies] = useState(
+    () => new Set([FAMILIES[0]!.name]),
+  );
+  const toggleFamily = (name: string) =>
+    setOpenFamilies((now) => {
+      const next = new Set(now);
+      if (!next.delete(name)) next.add(name);
+      return next;
+    });
 
   // Real platform counts — GET /v2/site/stats. No invented numbers on this page.
   const [stats, setStats] = useState<SiteStats | null>(null);
@@ -609,6 +629,7 @@ export default function App() {
       : [{ label: "Sandbox stats", value: "loading…" }];
 
   const q = apiFilter.trim().toLowerCase();
+  const filtering = q !== "";
   const shownFamilies = !q
     ? FAMILIES
     : FAMILIES.map((f) => ({
@@ -1431,8 +1452,9 @@ export default function App() {
         {page === "products" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div className="bb-screen-grid">
-              {products.map((p) => (
+              {productBatch.shown.map((p) => (
                 <div
+                  className="bb-product-card"
                   key={p.title}
                   style={{
                     ...card,
@@ -1553,21 +1575,28 @@ export default function App() {
                   </div>
 
                   {/* the call behind this screen */}
-                  <div
-                    style={{
-                      background: "#07144F",
-                      color: "#E4E7EE",
-                      borderRadius: 12,
-                      padding: "14px 16px",
-                      fontFamily: MONO,
-                      fontSize: 14,
-                      lineHeight: 1.8,
-                      whiteSpace: "pre",
-                      overflowX: "auto",
-                    }}
-                  >
-                    {p.code}
-                  </div>
+                  {narrow ? (
+                    <details className="bb-call">
+                      <summary>See the API call</summary>
+                      <pre>{p.code}</pre>
+                    </details>
+                  ) : (
+                    <div
+                      style={{
+                        background: "#07144F",
+                        color: "#E4E7EE",
+                        borderRadius: 12,
+                        padding: "14px 16px",
+                        fontFamily: MONO,
+                        fontSize: 14,
+                        lineHeight: 1.8,
+                        whiteSpace: "pre",
+                        overflowX: "auto",
+                      }}
+                    >
+                      {p.code}
+                    </div>
+                  )}
 
                   <div
                     style={{
@@ -1608,8 +1637,13 @@ export default function App() {
                   </div>
                 </div>
               ))}
-              <GridFillers count={products.length} />
+              <GridFillers count={productBatch.shown.length} />
             </div>
+            <ShowMore
+              left={productBatch.left}
+              label="products"
+              onMore={productBatch.more}
+            />
 
             <H
               onClick={() => setPage("fx")}
@@ -1741,7 +1775,7 @@ export default function App() {
                 the hosted reference sandbox.
               </p>
               <div className="bb-product-grid">
-                {FAMILIES.map((f) => (
+                {familyBatch.shown.map((f) => (
                   <H
                     key={f.name}
                     onClick={() => setPage("dev")}
@@ -1803,8 +1837,13 @@ export default function App() {
                     </div>
                   </H>
                 ))}
-                <GridFillers count={FAMILIES.length} />
+                <GridFillers count={familyBatch.shown.length} />
               </div>
+              <ShowMore
+                left={familyBatch.left}
+                label="resource families"
+                onMore={familyBatch.more}
+              />
             </div>
 
             <div data-pad style={{ ...card, padding: 32 }}>
@@ -1886,11 +1925,16 @@ export default function App() {
                   // "smooth" silently no-ops on a long jump in some engines — verified
                   // here, it moved 0px while "auto" moved the full 9,939. A contents
                   // list that doesn't move the page is the bug we are fixing.
-                  onClick={() =>
+                  onClick={() => {
+                    const family = FAMILIES.find(
+                      (f) => docSlug(f.name) === item.id,
+                    );
+                    if (family)
+                      setOpenFamilies((now) => new Set(now).add(family.name));
                     document
                       .getElementById(item.id)
-                      ?.scrollIntoView({ behavior: "auto", block: "start" })
-                  }
+                      ?.scrollIntoView({ behavior: "auto", block: "start" });
+                  }}
                   style={{
                     padding: "9px 22px",
                     fontSize: 13.5,
@@ -1990,6 +2034,7 @@ export default function App() {
                     API REFERENCE
                   </div>
                   <div
+                    className="bb-api-count"
                     style={{ display: "flex", alignItems: "center", gap: 12 }}
                   >
                     <ApiStatus />
@@ -2047,6 +2092,10 @@ export default function App() {
                 )}
                 {shownFamilies.map((fam) => (
                   <div
+                    className="bb-family"
+                    data-closed={
+                      narrow && !filtering && !openFamilies.has(fam.name)
+                    }
                     key={fam.name}
                     id={docSlug(fam.name)}
                     style={{ marginTop: 26, scrollMarginTop: 90 }}
@@ -2091,7 +2140,19 @@ export default function App() {
                     >
                       {fam.blurb}
                     </p>
-                    <div data-scroll>
+                    {narrow && !filtering && (
+                      <button
+                        type="button"
+                        className="bb-family-toggle"
+                        aria-expanded={openFamilies.has(fam.name)}
+                        onClick={() => toggleFamily(fam.name)}
+                      >
+                        {openFamilies.has(fam.name)
+                          ? "Hide endpoints"
+                          : `${fam.endpoints.length} endpoints`}
+                      </button>
+                    )}
+                    <div data-scroll className="bb-family-list">
                       <div>
                         {fam.endpoints.map((e, i) => (
                           <div
@@ -2117,8 +2178,18 @@ export default function App() {
                             >
                               {e.verb}
                             </div>
-                            <div style={{ fontFamily: MONO, fontSize: 14 }}>
-                              {e.path}
+                            <div
+                              className="bb-code"
+                              style={{ fontFamily: MONO, fontSize: 14 }}
+                            >
+                              {narrow
+                                ? e.path.split(/(?=\/)/).map((part, n) => (
+                                    <Fragment key={n}>
+                                      <wbr />
+                                      {part}
+                                    </Fragment>
+                                  ))
+                                : e.path}
                             </div>
                             <div style={{ fontSize: 13.5, color: "#454B5C" }}>
                               {e.does}
@@ -2133,7 +2204,10 @@ export default function App() {
                             >
                               {e.access}
                             </div>
-                            <div style={{ textAlign: "right" }}>
+                            <div
+                              className="bb-endpoint-try"
+                              style={{ textAlign: "right" }}
+                            >
                               <TryIt verb={e.verb} path={e.path} />
                             </div>
                           </div>

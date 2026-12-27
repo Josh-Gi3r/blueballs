@@ -1,0 +1,1030 @@
+/* Phones and tablets. Everything here sits below 1200px, so the desktop
+ * pages keep the look set in the other stylesheets. The landing page at /
+ * has its own styles and takes nothing from this file. */
+.bb-more {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 0 6px;
+  color: #4e576b;
+  font:
+    14px Archivo,
+    system-ui,
+    sans-serif;
+}
+.bb-more button {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 99px;
+  background: #07144f;
+  color: #fff;
+  font:
+    600 16px Archivo,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.eco-provider-toggle {
+  display: none;
+}
+.eco-provider-more {
+  display: contents;
+}
+.fx-fold {
+  display: contents;
+}
+.fx-fold > button {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  /* ---- labels: one typeface, code keeps its own ---- */
+  :is(.bb-app-shell, .bb-device, .bb-device-frame, .bb-canonical-frame--contact)
+    [style*="IBM Plex Mono"]:not([style*="white-space: pre"], pre, .bb-code) {
+    font-family: Archivo, system-ui, sans-serif !important;
+    letter-spacing: 0.01em !important;
+  }
+  :is(.eco-page, .cards-visual-page, .proof-page, .sb-page, .bb-grid-filler)
+    :not(code, pre, textarea, .cv-contactless) {
+    font-family: Archivo, system-ui, sans-serif !important;
+  }
+  .bbfx {
+    --mono: Archivo, system-ui, sans-serif;
+  }
+  .bbfx :is(code, pre) {
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  /* ---- the open menu, the same as on the guides ---- */
+  .bb-canonical-mobile-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .bb-canonical-mobile-nav .bb-canonical-mobile-cta {
+    margin-top: 6px;
+  }
+  .bb-canonical-mobile-nav button {
+    padding: 0 14px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: #07144f;
+  }
+  .bb-canonical-mobile-nav button[aria-current="page"] {
+    background: #e6ecfa;
+  }
+
+  /* ---- swipe rows ---- */
+  .bb-toc,
+  .bb-swipe-chips,
+  .cv-filter-row,
+  .eco-filter-row,
+  .bbfx .journey-tabs,
+  .bbfx .journey-line,
+  .bbfx .scenario-buttons,
+  .bbfx .inspector-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), #0000);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), #0000);
+    padding-right: 36px;
+  }
+  .bb-swipe-chips > *,
+  .cv-filter-row > *,
+  .eco-filter-row > *,
+  .bbfx .journey-tabs > *,
+  .bbfx .journey-line > *,
+  .bbfx .scenario-buttons > *,
+  .bbfx .inspector-tabs > * {
+    flex: 0 0 auto;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+
+  /* ---- phone mock-ups: real size, as tall as what they show ---- */
+  .bb-device {
+    width: min(348px, 100%) !important;
+    height: auto !important;
+    margin: 0 auto;
+  }
+  .bb-device-scale {
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  .bb-device-frame {
+    width: min(328px, 100%) !important;
+    height: auto !important;
+    margin: 0 auto;
+    padding: 8px !important;
+    border-radius: 38px !important;
+  }
+  .bb-device-frame > div {
+    height: auto !important;
+    border-radius: 30px !important;
+    padding-bottom: 20px;
+  }
+  .bb-screen-scale {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .bb-screen-scale > * {
+    transform: none;
+  }
+  .bb-device-frame
+    :is(
+      [style*="font-size: 6"],
+      [style*="font-size: 7"],
+      [style*="font-size: 8"],
+      [style*="font-size: 9"],
+      [style*="font-size: 10"],
+      [style*="font-size: 11"]
+    ) {
+    font-size: 12px !important;
+  }
+
+  .bb-device .bb-device-frame > div > div:nth-child(2) > div:last-child {
+    visibility: hidden;
+  }
+
+  /* ---- products ---- */
+  .bb-product-card {
+    padding: 18px !important;
+  }
+  .bb-product-card > div:nth-child(3) {
+    display: grid;
+    align-items: center;
+    flex: 1 0 auto;
+    padding: 14px 6px !important;
+    border: 0 !important;
+  }
+  .bb-product-card > div:nth-child(2) {
+    font-size: 16px !important;
+  }
+  .bb-product-card > div:last-child {
+    margin-top: 0 !important;
+  }
+  .bb-product-card > div:last-child > button {
+    min-height: 44px;
+  }
+  .bb-screen-grid > .bb-grid-filler {
+    display: none;
+  }
+  .bb-call summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: #edf1fb;
+    color: #07144f;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .bb-call summary::-webkit-details-marker {
+    display: none;
+  }
+  .bb-call summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+  }
+  .bb-call[open] summary::after {
+    content: "\2212";
+  }
+  .bb-call pre {
+    margin: 8px 0 0;
+    padding: 16px;
+    border-radius: 14px;
+    background: #07144f;
+    color: #e4e7ee;
+    font:
+      14px/1.7 "IBM Plex Mono",
+      monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .bb-app-shell [data-pad] button {
+    min-height: 44px;
+  }
+  .bb-app-shell [style*="white-space: pre"] {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- developers ---- */
+  .bb-toc {
+    position: sticky;
+    z-index: 5;
+    top: 84px;
+    display: flex;
+    max-height: none;
+    gap: 4px;
+    padding: 6px !important;
+    border-radius: 99px !important;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    box-shadow: 0 8px 24px -14px rgba(7, 20, 79, 0.45);
+  }
+  .bb-toc::-webkit-scrollbar {
+    display: none;
+  }
+  .bb-toc > div:first-child,
+  .bb-toc > div:last-child {
+    display: none;
+  }
+  .bb-toc > * {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px !important;
+    border-radius: 99px;
+    font-size: 15px !important;
+    white-space: nowrap;
+  }
+  [data-col]:has(> .bb-toc) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .bb-app-shell [id^="doc-"] {
+    scroll-margin-top: 156px !important;
+  }
+  .bb-key-actions {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+  .bb-key-actions button {
+    padding: 0 16px !important;
+    border-radius: 99px;
+    background: #fff !important;
+    text-transform: lowercase;
+  }
+  .bb-key-actions button::first-letter {
+    text-transform: uppercase;
+  }
+  .bb-key-actions span {
+    flex-basis: 100%;
+  }
+  #doc-api input {
+    min-height: 48px;
+    font-size: 16px !important;
+  }
+  .bb-family {
+    margin-top: 0 !important;
+    padding: 18px 0;
+    border-top: 1px solid #dde2ec;
+  }
+  .bb-family {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 14px;
+  }
+  .bb-family > div:first-child > span {
+    display: none;
+  }
+  .bb-family:not(:has(.bb-family-toggle)) > *,
+  .bb-family > .bb-family-list {
+    grid-column: 1 / -1;
+  }
+  .bb-family > p {
+    grid-column: 1;
+    margin: 4px 0 0 !important;
+    font-size: 15px !important;
+  }
+  .bb-family-toggle {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+  }
+  .bb-api-count {
+    flex-wrap: wrap;
+  }
+  .bb-family[data-closed="true"] .bb-family-list {
+    display: none;
+  }
+  .bb-family-toggle {
+    padding: 0 18px;
+    border: 0;
+    border-radius: 99px;
+    background: #edf1fb;
+    color: #0647e8;
+    font:
+      600 15px Archivo,
+      system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  .bb-family-list {
+    margin-top: 12px;
+    overflow: visible;
+  }
+  .bb-family-list > div {
+    min-width: 0;
+  }
+  .bb-endpoint {
+    grid-template-columns: 62px minmax(0, 1fr) auto !important;
+    gap: 2px 10px !important;
+    padding: 12px 0 !important;
+    border-radius: 0 !important;
+  }
+  .bb-endpoint > :nth-child(3) {
+    grid-area: 2 / 2;
+    font-size: 15px !important;
+    line-height: 1.45;
+  }
+  .bb-endpoint > :nth-child(4) {
+    grid-area: 2 / 1;
+    align-self: start;
+    padding-top: 2px;
+    font-size: 12px !important;
+  }
+  .bb-endpoint > .bb-code {
+    overflow-wrap: break-word;
+  }
+  .bb-endpoint-try {
+    display: contents;
+  }
+  .bb-endpoint-try > button {
+    grid-area: 1 / 3 / 3;
+    padding: 0 14px !important;
+    border-radius: 99px !important;
+  }
+  .bb-try-panel {
+    text-align: left;
+  }
+  .bb-try-panel pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .bb-try-panel :is(input, textarea) {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+
+  /* ---- providers ---- */
+  .eco-map-core {
+    min-height: 0;
+  }
+  .fxc-api pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .eco-map-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eco-map-grid button {
+    min-height: 64px;
+    padding: 10px 14px;
+  }
+  .eco-search input,
+  .cv-search input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .eco-provider-grid > .eco-provider-filler {
+    display: none;
+  }
+  .eco-provider-card {
+    min-height: 0;
+  }
+  .eco-provider-card > p {
+    font-size: 16px;
+  }
+  .eco-provider-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    margin-top: 14px;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid #dde2ec;
+    background: none;
+    color: #07144f;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .eco-provider-toggle::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+  }
+  .eco-provider-toggle[aria-expanded="true"]::after {
+    content: "\2212";
+  }
+  .eco-provider-more[data-open="false"] {
+    display: none;
+  }
+  .eco-provider-brand,
+  .eco-provider-decision-actions > *,
+  .eco-provider-links a,
+  .eco-bottom-actions > *,
+  .eco-shortlist-bar button,
+  .eco-compare-panel button {
+    min-height: 44px;
+  }
+  .eco-provider-decision-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .eco-provider-decision-actions > :is(a, button) {
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 99px;
+    font-size: 14px;
+  }
+  .eco-provider-decision-actions > button {
+    border-color: #07144f;
+    background: #07144f;
+    color: #fff;
+  }
+  .eco-provider-links a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .eco-provider-links {
+    padding-top: 0;
+  }
+
+  /* ---- cards ---- */
+  .cv-builder-controls select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .cv-tile-meta button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .cv-stack-flow > span {
+    min-height: 0;
+  }
+  .cv-section-head {
+    margin-bottom: 18px;
+  }
+  .cv-pattern-brands button,
+  .cv-compare button {
+    min-height: 44px;
+  }
+  .cv-drawer-top {
+    padding-top: 56px;
+  }
+  .cv-drawer-top > button {
+    top: 0;
+    right: 0;
+    border: 0;
+    background: #07144f;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* ---- sandbox ---- */
+  .bb-canonical-header-wrap + .sb-progress {
+    margin-top: 0;
+    padding-top: 92px;
+    height: auto;
+    justify-content: center;
+  }
+  .sb-new {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 99px;
+    background: #07144f;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .sb-main :is(button, input, select) {
+    min-height: 44px;
+  }
+  .sb-main :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .sb-presets button,
+  .sb-choice-group button {
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .sb-choice-group button.selected {
+    border-color: #07144f;
+    background: #07144f;
+    color: #fff;
+  }
+
+  /* ---- proof, contact, calculator, footer ---- */
+  .proof-list a,
+  .proof-close :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .fxc-page :is(button, select) {
+    min-height: 44px;
+  }
+  .bb-canonical-frame--contact article {
+    min-height: 0 !important;
+  }
+  .bb-canonical-frame--contact article > a {
+    min-height: 44px;
+    padding-top: 20px !important;
+    font-size: 16px !important;
+  }
+  .bb-canonical-frame--contact article > p {
+    font-size: 16px !important;
+  }
+  .bb-foot a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  /* ---- currency exchange ---- */
+  .bbfx .section,
+  .bbfx .hero {
+    padding: 44px 28px;
+  }
+  .bbfx .section-head p,
+  .bbfx .walkthrough-summary p,
+  .bbfx .journey-detail p,
+  .bbfx .machine-note {
+    font-size: 16px;
+  }
+  .bbfx .section-head {
+    margin-bottom: 22px;
+  }
+  .bbfx .journey-stage-head > div {
+    display: grid;
+    gap: 4px;
+  }
+  .bbfx .journey-play {
+    flex: none;
+  }
+  .bbfx .risk-chart svg {
+    height: auto;
+    margin: 14px 0;
+    overflow: visible;
+  }
+  .bbfx .risk-chart :is(text, rect) {
+    display: none;
+  }
+  .bbfx .inspector-tabs {
+    scroll-padding-left: 14px;
+  }
+  .bbfx .inspector-window.compact,
+  .bbfx .inspector-window.compact pre {
+    min-height: 0;
+  }
+  .bbfx .route-rationale div {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .bbfx :is(button, select, input, .btn) {
+    min-height: 44px;
+  }
+  .bbfx .sim-field :is(select, input),
+  .bbfx :is(select, input) {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .bbfx .hero-machine {
+    min-height: 0;
+  }
+  .bbfx .fx-device-holder,
+  .bbfx .hero-device-holder,
+  .bbfx .fx-market-device {
+    width: 100%;
+    max-width: 328px;
+    height: auto;
+    margin: 0 auto;
+    transform: none;
+  }
+  .bbfx .fx-device-title {
+    margin-top: 8px;
+  }
+  .bbfx .fx-device-meta {
+    margin-bottom: 18px;
+  }
+  .bbfx :is(.fx-device-meta, .fx-device-market-stat) :is(span, b),
+  .bbfx :is(.fx-device-order-card, .fx-device-field) :is(span, small),
+  .bbfx .fx-device-foot,
+  .bbfx .fx-device-market-kicker {
+    font-size: 13px;
+  }
+  .bbfx .fx-device-market-content > button {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .bbfx .market-stage {
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+  }
+  .bbfx .market-core {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .bbfx .fx-market-device:last-child {
+    grid-column: auto;
+  }
+  .bbfx .journey-line {
+    gap: 8px;
+  }
+  .bbfx .journey-step {
+    width: 184px;
+    height: 100%;
+    min-height: 150px;
+  }
+  .bbfx .journey-step-wrap {
+    align-items: stretch;
+    gap: 8px;
+  }
+  .bbfx .journey-arrow {
+    align-self: center;
+  }
+  .bbfx .status-chip,
+  .bbfx .ownership-tags span {
+    line-height: 1.25;
+  }
+  .bbfx .glass-stage > *,
+  .bbfx .hero-machine > *,
+  .bbfx .route-stage > * {
+    min-width: 0;
+  }
+  .bbfx .lab-panel,
+  .bbfx .lab-code,
+  .bbfx .inspector-window,
+  .bbfx .route-stage,
+  .bbfx .glass-stage {
+    min-height: 0;
+  }
+  .fx-fold {
+    display: block;
+    border-bottom: 1px solid var(--soft-line);
+  }
+  .fx-fold > .section {
+    padding-bottom: 20px;
+    border: 0;
+  }
+  .fx-fold[data-open="false"] .section-inner > :not(.section-head) {
+    display: none;
+  }
+  .fx-fold .section-head {
+    margin-bottom: 0;
+  }
+  .fx-fold[data-open="true"] .section-head {
+    margin-bottom: 22px;
+  }
+  .fx-fold > button {
+    display: block;
+    margin: 0 28px 34px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 99px;
+    background: #edf1fb;
+    color: var(--blue-dark);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .bbfx .fx-backend-summary {
+    display: none;
+  }
+  .bbfx .closing {
+    padding: 56px 28px;
+  }
+  .bbfx .closing-inner {
+    gap: 24px;
+  }
+  .bbfx .closing .btn {
+    margin: 0 8px 10px 0;
+  }
+}
+
+/* ---- tablets ---- */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .bb-canonical-frame--contact section[style*="240px"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .cv-builder {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .cv-builder-card {
+    width: min(560px, 100%);
+  }
+  .cv-builder-controls {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cv-builder-controls > :last-child {
+    grid-column: 1 / -1;
+  }
+  .cv-closest {
+    width: 100%;
+  }
+  .cv-pattern-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+  .sb-blueprint-actions .sb-back {
+    white-space: nowrap;
+    padding-inline: 18px;
+  }
+  .bbfx .fx-builder-customer {
+    display: grid;
+    align-content: center;
+  }
+  .bbfx .hero-machine {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: center;
+  }
+  .bbfx .fx-builder-preview-grid {
+    grid-template-columns: 370px minmax(0, 1fr);
+  }
+  .bbfx .sim-console {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .bbfx .sim-reset {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px),
+  (min-width: 761px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx .nx-net {
+    padding-bottom: 7dvh;
+    gap: 18px;
+  }
+  .nx .nx-net h2 {
+    font-size: 50px;
+  }
+  .nx .nx-total strong {
+    font-size: 92px;
+  }
+  .nx .nx-net form {
+    width: 100%;
+    max-width: 700px;
+  }
+  .nx .nx-net label {
+    flex: 1 1 120px;
+  }
+  .nx .nx-net :is(small, .nx-hint) {
+    font-size: 16px;
+  }
+}
+
+/* ---- the /home story, once it becomes one column ---- */
+@media (max-width: 900px), (max-width: 1199px) and (orientation: portrait) {
+  .nx .nx-stage {
+    height: 208dvh;
+  }
+  .nx .nx-iso {
+    margin-top: -100px;
+  }
+  .nx .nx-clone {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .nx .nx-answer {
+    height: auto;
+    max-height: 560px;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 760px) {
+  .ph {
+    min-height: 76dvh;
+  }
+  .nx .nx-net h2 {
+    font-size: 32px;
+  }
+  .nx .nx-net form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .nx .nx-net :is(select, input) {
+    width: 100%;
+  }
+  .nx .nx-net form .nx-button {
+    align-self: end;
+  }
+
+  .bb-family-list .bb-endpoint > :nth-child(3) {
+    grid-column: 2;
+  }
+  .eco-map-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eco-map-grid button {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    min-height: 92px;
+    gap: 6px;
+  }
+  .eco-map-grid button > span {
+    display: none;
+  }
+  .eco-map-grid button b {
+    font-size: 15px;
+  }
+  .eco-map-core strong {
+    font-size: 22px;
+  }
+  .cv-builder-controls label {
+    height: auto;
+    min-height: 52px;
+  }
+  .cv-pattern-grid {
+    display: flex;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 0 16px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 16px;
+    scrollbar-width: none;
+  }
+  .cv-pattern-grid > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .sb-progress .active b {
+    display: inline;
+    margin-left: 8px;
+  }
+  .sb-metrics,
+  .sb-cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sb-blueprint-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sb-balances > span {
+    text-align: left;
+  }
+  .sb-blueprint-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sb-blueprint-actions .sb-primary,
+  .sb-share-status {
+    grid-column: 1 / -1;
+  }
+  .builder-provider-grid {
+    display: flex;
+    gap: 10px;
+    margin-right: -20px;
+    padding-right: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .builder-provider-match {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .sb-agent-head small {
+    justify-self: start;
+  }
+  .bb-canonical-header-wrap ~ .sb-main {
+    padding-top: 20px;
+  }
+  .bp-in {
+    padding-top: 96px;
+  }
+  .proof-live-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cv-custom-card {
+    aspect-ratio: auto;
+    min-height: 212px;
+    padding: 20px;
+  }
+  .cv-closest button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+  }
+  .cv-stack-flow > span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cv-stack-flow {
+    gap: 4px;
+  }
+
+  .bbfx .section,
+  .bbfx .hero {
+    padding: 36px 18px;
+  }
+  .bbfx .section-head h2 {
+    font-size: 32px;
+  }
+  .bbfx .hero-proof > div {
+    padding: 18px 0;
+  }
+  .bbfx .hero-proof b {
+    font-size: 19px;
+  }
+  .bbfx .hero-machine {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+  }
+  .bbfx .market-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .bbfx .market-core,
+  .bbfx .glass-room,
+  .bbfx .glass-chain {
+    padding: 18px 16px;
+  }
+  .bbfx .route-stage,
+  .bbfx .glass-stage,
+  .bbfx .treasury-stage {
+    padding: 12px;
+  }
+  .bbfx .route-source {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+  }
+  .bbfx .route-source small {
+    grid-column: 1 / -1;
+  }
+  .bbfx .glass-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+  .bbfx .glass-row small {
+    display: none;
+  }
+  .bbfx .route-rationale {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bbfx .fx-builder-control-card {
+    padding: 18px 12px;
+  }
+  .bbfx .fx-builder-control-card select {
+    padding: 0 30px 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .fx-fold > button {
+    margin-left: 18px;
+  }
+
+  /* The first screen already appears in the builder below. */
+  .bbfx .hero-device-holder,
+  .bbfx .market-stage > .fx-market-device:first-of-type,
+  .bbfx .settlement-state-grid {
+    display: none;
+  }
+  .bbfx .lab-flow-step {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 2px 10px;
+  }
+  .bbfx .lab-flow-step i {
+    grid-row: 1 / 3;
+  }
+  .bbfx .lab-flow-step span {
+    line-height: 1.3;
+  }
+
+  /* Steps side by side instead of one tall column. */
+  .bbfx .settlement-progress,
+  .bbfx .implementation-grid {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .bbfx .settlement-progress {
+    scroll-padding: 14px;
+  }
+  .bbfx .settlement-progress > *,
+  .bbfx .implementation-grid > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .bbfx .implementation-grid {
+    gap: 0;
+  }
+}

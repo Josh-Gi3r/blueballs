@@ -49,6 +49,7 @@ export default function ProviderCard({
   selected,
   onToggleShortlist,
 }: ProviderCardProps) {
+  const [open, setOpen] = useState(false);
   const primary = CATEGORY_MAP[provider.categories[0]];
   const claimHref = `${REPO}/issues/new?template=provider_claim.yml&title=${encodeURIComponent(
     `[Provider profile] ${provider.name}`,
@@ -87,36 +88,46 @@ export default function ProviderCard({
           <span key={capability}>{capability}</span>
         ))}
       </div>
-      <div className="eco-provider-access">
-        <div>
-          <small>ACCESS</small>
-          <b>{provider.access}</b>
+      <button
+        type="button"
+        className="eco-provider-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((now) => !now)}
+      >
+        {open ? "Hide details" : "Access, region and modules"}
+      </button>
+      <div className="eco-provider-more" data-open={open}>
+        <div className="eco-provider-access">
+          <div>
+            <small>ACCESS</small>
+            <b>{provider.access}</b>
+          </div>
+          <div>
+            <small>SANDBOX</small>
+            <b>{provider.sandbox}</b>
+          </div>
+          <div>
+            <small>TECHNICAL STATUS</small>
+            <b>{provider.technicalStatus}</b>
+          </div>
         </div>
-        <div>
-          <small>SANDBOX</small>
-          <b>{provider.sandbox}</b>
+        <div className="eco-provider-modules">
+          <small>RELATIONSHIP · AS OF {provider.asOf}</small>
+          <span>{provider.relationshipStatus}</span>
         </div>
-        <div>
-          <small>TECHNICAL STATUS</small>
-          <b>{provider.technicalStatus}</b>
+        <div className="eco-provider-modules">
+          <small>COULD CONNECT TO</small>
+          <span>{provider.modules.join(" · ")}</span>
         </div>
-      </div>
-      <div className="eco-provider-modules">
-        <small>RELATIONSHIP · AS OF {provider.asOf}</small>
-        <span>{provider.relationshipStatus}</span>
-      </div>
-      <div className="eco-provider-modules">
-        <small>COULD CONNECT TO</small>
-        <span>{provider.modules.join(" · ")}</span>
-      </div>
-      <div className="eco-provider-meta">
-        <div>
-          <small>PRIMARY LAYER</small>
-          <b>{primary.label}</b>
-        </div>
-        <div>
-          <small>REGION</small>
-          <b>{provider.regions.join(" · ")}</b>
+        <div className="eco-provider-meta">
+          <div>
+            <small>PRIMARY LAYER</small>
+            <b>{primary.label}</b>
+          </div>
+          <div>
+            <small>REGION</small>
+            <b>{provider.regions.join(" · ")}</b>
+          </div>
         </div>
       </div>
       <div className="eco-provider-decision-actions">

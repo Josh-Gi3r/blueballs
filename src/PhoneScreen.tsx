@@ -828,6 +828,7 @@ export default function PhoneScreen({
       }}
     >
       <div
+        className="bb-device-frame"
         style={{
           width: 328,
           border: "1px solid #C9CEDA",

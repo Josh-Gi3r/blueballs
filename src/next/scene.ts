@@ -367,7 +367,9 @@ export function createScene(
   const resize = new ResizeObserver(() => {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
-    wide = clientWidth > 900;
+    wide =
+      clientWidth > 900 &&
+      !matchMedia("(max-width: 1199px) and (orientation: portrait)").matches;
     renderer.setPixelRatio(Math.min(devicePixelRatio, wide ? 2 : 1.6));
     renderer.setSize(clientWidth, clientHeight, false);
     camera.aspect = clientWidth / clientHeight;

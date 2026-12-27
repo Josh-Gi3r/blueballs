@@ -7,6 +7,8 @@ import {
 } from "../blueprint/share";
 import ProviderMatchPanel from "../ecosystem/ProviderMatchPanel";
 import { trackGrowthEvent } from "../growth/events";
+import { HeaderBar } from "../CanonicalHeader";
+import { useNarrow } from "../useNarrow";
 import "./sandbox.css";
 
 type Blueprint = {
@@ -442,6 +444,8 @@ export default function SandboxPage() {
     window.history.replaceState({}, "", `/sandbox?project=${item.id}`);
   }
 
+  const narrow = useNarrow();
+
   function newProject() {
     setForm(INITIAL);
     setProject(null);
@@ -453,29 +457,41 @@ export default function SandboxPage() {
 
   return (
     <div className="sb-page">
-      <header className="sb-header">
-        <button className="sb-brand" onClick={() => navigate("/home")}>
-          <BrandLockup linked={false} />
-          <span>BUILDER</span>
-        </button>
-        <div className="sb-env">
-          <i /> BUILDER SANDBOX
-        </div>
-        <div className="sb-header-actions">
-          {project && (
-            <button className="sb-quiet" onClick={newProject}>
-              New project
-            </button>
-          )}
-          <button
-            className="sb-close"
-            aria-label="Exit sandbox"
-            onClick={() => navigate("/home")}
-          >
-            ×
+      {narrow ? (
+        <HeaderBar
+          action={
+            project && (
+              <button className="sb-new" type="button" onClick={newProject}>
+                New project
+              </button>
+            )
+          }
+        />
+      ) : (
+        <header className="sb-header">
+          <button className="sb-brand" onClick={() => navigate("/home")}>
+            <BrandLockup linked={false} />
+            <span>BUILDER</span>
           </button>
-        </div>
-      </header>
+          <div className="sb-env">
+            <i /> BUILDER SANDBOX
+          </div>
+          <div className="sb-header-actions">
+            {project && (
+              <button className="sb-quiet" onClick={newProject}>
+                New project
+              </button>
+            )}
+            <button
+              className="sb-close"
+              aria-label="Exit sandbox"
+              onClick={() => navigate("/home")}
+            >
+              ×
+            </button>
+          </div>
+        </header>
+      )}
 
       <div className="sb-progress" aria-label="Builder progress">
         {STAGES.map((label, index) => (

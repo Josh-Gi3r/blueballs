@@ -1,6 +1,7 @@
 import { useMemo, useState, type ChangeEvent, type CSSProperties } from "react";
 import { CARD_PROGRAMS, type CardProgram, type CustodyModel } from "./data";
 import "./cards-visual-page.css";
+import ShowMore, { useBatch } from "../ShowMore";
 
 type Props = { onNavigate: (path: string) => void };
 type Filter =
@@ -597,6 +598,7 @@ export default function CardsVisualPage({ onNavigate }: Props) {
           .includes(q),
     );
   }, [filter, query]);
+  const batch = useBatch(filtered, 8, `${filter} ${query}`);
   const compared = selected
     .map((id) => CARD_PROGRAMS.find((c) => c.id === id))
     .filter((c): c is CardProgram => Boolean(c));
@@ -738,7 +740,7 @@ export default function CardsVisualPage({ onNavigate }: Props) {
           ))}
         </div>
         <div className="cv-card-wall">
-          {filtered.map((card) => (
+          {batch.shown.map((card) => (
             <article
               className={`cv-market-tile ${card.status === "legacy" ? "legacy" : ""}`}
               key={card.id}
@@ -769,8 +771,8 @@ export default function CardsVisualPage({ onNavigate }: Props) {
             className="cv-own"
             style={
               {
-                "--of4": 4 - (filtered.length % 4),
-                "--of3": 3 - (filtered.length % 3),
+                "--of4": 4 - (batch.shown.length % 4),
+                "--of3": 3 - (batch.shown.length % 3),
               } as CSSProperties
             }
             onClick={() => onNavigate("/sandbox")}
@@ -779,6 +781,7 @@ export default function CardsVisualPage({ onNavigate }: Props) {
             <span>Design it in the sandbox</span>
           </button>
         </div>
+        <ShowMore left={batch.left} label="cards" onMore={batch.more} />
       </section>
       <section className="cv-patterns" id="card-patterns">
         <div className="cv-section-head solo">

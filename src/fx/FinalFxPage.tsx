@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   BASE_SOURCES,
   CORRIDORS,
@@ -53,9 +53,39 @@ import "./final-fx-page-3.css";
 import "./final-fx-builder.css";
 import "./final-fx-settlement.css";
 
+/** On phones the later sections open one at a time. */
+function Fold({
+  id,
+  opened,
+  onToggle,
+  children,
+}: {
+  id: string;
+  opened: Set<string>;
+  onToggle: (id: string) => void;
+  children: ReactNode;
+}) {
+  const open = opened.has(id);
+  return (
+    <div className="fx-fold" data-open={open}>
+      {children}
+      <button type="button" aria-expanded={open} onClick={() => onToggle(id)}>
+        {open ? "Hide the example" : "Show the example"}
+      </button>
+    </div>
+  );
+}
+
 export default function FinalFxPage() {
   const [state, setState] = useState<SimulationState>(INITIAL_STATE);
   const [settlePulse, setSettlePulse] = useState(0);
+  const [opened, setOpened] = useState(() => new Set<string>());
+  const toggle = (id: string) =>
+    setOpened((now) => {
+      const next = new Set(now);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const rootRef = useRef<HTMLDivElement>(null);
 
   const corridor = CORRIDORS[state.corridor];
@@ -135,6 +165,7 @@ export default function FinalFxPage() {
   }, []);
 
   const scrollTo = (id: string) => {
+    setOpened((now) => new Set(now).add(id));
     rootRef.current
       ?.querySelector(`#${id}`)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -311,11 +342,21 @@ export default function FinalFxPage() {
       <WalkthroughSection ctx={ctx} />
       <MarketSection ctx={ctx} />
       <RouteSection ctx={ctx} />
-      <PrivacySection ctx={ctx} />
-      <SettlementSection ctx={ctx} />
-      <TreasurySection ctx={ctx} />
-      <LabSection ctx={ctx} />
-      <InspectSection ctx={ctx} />
+      <Fold id="privacy" opened={opened} onToggle={toggle}>
+        <PrivacySection ctx={ctx} />
+      </Fold>
+      <Fold id="settlement" opened={opened} onToggle={toggle}>
+        <SettlementSection ctx={ctx} />
+      </Fold>
+      <Fold id="treasury" opened={opened} onToggle={toggle}>
+        <TreasurySection ctx={ctx} />
+      </Fold>
+      <Fold id="lab" opened={opened} onToggle={toggle}>
+        <LabSection ctx={ctx} />
+      </Fold>
+      <Fold id="inspect" opened={opened} onToggle={toggle}>
+        <InspectSection ctx={ctx} />
+      </Fold>
       <ClosingSection ctx={ctx} />
     </div>
   );

@@ -35,6 +35,7 @@ export function DeviceShell({
   const safeScale = Math.max(0.5, Math.min(1.25, scale));
   return (
     <div
+      className="bb-device"
       style={{
         width: DEVICE_WIDTH * safeScale,
         height: DEVICE_HEIGHT * safeScale,
@@ -43,6 +44,7 @@ export function DeviceShell({
       }}
     >
       <div
+        className="bb-device-scale"
         style={{
           width: DEVICE_WIDTH,
           height: DEVICE_HEIGHT,
@@ -53,6 +55,7 @@ export function DeviceShell({
         }}
       >
         <div
+          className="bb-device-frame"
           style={{
             width: 328,
             height: 682,
@@ -159,7 +162,11 @@ export default function Device({
 
   if (LEGACY.has(resolvedId)) {
     return (
-      <div ref={host} style={{ width: 348, height: 682, flex: "none" }}>
+      <div
+        ref={host}
+        className="bb-device"
+        style={{ width: 348, height: 682, flex: "none" }}
+      >
         <PhoneScreen
           screen={resolvedId as LegacyScreen}
           fxQuote={fxQuote}
@@ -174,7 +181,7 @@ export default function Device({
   const Body = entry.Component;
 
   return (
-    <div ref={host}>
+    <div ref={host} className="bb-device">
       <DeviceShell>
         <Body />
       </DeviceShell>
