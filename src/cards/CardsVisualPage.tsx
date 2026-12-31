@@ -352,7 +352,9 @@ function Drawer({
       <aside className="cv-drawer" onMouseDown={(e) => e.stopPropagation()}>
         <div className="cv-drawer-top">
           <PaymentCard card={card} />
-          <button onClick={onClose}>×</button>
+          <button onClick={onClose} aria-label="Close">
+            ×
+          </button>
         </div>
         <div className="cv-drawer-title">
           <BrandMark card={card} />
@@ -717,7 +719,12 @@ export default function CardsVisualPage({ onNavigate }: Props) {
                 {p.ids.map((id) => {
                   const card = CARD_PROGRAMS.find((c) => c.id === id);
                   return card ? (
-                    <button key={id} onClick={() => setDetail(card)}>
+                    <button
+                      key={id}
+                      onClick={() => setDetail(card)}
+                      aria-label={card.name}
+                      title={card.name}
+                    >
                       <BrandMark card={card} />
                     </button>
                   ) : null;

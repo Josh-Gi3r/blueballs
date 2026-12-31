@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const providers = readFileSync(
   new URL("../src/ecosystem/providers.ts", import.meta.url),
@@ -27,6 +27,20 @@ for (const id of ["dakota", "bridge"]) {
     descriptor.sources.every((source) => source.startsWith("https://")),
   );
 }
+const listed = [...providers.matchAll(/listed\(\{\s*id: "([^"]+)"/g)].map(
+  ([, id]) => id,
+);
+assert.ok(listed.length > 0, "no providers found");
+assert.deepEqual(
+  listed.filter(
+    (id) =>
+      !existsSync(
+        new URL(`../public/provider-logos/${id}.png`, import.meta.url),
+      ),
+  ),
+  [],
+  "providers without a logo: run node scripts/fetch-provider-logos.mjs",
+);
 assert.doesNotMatch(providers, /relationshipStatus:\s*"partner/i);
 console.log(
   "provider truth: Dakota and Bridge are included descriptors, not connections or relationships",

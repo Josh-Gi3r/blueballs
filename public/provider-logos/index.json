@@ -273,5 +273,10 @@
     "name": "VGS",
     "source": "https://www.verygoodsecurity.com/favicon.ico",
     "officialDomain": true
+  },
+  "dakota": {
+    "name": "Dakota",
+    "source": "https://dakota.xyz/apple-touch-icon.png?v=f7d60dccafb0",
+    "officialDomain": true
   }
 }

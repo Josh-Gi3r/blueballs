@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { promisify } from "node:util";
@@ -11,7 +12,7 @@ const tempDir = new URL("../.tmp-provider-logos/", import.meta.url);
 const source = await readFile(sourcePath, "utf8");
 const providers = [
   ...source.matchAll(
-    /listed\(\{ id: "([^"]+)", name: "([^"]+)", url: "([^"]+)"/g,
+    /listed\(\{\s*id: "([^"]+)",\s*name: "([^"]+)",\s*url: "([^"]+)"/g,
   ),
 ].map(([, id, name, url]) => ({ id, name, url }));
 
@@ -110,8 +111,16 @@ async function toPng(id, image) {
   }
 }
 
-const manifest = {};
+if (!providers.length) throw new Error("No providers found in providers.ts");
+
+// Fetch only missing logos. Pass --all to replace every one.
+const all = process.argv.includes("--all");
+const manifest = JSON.parse(
+  await readFile(new URL("index.json", outputDir), "utf8").catch(() => "{}"),
+);
 for (const provider of providers) {
+  if (!all && existsSync(join(outputDir.pathname, `${provider.id}.png`)))
+    continue;
   const origin = new URL(provider.url).origin;
   let candidates = [];
   try {
@@ -168,5 +177,5 @@ await writeFile(
 );
 await rm(tempDir, { recursive: true, force: true });
 process.stdout.write(
-  `Saved ${Object.keys(manifest).length}/${providers.length} provider logos.\n`,
+  `${Object.keys(manifest).length}/${providers.length} provider logos on file.\n`,
 );
